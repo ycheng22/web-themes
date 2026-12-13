@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Metamorphosis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe9ff;--ink:#1c1530;--mut:#5f5878;--c1:#b9a4ff;--c2:#6c4cf0}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .8s;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--c2);outline-offset:3px;border-radius:8px}
+#dots{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;font:600 15px Syne,sans-serif}
+header nav{display:flex;gap:6px}header nav button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:transparent;font:800 12px Syne,sans-serif;cursor:pointer;color:var(--ink);transition:background .3s,color .3s}
+header nav button.on{background:var(--ink);color:var(--bg)}
+.scrolly{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.txt{padding:0 4vw}
+.st{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:12vh 0;max-width:520px}
+.st .n{font:800 14px Syne,sans-serif;letter-spacing:.1em;color:var(--c2);margin:0 0 14px}
+.st h1,.st h2{font:800 clamp(42px,5.6vw,86px)/.92 Syne,sans-serif;letter-spacing:-.045em;margin:0 0 22px}
+.st p{color:var(--mut);margin:0 0 18px;font-size:20px;font-weight:300}
+.pc{background:rgba(255,255,255,.7);border:2px solid var(--ink);border-radius:22px;padding:20px 22px;margin-top:6px;backdrop-filter:blur(6px)}
+.pc b{font:800 24px Syne,sans-serif;letter-spacing:-.02em;display:block;margin-bottom:4px}.pc span{color:var(--mut);font-size:16px}
+.pc .t{display:flex;gap:6px;margin-top:10px}.pc .t i{font:500 12px Outfit;font-style:normal;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.stage{position:sticky;top:0;height:100vh;display:grid;place-items:center}
+#cr{width:min(84%,560px);height:auto;overflow:visible}
+#cr .wing{transform-box:fill-box}
+.flap .wl{animation:fl .5s ease-in-out infinite alternate;transform-origin:100% 50%;transform-box:fill-box}
+.flap .wr{animation:fr .5s ease-in-out infinite alternate;transform-origin:0 50%;transform-box:fill-box}
+@keyframes fl{to{transform:rotate(18deg)}}@keyframes fr{to{transform:rotate(-18deg)}}
+.cap{position:absolute;bottom:7vh;left:50%;transform:translateX(-50%);font:600 13px Syne,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;white-space:nowrap}
+section.pl{position:relative;z-index:1;padding:14vh 4vw}
+.k{font:800 14px Syne,sans-serif;letter-spacing:.1em;color:var(--c2);margin:0 0 14px}
+h3{font:800 clamp(38px,5vw,72px)/.95 Syne,sans-serif;letter-spacing:-.045em;margin:0 0 40px;max-width:16ch}
+.wr{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.wr a{display:block;text-decoration:none;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:24px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.wr a:hover{transform:translateY(-6px) rotate(-1deg)}
+.wr b{font:600 22px/1.25 Syne,sans-serif;display:block;margin-bottom:8px}.wr span{color:var(--mut);font-size:15px}
+.ab{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:start}.ab p{font-size:24px;font-weight:300;margin:0}
+.sk{display:flex;flex-wrap:wrap;gap:8px}.sk span{border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font:500 15px Outfit;background:#fff}
+.ct{text-align:center;padding:18vh 4vw}.ct a{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:800 clamp(20px,5vw,68px)/1 Syne,sans-serif;letter-spacing:-.04em;text-decoration:none;background:var(--ink);color:var(--bg);padding:clamp(16px,3vw,24px) clamp(20px,4vw,40px);border-radius:999px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.ct a:hover{transform:scale(1.04) rotate(-2deg)}
+footer{position:relative;z-index:1;padding:20px 4vw;font:400 14px Outfit;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.scrolly{grid-template-columns:1fr}.stage{grid-row:1;height:52vh;top:0;z-index:0}.txt{grid-row:2;margin-top:-52vh;position:relative;z-index:1}.st{min-height:100vh;justify-content:flex-end;padding:56vh 0 10vh}.st>*{background:color-mix(in srgb,var(--bg) 82%,transparent)}.cap{bottom:2vh}.wr,.ab{grid-template-columns:1fr}header nav button{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<header><span>Juno Arai</span><nav id="nav" aria-label="Stages"></nav></header>
+<div class="scrolly" id="sc">
+<div class="txt">
+<div class="st" data-bg="#efe9ff" data-c1="#b9a4ff" data-c2="#6c4cf0"><p class="n">01 · EGG</p><h1>Every product starts as an egg.</h1><p>Juno Arai is a designer-engineer in Lisbon. Scroll to watch an idea hatch, grow and fly. Move your cursor and the world bends a little.</p></div>
+<div class="st" data-bg="#ffe8df" data-c1="#ffb49a" data-c2="#e5532d"><p class="n">02 · CRACK</p><h2>Research cracks it open.</h2><p>Before the first screen, the field. Two devices, one hillside, no signal.</p><div class="pc"><b>Fieldnote</b><span>Offline-first notebook for field researchers. Two devices, no signal, no conflicts.</span><div class="t"><i>Swift</i><i>CRDT</i></div></div></div>
+<div class="st" data-bg="#e1f5e8" data-c1="#8fdcae" data-c2="#14934a"><p class="n">03 · HATCH</p><h2>Then it needs a system to grow into.</h2><p>Tokens first, screens second, so the thing can grow without falling apart.</p><div class="pc"><b>Tideline</b><span>Wayfinding and design system for a regional transit app, from tokens to React Native.</span><div class="t"><i>Tokens</i><i>React Native</i></div></div></div>
+<div class="st" data-bg="#e0edff" data-c1="#94bdff" data-c2="#1f63e0"><p class="n">04 · WINGS</p><h2>Good tools give it wings.</h2><p>Give designers real materials and they stop asking for permission.</p><div class="pc"><b>Loomwork</b><span>A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.</span><div class="t"><i>WebGL</i><i>Tool</i></div></div></div>
+<div class="st" data-bg="#fff2c4" data-c1="#ffd66b" data-c2="#c98a00"><p class="n">05 · FLIGHT</p><h2>Ship it where it's needed.</h2><p>Even into a kitchen, where hands are wet and the network is gone.</p><div class="pc"><b>Murmur</b><span>A voice interface for kitchens, prototyped on-device for wet hands and no network.</span><div class="t"><i>Voice</i><i>On-device</i></div></div></div>
+</div>
+<div class="stage" aria-hidden="true">
+<svg id="cr" viewBox="0 0 400 420">
+<defs>
+<radialGradient id="bg1" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" style="stop-color:var(--c1);transition:stop-color .8s"/><stop offset="1" style="stop-color:var(--c2);transition:stop-color .8s"/></radialGradient>
+<radialGradient id="eg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f4efe6"/><stop offset="1" stop-color="#cfc6b6"/></radialGradient>
+<clipPath id="ct"><polygon id="zt"/></clipPath><clipPath id="cb"><polygon id="zb"/></clipPath>
+<filter id="dis" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4" result="n"/><feDisplacementMap id="dm" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<ellipse id="shadow" cx="200" cy="392" rx="100" ry="12" fill="#1c1530" opacity=".12"/>
+<g filter="url(#dis)"><g id="all">
+<g id="body" opacity="0">
+<g id="feet"><ellipse cx="-34" cy="92" rx="22" ry="11" fill="var(--c2)"/><ellipse cx="34" cy="92" rx="22" ry="11" fill="var(--c2)"/></g>
+<g id="wings"><path class="wing wl" d="M-74 -6 C-170 -96 -214 34 -92 46 Z" fill="url(#bg1)" stroke="#1c1530" stroke-width="3"/><path class="wing wr" d="M74 -6 C170 -96 214 34 92 46 Z" fill="url(#bg1)" stroke="#1c1530" stroke-width="3"/></g>
+<g id="ant"><path d="M-22 -84 Q-36 -136 -62 -150" fill="none" stroke="#1c1530" stroke-width="4" stroke-linecap="round"/><circle cx="-62" cy="-150" r="9" fill="var(--c2)"/><path d="M22 -84 Q36 -136 62 -150" fill="none" stroke="#1c1530" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="-150" r="9" fill="var(--c2)"/></g>
+<ellipse rx="84" ry="94" fill="url(#bg1)" stroke="#1c1530" stroke-width="3"/>
+<g id="eyes"><circle cx="-30" cy="-18" r="18" fill="#fff" stroke="#1c1530" stroke-width="3"/><circle cx="30" cy="-18" r="18" fill="#fff" stroke="#1c1530" stroke-width="3"/><circle class="pu" cx="-30" cy="-18" r="8" fill="#1c1530"/><circle class="pu" cx="30" cy="-18" r="8" fill="#1c1530"/><path d="M-14 22 Q0 34 14 22" fill="none" stroke="#1c1530" stroke-width="4" stroke-linecap="round"/><circle cx="-52" cy="14" r="8" fill="#ff8fab" opacity=".6"/><circle cx="52" cy="14" r="8" fill="#ff8fab" opacity=".6"/></g>
+</g>
+<g id="sb" clip-path="url(#cb)"><ellipse cx="200" cy="240" rx="112" ry="142" fill="url(#eg)" stroke="#1c1530" stroke-width="3"/><circle cx="160" cy="300" r="9" fill="var(--c1)" opacity=".7"/><circle cx="246" cy="320" r="6" fill="var(--c1)" opacity=".7"/></g>
+<g id="tb" clip-path="url(#ct)"><ellipse cx="200" cy="240" rx="112" ry="142" fill="url(#eg)" stroke="#1c1530" stroke-width="3"/><circle cx="170" cy="150" r="11" fill="var(--c1)" opacity=".7"/><circle cx="236" cy="190" r="8" fill="var(--c1)" opacity=".7"/><circle cx="150" cy="210" r="5" fill="var(--c1)" opacity=".7"/></g>
+</g></g>
+</svg>
+<span class="cap" id="cap">Stage 01 · Egg</span>
+</div>
+</div>
+<section class="pl" id="writing"><p class="k">WRITING</p><h3>Notes from the nest.</h3><div class="wr"><a href="#writing"><b>Tokens are an API, so version them</b><span>Nov 2026 · 9 min</span></a><a href="#writing"><b>What a transit app taught me about empty states</b><span>Sep 2026 · 6 min</span></a><a href="#writing"><b>Offline-first without the word "sync"</b><span>Jun 2026 · 12 min</span></a><a href="#writing"><b>Designing for wet hands and no network</b><span>Mar 2026 · 7 min</span></a></div></section>
+<section class="pl" id="about"><p class="k">ABOUT</p><div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p><div class="sk"><span>Design systems</span><span>TypeScript</span><span>Swift</span><span>React Native</span><span>WebGL</span><span>Accessibility</span><span>Offline-first</span></div></div></section>
+<section class="ct" id="contact"><p class="k">FULLY GROWN · SAY HELLO</p><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>No creatures were harmed. SVG only.</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// zig-zag crack clip paths
+let zz=[];for(let x=420,i=0;x>=-20;x-=26,i++)zz.push(`${x},${i%2?212:244}`);
+$('#zt').setAttribute('points',`-20,-20 420,-20 ${zz.join(' ')}`);$('#zb').setAttribute('points',`${zz.join(' ')} -20,440 420,440`);
+const sts=$$('.st'),names=['Egg','Crack','Hatch','Wings','Flight'];
+$('#nav').innerHTML=sts.map((s,i)=>`<button aria-label="Stage ${i+1}: ${names[i]}">${i+1}</button>`).join('');
+const nb=$$('#nav button');nb.forEach((b,i)=>b.onclick=()=>sts[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}));
+const seg=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a))),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+let P=0,stage=-1;const root=document.documentElement.style;
+function progress(){const sc=$('#sc'),r=sc.getBoundingClientRect();const h=sc.offsetHeight-innerHeight;P=Math.min(4,Math.max(0,-r.top/h*4.4));
+const s=Math.min(4,Math.round(P));if(s!==stage){stage=s;const d=sts[s].dataset;document.body.style.background=d.bg;root.setProperty('--bg',d.bg);root.setProperty('--c1',d.c1);root.setProperty('--c2',d.c2);nb.forEach((b,i)=>b.classList.toggle('on',i===s));$('#cap').textContent=`Stage 0${s+1} · ${names[s]}`}}
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+// pointer
+let mx=innerWidth/2,my=innerHeight/2,vel=0,lx=mx,ly=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+const dm=$('#dm'),pus=$$('.pu');let t=0;
+function draw(){t+=1/60;const p=P;
+const k1=ease(seg(p,.7,1.8)),k2=ease(seg(p,1.1,2.4));
+const wob=reduce?0:Math.sin(t*14)*seg(p,.2,.75)*(1-seg(p,.75,.9))*5;
+$('#tb').setAttribute('transform',`rotate(${wob} 200 380) translate(${-70*k1} ${-130*k1}) rotate(${-38*k1} 200 230)`);$('#tb').setAttribute('opacity',1-seg(p,1.5,2.3));
+$('#sb').setAttribute('transform',`rotate(${wob} 200 380) translate(0 ${70*k2})`);$('#sb').setAttribute('opacity',1-seg(p,1.9,2.7));
+const grow=.45+.4*ease(seg(p,.9,2))+.15*ease(seg(p,2,3));const lift=-34*ease(seg(p,3.5,4))+(reduce?0:Math.sin(t*3)*6*seg(p,3.5,4));
+$('#body').setAttribute('opacity',seg(p,.8,1.05));$('#body').setAttribute('transform',`translate(200 ${262+lift}) scale(${grow})`);
+$('#eyes').setAttribute('transform',`scale(${ease(seg(p,1.3,1.9))})`);
+const w=ease(seg(p,2.4,3.3));$('#wings').setAttribute('transform',`scale(${w} ${w})`);$('#wings').setAttribute('opacity',w);$('#wings').classList.toggle('flap',p>3.4&&!reduce);
+const a=ease(seg(p,3,3.8));$('#ant').setAttribute('transform',`translate(0 ${(1-a)*60}) scale(1 ${a})`);$('#ant').setAttribute('opacity',a);$('#feet').setAttribute('opacity',seg(p,2.8,3.4));
+$('#shadow').setAttribute('rx',100-30*seg(p,3.5,4));
+// pupils look at cursor
+const cr=$('#cr').getBoundingClientRect();pus.forEach((e,i)=>{const ex=cr.left+cr.width*(.5+(i?.08:-.08)),ey=cr.top+cr.height*.6;const dx=mx-ex,dy=my-ey,d=Math.hypot(dx,dy)||1;e.setAttribute('transform',`translate(${dx/d*7} ${dy/d*7})`)});
+// displacement from cursor speed
+vel=vel*.9+Math.hypot(mx-lx,my-ly)*.1;lx=mx;ly=my;dm.setAttribute('scale',reduce?0:Math.min(38,vel*.9).toFixed(1));
+dotsFrame();requestAnimationFrame(draw)}
+// dot field pushed by cursor
+const cv=$('#dots'),cx=cv.getContext('2d');let D=[],W,H,dpr=Math.min(2,devicePixelRatio||1);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);D=[];const g=W<600?26:32;for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g)D.push({hx:x,hy:y,x,y})}
+size();addEventListener('resize',size);
+function dotsFrame(){cx.clearRect(0,0,W,H);cx.fillStyle='rgba(28,21,48,.16)';for(const d of D){let tx=d.hx,ty=d.hy;if(!reduce){const dx=d.hx-mx,dy=d.hy-my,r=Math.hypot(dx,dy);if(r<140){const f=(1-r/140)*36;tx+=dx/(r||1)*f;ty+=dy/(r||1)*f}}d.x+=(tx-d.x)*.14;d.y+=(ty-d.y)*.14;cx.beginPath();cx.arc(d.x,d.y,1.6,0,7);cx.fill()}}
+draw();
+</script>
+</body></html>

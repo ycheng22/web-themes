@@ -7,7 +7,7 @@ Homepage design directions for technologists, bloggers, designers, researchers a
 Open `index.html` for a gallery of every theme. The gallery is also the home page of the live site above, served by GitHub Pages.
 
 ```
-themes/                    40 themes: designer-engineer, animation-inspired, architecture-inspired, software/AI developer and popular-site
+themes/                    60 themes: designer-engineer, animation-inspired, architecture-inspired, software/AI developer, popular-site and award-winning site
 existing/                  twelve earlier directions exported from the openloop design system
 existing/tokens.css        shared colour, spacing, radius and font tokens for existing/
 openloop-design-system/    the design system source: tokens.json, component previews, notes
@@ -496,6 +496,183 @@ All ten use the same placeholder designer-engineer, Juno Arai, and the same four
 - **Blocks or Broadsheet** if writing is the main thing.
 - **Multiplayer or Stays** for studios and freelancers who want a lively, human page.
 - **Now Playing or Streak** for creative and consumer work where play is the point.
+
+## Award-winning site themes
+
+Twenty directions taken from the most decorated sites on the main web-design award platforms. Awwwards is the primary source. Annual Site of the Year titles were picked first, then Sites of the Month, then Sites of the Day that also won a Developer Award or an FWA or CSS Design Awards prize. Two sites were dropped because their signature mechanic was already covered by an existing theme (comic panels and a physics playground).
+
+Each page is built around the source site's signature interaction, not its look alone. The originals mostly run on WebGL; these re-creations use canvas 2D, SVG and CSS 3D, with no library beyond Google Fonts. No logos, names, copy, footage or 3D assets from the source sites are used, and the names below only say where the idea came from. Content is the same placeholder designer-engineer, Juno Arai, and the same four projects as the other sets.
+
+Award sources: the Awwwards annual winners, the Awwwards Hall of Fame and the Awwwards Sites of the Month listings. The design notes are in `docs/superpowers/specs/2026-12-13-award-site-themes-design.md`.
+
+### Pole Position (`themes/pole-position`) · Lando Norris, Awwwards Site of the Year 2025
+![Pole Position](assets/thumbs/pole-position.jpg)
+- **Look:** Black with acid lime, condensed racing type, a signature scrawl and a helmet.
+- **Interaction:** Scrolling the page is a lap. A HUD shows the lap timer, speed from scroll velocity, the current sector and a car dot moving round a track map. Clicking the helmet cycles the livery colours.
+- **Type:** Anton, Barlow Condensed, Caveat and JetBrains Mono.
+- **Best for:** High-energy personal brands and anyone who likes a dashboard.
+- **Caveat:** The fixed HUD is loud; on phones it shrinks to a single bar.
+
+### Tiny Planet (`themes/tiny-planet`) · Messenger, Awwwards Developer Site of the Year 2025
+![Tiny Planet](assets/thumbs/tiny-planet.jpg)
+- **Look:** Pastel sky, a round green planet and little houses.
+- **Interaction:** Walk around the planet with the arrow keys, the on-screen buttons or by dragging. Reaching a house opens its letter and ticks it off the delivery list.
+- **Type:** Fredoka and Gaegu.
+- **Best for:** Playful designers and illustrators.
+- **Caveat:** Walking is slower than reading, so every letter is repeated on paper below the planet.
+
+### Ice Core (`themes/ice-core`) · Igloo Inc, Awwwards Site of the Year 2024
+![Ice Core](assets/thumbs/ice-core.jpg)
+- **Look:** Deep navy, an ice-blue point cloud and a thin technical frame.
+- **Interaction:** A rotating igloo of about 2,000 points tilts with the cursor and fades as you scroll. Labels decode from scrambled glyphs on hover, focus and when they enter the screen.
+- **Type:** Unbounded and IBM Plex Mono.
+- **Best for:** Deep-tech, crypto and research engineers.
+- **Caveat:** The scramble effect is fun once; it is kept to labels so body text stays readable.
+
+### Liquid Lab (`themes/liquid-lab`) · Lusion, Awwwards Site of the Year 2023
+![Liquid Lab](assets/thumbs/liquid-lab.jpg)
+- **Look:** Off-white, one electric blue and very large tight type.
+- **Interaction:** Blue blobs merge like liquid with spring physics and follow the cursor. Clicking drips three drops that fall, bounce and fade.
+- **Type:** Manrope.
+- **Best for:** Motion and creative developers.
+- **Caveat:** The goo is an SVG filter, so it is heavier on low-end phones than a static hero.
+
+### Fuel Line (`themes/fuel-line`) · Prometheus Fuels, Awwwards Site of the Year (Hall of Fame)
+![Fuel Line](assets/thumbs/fuel-line.jpg)
+- **Look:** Dark industrial, amber accents and condensed uppercase headings.
+- **Interaction:** A pipe beside the content fills as you scroll and lights up at each stage: capture, convert (skill gauges), refine (writing), output and delivery.
+- **Type:** Archivo and DM Mono.
+- **Best for:** Climate, energy and hardware-adjacent engineers.
+- **Caveat:** The Hall of Fame lists this site as a Site of the Year without a year we could confirm.
+
+### Toy Car (`themes/toy-car`) · Bruno Simon, Awwwards Developer Award of the Year 2019
+![Toy Car](assets/thumbs/toy-car.jpg)
+- **Look:** Sand-coloured ground seen from above, toy-bright crates and skid marks.
+- **Interaction:** Drive a little car with W, A, S, D or the arrows (or the on-screen pad). Bumping a crate opens its project; pushing each crate onto its matching pad files it.
+- **Type:** Chakra Petch and Nunito.
+- **Best for:** Creative developers who want the portfolio to be a toy.
+- **Caveat:** It is a game first, so all content is repeated in a plain layout below.
+
+### Pinned Story (`themes/pinned-story`) · Terminal Industries, Awwwards Site of the Month September 2025
+![Pinned Story](assets/thumbs/pinned-story.jpg)
+- **Look:** Near-black, a single orange signal colour and big tight sans type.
+- **Interaction:** A five-step pinned story: the left column steps through intake, system, build, ship and scale while the right panel wipes between visuals. Rows wipe orange on hover.
+- **Type:** Inter Tight and Martian Mono.
+- **Best for:** Product engineers telling a process story.
+- **Caveat:** Pinned scrolling takes five screens of height; skimmers can use the nav.
+
+### The Thread (`themes/the-thread`) · MindMarket, Awwwards Site of the Month December 2025
+![The Thread](assets/thumbs/the-thread.jpg)
+- **Look:** Warm paper, black outlines, one red line and a hand-drawn character.
+- **Interaction:** A single red line draws itself through the whole page as you scroll, with a dot at its tip. Project cards stack and shrink as the next one slides over them.
+- **Type:** Bricolage Grotesque and Patrick Hand.
+- **Best for:** Friendly studios and illustrators.
+- **Caveat:** The hand-drawn charm reads less serious than most of the other themes.
+
+### Hundred Seconds (`themes/hundred-seconds`) · 100 Lost Species, Awwwards Site of the Day October 2025
+![Hundred Seconds](assets/thumbs/hundred-seconds.jpg)
+- **Look:** Museum catalogue: light serif numerals, specimen squares and a red accent.
+- **Interaction:** A 100-second clock erases one of 100 design details every second. Click a square (or use the arrow keys and Enter) to keep it. The clock can be paused, pauses when the tab is hidden, and starts paused for visitors who prefer reduced motion.
+- **Type:** Fraunces and IBM Plex Mono.
+- **Best for:** Writers and designers with a point of view.
+- **Caveat:** A page that erases itself is a statement, not a neutral portfolio.
+
+### Watercolour (`themes/watercolor`) · David Whyte Experience, Awwwards Site of the Month January 2025
+![Watercolour](assets/thumbs/watercolor.jpg)
+- **Look:** Warm paper grain, a classical serif and soft pigment colours.
+- **Interaction:** The cursor leaves watercolour blooms that dry slowly. Project cards open with a press and hold (or by holding Enter or Space). The brush can be switched off.
+- **Type:** Cormorant Garamond and Karla.
+- **Best for:** Writers, poets and calm, reflective portfolios.
+- **Caveat:** Long-press is not an obvious gesture, so each card says "Hold to read".
+
+### Metamorphosis (`themes/metamorphosis`) · Hatom, Awwwards Site of the Day, FWA and CSSDA Site of the Month
+![Metamorphosis](assets/thumbs/metamorphosis.jpg)
+- **Look:** Pastel backgrounds that change per stage, a cartoon creature and wide display type.
+- **Interaction:** Over five scroll stages an egg wobbles, cracks, hatches, grows wings and flies. Its eyes follow the cursor, cursor speed bends it with a displacement filter, and a dot field moves away from the pointer.
+- **Type:** Syne and Outfit.
+- **Best for:** Playful brands and product storytellers.
+- **Caveat:** The creature carries the page, so the copy has to stay short.
+
+### Orbit Debris (`themes/orbit-debris`) · Omega Clearspace, Awwwards Site of the Day August 2024
+![Orbit Debris](assets/thumbs/orbit-debris.jpg)
+- **Look:** Space black, white hairlines and a mission-orange accent.
+- **Interaction:** A wireframe globe turns into a solid model as you scroll, 900 bits of debris clear away, and the four projects orbit as selectable satellites (on the globe or from a list).
+- **Type:** Sora and Azeret Mono.
+- **Best for:** Aerospace, infrastructure and systems engineers.
+- **Caveat:** The globe is decorative; the content lives in a narrow left column.
+
+### Alcoves (`themes/alcoves`) · Cartier Watches & Wonders 2025, Awwwards Site of the Month August 2025
+![Alcoves](assets/thumbs/alcoves.jpg)
+- **Look:** Dark green, brass hairlines, velvet curtains and a high-contrast serif.
+- **Interaction:** Six arched alcoves, each opened by a different gesture: hover and wait, turn a dial, knock three times, press and hold, slide a panel, pull a cord. Every alcove also has a plain Reveal button.
+- **Type:** Bodoni Moda and Jost.
+- **Best for:** Luxury, craft and anyone who likes a hidden detail.
+- **Caveat:** Discovery is slow by design; the Reveal buttons are there for visitors in a hurry.
+
+### Keyframes (`themes/keyframes`) · Anime.js, Awwwards Site of the Month May 2025
+![Keyframes](assets/thumbs/keyframes.jpg)
+- **Look:** Charcoal with a six-colour palette, code comments as labels.
+- **Interaction:** One timeline bar at the bottom drives every animation on the page through `document.getAnimations()`: play, pause, scrub and change speed. A dot grid staggers from a chosen origin, and each project is shown as an easing curve.
+- **Type:** Instrument Sans and Space Mono.
+- **Best for:** Motion designers and front-end engineers.
+- **Caveat:** Constant motion everywhere; it starts paused for reduced-motion visitors.
+
+### Brand Grid (`themes/brand-grid`) · Dropbox Brand, Awwwards Site of the Month February 2025
+![Brand Grid](assets/thumbs/brand-grid.jpg)
+- **Look:** A bright tile grid of flat colours and bold geometric shapes, like brand guidelines.
+- **Interaction:** Each tile expands into a full-screen section with a clip-path animation, with next and previous buttons between sections. Esc closes and focus goes back to the tile.
+- **Type:** Hanken Grotesk and Fragment Mono.
+- **Best for:** Brand and identity designers.
+- **Caveat:** Everything sits one click deep, so the home grid has to do the selling.
+
+### Object Study (`themes/object-study`) · Oryzo AI, Awwwards Site of the Month April 2026
+![Object Study](assets/thumbs/object-study.jpg)
+- **Look:** Light grey product-launch layout with one CSS 3D object and an orange accent.
+- **Interaction:** On scroll the object turns in 3D, flattens into a dimensioned drawing, then explodes into four layers, one per project. The footer is a particle field that spells the name and scatters away from the cursor.
+- **Type:** Geologica and Red Hat Mono.
+- **Best for:** Industrial, product and design-system designers.
+- **Caveat:** The 3D is stacked CSS layers, convincing at a glance but not a real model.
+
+### Diorama (`themes/diorama`) · The Renaissance Edition, Awwwards Site of the Month February 2026
+![Diorama](assets/thumbs/diorama.jpg)
+- **Look:** A painted landscape seen through a stone arch, parchment and gilt frames.
+- **Interaction:** Six painted planes move in parallax with the cursor and scroll. A lens follows the cursor and shows the underdrawing beneath the paint: grid lines, notes and a figure that was painted out. A button reveals the whole underdrawing.
+- **Type:** IM Fell English and EB Garamond.
+- **Best for:** Illustrators, historians and storytellers.
+- **Caveat:** The scene is simple vector shapes; it suggests a painting rather than imitating one.
+
+### Moon Map (`themes/moon-map`) · 21 Hrs On The Moon, Awwwards Site of the Day July 2026
+![Moon Map](assets/thumbs/moon-map.jpg)
+- **Look:** A procedural grey lunar surface, black UI and a yellow signal colour.
+- **Interaction:** Drag and zoom the surface (Ctrl or Cmd + scroll, the buttons, or the arrow keys) and fly to five landing sites from the map or a list. A minimap tracks the view, and two mission clocks count up and down.
+- **Type:** Chivo and Chivo Mono.
+- **Best for:** Space, mapping and data-visualisation people.
+- **Caveat:** Plain scroll is left to the page, so zooming needs a modifier key.
+
+### Infinite Gallery (`themes/infinite-gallery`) · Julien Calot, Awwwards Site of the Day July 2026
+![Infinite Gallery](assets/thumbs/infinite-gallery.jpg)
+- **Look:** Off-white, small sans captions and a wall of generated poster artwork.
+- **Interaction:** The grid wraps endlessly in every direction. Drag it, flick it with momentum or use the arrow keys, and it skews with the drag speed. Clicking a card opens a detail view; an Index toggle shows the same twelve works as a list.
+- **Type:** Inter and Newsreader.
+- **Best for:** Photographers, art directors and visual designers.
+- **Caveat:** The infinite wall hides the order; the Index view is the way to read it.
+
+### Statement (`themes/statement`) · MONOLOG, Awwwards Site of the Day July 2026
+![Statement](assets/thumbs/statement.jpg)
+- **Look:** Off-white, huge condensed caps and a single ultramarine accent.
+- **Interaction:** Each letter of the hero thickens as the cursor gets close (a variable-font weight axis). Index rows show a floating image preview that follows the cursor. About opens as a full-screen dialog, and the contact marquee speeds up on hover.
+- **Type:** Big Shoulders Display and Familjen Grotesk.
+- **Best for:** Studios and senior designers who want a confident first line.
+- **Caveat:** The previews depend on a mouse; touch users get the plain list.
+
+### Picking one
+- **Pole Position, Statement or Pinned Story** for a confident, fast personal brand.
+- **Toy Car, Tiny Planet or Metamorphosis** if play is part of the pitch.
+- **Ice Core, Orbit Debris or Moon Map** for deep-tech, space and systems work.
+- **Keyframes, Liquid Lab or Object Study** for motion and creative developers.
+- **Watercolour, Diorama or Alcoves** for slow, crafted, story-led portfolios.
+- **Brand Grid or Infinite Gallery** for visual and brand designers with a lot to show.
+- **The Thread, Fuel Line or Hundred Seconds** when the page should make one argument from top to bottom.
 
 ## openloop design system (`existing/`)
 

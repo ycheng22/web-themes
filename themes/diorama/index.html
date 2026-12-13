@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Diorama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--parch:#efe3c8;--ink:#2a1d12;--mut:#7a6650;--gold:#b8893b;--red:#6e1f1a;--lapis:#1f3a6e}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--parch);color:var(--ink);font:400 19px/1.6 "EB Garamond",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.scene{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#1f3a6e;touch-action:pan-y;cursor:none}
+.stack{position:absolute;inset:0}
+.pl{position:absolute;inset:-6% -6% -6% -6%;will-change:transform}
+.pl svg{width:100%;height:100%;display:block}
+.sketch{background:#ecdcb8;clip-path:circle(0px at 50% 50%)}
+.lens{position:absolute;width:0;height:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px var(--gold),0 0 0 6px rgba(42,29,18,.35),0 20px 60px rgba(0,0,0,.4);z-index:5;transform:translate(-50%,-50%)}
+.ttl{position:absolute;left:5vw;top:5vh;z-index:6;color:#f6ecd5;text-shadow:0 2px 24px rgba(0,0,0,.45);max-width:620px;pointer-events:none}
+.ttl .k{font:italic 400 18px "IM Fell English",serif;margin:0 0 6px;color:#f1d9a6}
+.ttl h1{font:400 clamp(44px,6.4vw,96px)/.95 "IM Fell English",Georgia,serif;margin:0;letter-spacing:-.01em}
+.ctl{position:absolute;right:5vw;bottom:5vh;z-index:6;display:flex;gap:10px;align-items:center}
+.ctl button{font:italic 400 17px "IM Fell English",serif;background:rgba(239,227,200,.92);color:var(--ink);border:1px solid var(--gold);padding:9px 16px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--parch)}
+.ctl span{font:italic 400 16px "IM Fell English",serif;color:#f6ecd5;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+section{padding:14vh 6vw}
+.k2{font:italic 400 20px "IM Fell English",serif;color:var(--red);text-align:center;margin:0 0 10px}
+h2{font:400 clamp(38px,5vw,72px)/1 "IM Fell English",Georgia,serif;text-align:center;margin:0 auto 60px;max-width:18ch}
+.poly{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1240px;margin:0 auto}
+.pn{text-align:center}
+.fr{aspect-ratio:3/4.4;border-radius:999px 999px 0 0;padding:10px;background:linear-gradient(135deg,#8a6424,#e3bd6d 30%,#9b7330 55%,#e8c77e 80%,#8a6424);box-shadow:0 18px 40px rgba(42,29,18,.25);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pn:hover .fr{transform:translateY(-8px)}
+.fr svg{width:100%;height:100%;border-radius:999px 999px 0 0;display:block}
+.pn .no{font:italic 400 18px "IM Fell English",serif;color:var(--gold);margin:22px 0 2px;display:block}
+.pn h3{font:400 30px/1.1 "IM Fell English",serif;margin:0 0 8px}.pn p{font-size:17px;color:var(--mut);margin:0}
+.folio{max-width:820px;margin:0 auto;border-top:1px solid var(--ink)}
+.folio a{display:grid;grid-template-columns:60px 1fr auto;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(42,29,18,.3);text-decoration:none}
+.folio i{font:italic 400 20px "IM Fell English",serif;color:var(--red)}.folio b{font:400 26px/1.25 "IM Fell English",serif}.folio a:hover b{color:var(--red)}.folio span{font-style:italic;color:var(--mut);font-size:16px}
+.ab{max-width:760px;margin:0 auto;font-size:22px}
+.ab p::first-letter{float:left;font:400 98px/.8 "IM Fell English",serif;color:var(--red);padding:8px 10px 0 0}
+.ab ul{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font:italic 400 18px "IM Fell English",serif;color:var(--mut)}
+.ab li::before{content:"✦ ";color:var(--gold)}
+.end{text-align:center;background:var(--ink);color:var(--parch)}
+.end h2{color:var(--parch)}.end a{font:italic 400 clamp(30px,4.6vw,64px) "IM Fell English",serif;color:#e3bd6d;text-decoration:none;border-bottom:1px solid}
+footer{background:var(--ink);color:#a89274;text-align:center;padding:0 6vw 26px;font:italic 400 16px "IM Fell English",serif}
+@media(max-width:900px){.poly{grid-template-columns:1fr 1fr}.ctl span{display:none}}
+@media(max-width:520px){.poly{grid-template-columns:1fr;max-width:300px}.folio a{grid-template-columns:40px 1fr}.folio span{grid-column:2}.scene{cursor:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="scene" id="scene">
+<div class="stack" id="paint"></div>
+<div class="stack sketch" id="sketch" aria-hidden="true"></div>
+<div class="lens" id="lens" aria-hidden="true"></div>
+<div class="ttl"><p class="k">The Arai Folio · MMXXVI</p><h1>A portfolio, painted in layers.</h1></div>
+<div class="ctl"><span>Move the lens to see the underdrawing</span><button id="reveal" aria-pressed="false">Show underdrawing</button></div>
+</header>
+<main>
+<section id="work"><p class="k2">The polyptych</p><h2>Four panels, one hand.</h2><div class="poly" id="poly"></div></section>
+<section id="writing" style="padding-top:4vh"><p class="k2">Folios</p><h2>Written in the margins.</h2><div class="folio">
+<a href="#writing"><i>I.</i><b>Tokens are an API, so version them</b><span>Nov. 2026</span></a>
+<a href="#writing"><i>II.</i><b>What a transit app taught me about empty states</b><span>Sep. 2026</span></a>
+<a href="#writing"><i>III.</i><b>Offline-first without the word "sync"</b><span>Jun. 2026</span></a>
+<a href="#writing"><i>IV.</i><b>Designing for wet hands and no network</b><span>Mar. 2026</span></a></div></section>
+<section id="about" style="padding-top:4vh"><p class="k2">Of the maker</p><h2>Juno Arai, of Lisbon.</h2><div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal. Like a workshop painter, Juno does the underdrawing and the final glaze: the system and the shipped screen.</p><ul><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first</li></ul></div></section>
+<section class="end" id="contact"><p class="k2" style="color:#e3bd6d">A commission</p><h2>One panel open for 2027.</h2><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer>© 2026 Juno Arai · placeholder content · painted in SVG</footer>
+<script>
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// scene layers: [depth, painted markup, sketch markup]
+const S='stroke="#3c2a18" stroke-width="1.6" fill="none"';
+const L=[
+[0.04,`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3a6e"/><stop offset=".55" stop-color="#8fa7c7"/><stop offset=".8" stop-color="#f1d9a6"/></linearGradient></defs><rect width="1600" height="900" fill="url(#sky)"/><circle cx="1120" cy="430" r="70" fill="#f7e3b0" opacity=".85"/><g fill="#fff" opacity=".45"><ellipse cx="380" cy="200" rx="140" ry="26"/><ellipse cx="470" cy="180" rx="90" ry="22"/><ellipse cx="1280" cy="250" rx="120" ry="20"/></g>`,
+ `<defs><pattern id="sq" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#b9a27a" stroke-width="1"/></pattern></defs><rect width="1600" height="900" fill="url(#sq)"/><circle cx="1120" cy="430" r="70" ${S}/><path d="M0 450H1600" stroke="#9b3a2a" stroke-width="1.2" stroke-dasharray="10 8"/><text x="40" y="440" font-family="IM Fell English,serif" font-style="italic" font-size="26" fill="#9b3a2a">horizon at eye level</text><g ${S}><ellipse cx="380" cy="200" rx="140" ry="26"/><ellipse cx="1280" cy="250" rx="120" ry="20"/></g>`],
+[0.1,`<path d="M0 560L120 470L240 520L380 430L520 500L640 420L800 510L940 440L1080 520L1220 450L1380 520L1500 470L1600 520V900H0Z" fill="#6f86a6"/>`,
+ `<path d="M0 560L120 470L240 520L380 430L520 500L640 420L800 510L940 440L1080 520L1220 450L1380 520L1500 470L1600 520" ${S}/>`],
+[0.22,`<path d="M0 640C200 560 380 600 560 610S900 560 1100 600S1450 640 1600 600V900H0Z" fill="#6b7a4a"/><g fill="#c9a87a"><rect x="960" y="548" width="44" height="46"/><rect x="1010" y="530" width="30" height="64"/><rect x="1046" y="556" width="56" height="40"/><rect x="1112" y="500" width="18" height="96"/></g><g fill="#8e3b2a"><path d="M956 548l26-20 26 20z"/><path d="M1042 556l32-22 32 22z"/><path d="M1108 500l13-26 13 26z"/></g>`,
+ `<path d="M0 640C200 560 380 600 560 610S900 560 1100 600S1450 640 1600 600" ${S}/><g ${S}><rect x="960" y="548" width="44" height="46"/><rect x="1010" y="530" width="30" height="64"/><rect x="1046" y="556" width="56" height="40"/><rect x="1112" y="500" width="18" height="96"/><rect x="1180" y="520" width="18" height="76" stroke-dasharray="6 6"/></g><text x="1150" y="490" font-family="IM Fell English,serif" font-style="italic" font-size="24" fill="#9b3a2a">tower moved left?</text>`],
+[0.38,`<path d="M0 720C300 680 500 700 800 690S1300 700 1600 680V900H0Z" fill="#4f5a2e"/><path d="M700 900C760 800 820 740 860 700L880 700C870 760 880 820 960 900Z" fill="#c8ad7a" opacity=".8"/>`,
+ `<path d="M0 720C300 680 500 700 800 690S1300 700 1600 680" ${S}/><path d="M700 900C760 800 820 740 860 700M880 700C870 760 880 820 960 900" ${S}/>`],
+[0.6,`<g fill="#2d3a1f"><ellipse cx="300" cy="590" rx="26" ry="130"/><ellipse cx="352" cy="610" rx="22" ry="110"/><ellipse cx="1290" cy="590" rx="26" ry="130"/><ellipse cx="1340" cy="615" rx="20" ry="104"/></g>`,
+ `<g ${S}><ellipse cx="300" cy="590" rx="26" ry="130"/><ellipse cx="352" cy="610" rx="22" ry="110"/><ellipse cx="1290" cy="590" rx="26" ry="130"/><ellipse cx="1340" cy="615" rx="20" ry="104"/></g><g ${S}><circle cx="800" cy="560" r="22"/><path d="M800 582V690M800 610L770 660M800 610L832 650M800 690L780 770M800 690L822 770"/></g><text x="840" y="560" font-family="IM Fell English,serif" font-style="italic" font-size="24" fill="#9b3a2a">pentimento: a figure, painted out</text>`],
+[1,`<defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1d12"/><stop offset=".5" stop-color="#5a4230"/><stop offset="1" stop-color="#2a1d12"/></linearGradient></defs><path fill-rule="evenodd" d="M0 0H1600V900H0ZM230 900V380A570 570 0 0 1 1370 380V900Z" fill="url(#st)"/><g fill="#3b2a1d"><rect x="160" y="300" width="70" height="600"/><rect x="1370" y="300" width="70" height="600"/></g><g fill="#6e5236"><rect x="150" y="290" width="90" height="18"/><rect x="1360" y="290" width="90" height="18"/></g><path d="M0 850H1600V900H0Z" fill="#3b2a1d"/><g fill="#a68a5c" opacity=".5">${Array.from({length:20},(_,i)=>`<rect x="${i*80}" y="850" width="40" height="25"/><rect x="${i*80+40}" y="875" width="40" height="25"/>`).join('')}</g>`,
+ `<path d="M230 900V380A570 570 0 0 1 1370 380V900" ${S} stroke-width="2.2"/><g ${S}><rect x="160" y="300" width="70" height="600"/><rect x="1370" y="300" width="70" height="600"/><path d="M0 850H1600"/></g><text x="1400" y="200" font-family="IM Fell English,serif" font-style="italic" font-size="22" fill="#9b3a2a" text-anchor="end">hello@juno.example</text><text x="60" y="820" font-family="IM Fell English,serif" font-style="italic" font-size="22" fill="#9b3a2a">J.A. fecit, MMXXVI</text>`]];
+const mk=(i)=>`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${i}</svg>`;
+$('#paint').innerHTML=L.map(l=>`<div class="pl">${mk(l[1])}</div>`).join('');
+$('#sketch').innerHTML=L.map(l=>`<div class="pl">${mk(l[2])}</div>`).join('');
+const pls=[...document.querySelectorAll('#paint .pl')],sks=[...document.querySelectorAll('#sketch .pl')];
+const sc=$('#scene'),sk=$('#sketch'),lens=$('#lens');
+let px=0,py=0,tx=0,ty=0,lx=innerWidth/2,ly=innerHeight/2,lr=0,tr=0,tlx=lx,tly=ly,full=false;
+sc.addEventListener('pointermove',e=>{const r=sc.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;tlx=e.clientX-r.left;tly=e.clientY-r.top;if(!full)tr=Math.min(170,r.width*.2)});
+sc.addEventListener('pointerleave',()=>{if(!full)tr=0;tx=ty=0});
+sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){const r=sc.getBoundingClientRect();tlx=lx=e.clientX-r.left;tly=ly=e.clientY-r.top;tr=Math.min(130,r.width*.3)}});
+$('#reveal').onclick=()=>{full=!full;$('#reveal').setAttribute('aria-pressed',full);$('#reveal').textContent=full?'Show the painting':'Show underdrawing';tr=full?Math.hypot(sc.clientWidth,sc.clientHeight):0;if(full){tlx=sc.clientWidth/2;tly=sc.clientHeight/2}};
+function frame(){const k=reduce?1:.08;px+=(tx-px)*k;py+=(ty-py)*k;lx+=(tlx-lx)*(reduce?1:.2);ly+=(tly-ly)*(reduce?1:.2);lr+=(tr-lr)*(reduce?1:.14);
+const s=Math.min(scrollY,innerHeight);
+L.forEach((l,i)=>{const d=l[0],m=reduce?0:1;const t=`translate3d(${-px*d*70*m}px,${(-py*d*40+s*d*.35)*m}px,0) scale(${1+d*.02})`;pls[i].style.transform=t;sks[i].style.transform=t});
+sk.style.clipPath=`circle(${lr.toFixed(1)}px at ${lx.toFixed(1)}px ${ly.toFixed(1)}px)`;
+lens.style.left=lx+'px';lens.style.top=ly+'px';const ld=full?0:lr*2;lens.style.width=lens.style.height=ld+'px';
+requestAnimationFrame(frame)}
+frame();
+// polyptych panels
+const P=[["I","Tideline","Wayfinding and design system for a regional transit app, from tokens to React Native.",'#1f3a6e','<path d="M0 300C80 270 140 290 200 280V440H0Z" fill="#6b7a4a"/><path d="M30 330H170M40 350H160M50 370H150" stroke="#efe3c8" stroke-width="3"/><circle cx="140" cy="150" r="26" fill="#f1d9a6"/>'],
+["II","Loomwork","A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.",'#6e1f1a','<g fill="none" stroke="#e3bd6d" stroke-width="3"><circle cx="60" cy="200" r="16"/><circle cx="140" cy="240" r="16"/><circle cx="90" cy="320" r="16"/><path d="M74 206L126 234M132 254L98 306"/></g>'],
+["III","Fieldnote","Offline-first notebook for field researchers. Two devices, no signal, no conflicts.",'#4f5a2e','<path d="M0 330C60 300 120 320 200 300V440H0Z" fill="#2d3a1f"/><rect x="62" y="170" width="76" height="100" fill="#efe3c8"/><path d="M74 192H126M74 208H126M74 224H110" stroke="#2a1d12" stroke-width="2"/>'],
+["IV","Murmur","A voice interface for kitchens, prototyped on-device for wet hands and no network.",'#7a5a2a','<g stroke="#efe3c8" stroke-width="4" stroke-linecap="round"><path d="M100 170V290M80 200V260M120 200V260M60 220V240M140 220V240"/></g>']];
+$('#poly').innerHTML=P.map(([n,t,d,bg,art])=>`<article class="pn"><div class="fr"><svg viewBox="0 0 200 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="#f1d9a6"/></linearGradient></defs><rect width="200" height="440" fill="url(#g${n})"/>${art}</svg></div><span class="no">${n}.</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+</script>
+</body></html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Keyframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#18181b;--bg2:#222226;--ink:#f3f1ea;--mut:#8d8b84;--line:#333338;--r:#ff4d4d;--o:#ff9f43;--y:#ffd84a;--g:#3ee07b;--c:#46c3ff;--v:#a77bff;--mono:"Space Mono",ui-monospace,monospace;--T:4000ms}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:84px;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;font:400 13px var(--mono)}
+header nav{display:flex;gap:20px}header a{text-decoration:none;color:var(--mut)}header a:hover{color:var(--ink)}
+header .v{color:var(--y)}
+.hero{padding:10vh 4vw 6vh}
+h1{font:700 clamp(54px,9.6vw,156px)/.9 "Instrument Sans",sans-serif;letter-spacing:-.05em;margin:0}
+h1 .ch{display:inline-block;animation:rise calc(var(--T)/2) cubic-bezier(.65,0,.35,1) infinite alternate;animation-delay:calc(var(--i) * -70ms)}
+.wd{display:inline-block;white-space:nowrap}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-.14em);color:var(--y)}}
+.hero p{max-width:46ch;color:var(--mut);font-size:19px;margin:28px 0 0}
+.hero code,.k{font:400 13px var(--mono);color:var(--y)}
+section{padding:12vh 4vw;border-top:1px solid var(--line)}
+.k{display:block;margin:0 0 16px}
+h2{font:700 clamp(38px,5vw,72px)/.95 "Instrument Sans";letter-spacing:-.045em;margin:0 0 36px;max-width:16ch}
+.stg{display:grid;grid-template-columns:1fr 280px;gap:4vw;align-items:start}
+.grid{display:grid;gap:clamp(6px,1.2vw,14px);grid-template-columns:repeat(var(--cols),1fr);padding:clamp(12px,2vw,28px);background:var(--bg2);border-radius:14px}
+.dot{aspect-ratio:1;border-radius:50%;background:var(--c0);animation:pulse calc(var(--T)/2) cubic-bezier(.45,0,.55,1) infinite alternate;cursor:pointer}
+@keyframes pulse{from{transform:scale(.25);opacity:.35}to{transform:scale(1);opacity:1}}
+.opts{display:grid;gap:8px}.opts p{color:var(--mut);margin:0 0 6px;font-size:15px}
+.opts button,.bar button{font:400 13px var(--mono);background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer}
+.opts button[aria-pressed=true],.bar button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cd{background:var(--bg2);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.cd h3{font:700 28px "Instrument Sans";letter-spacing:-.03em;margin:0 0 8px}.cd p{color:var(--mut);font-size:15px;margin:0 0 18px;flex:1}
+.cd svg{width:100%;height:90px;margin-bottom:12px}.cd svg path{fill:none;stroke:var(--a);stroke-width:2.5}.cd svg .ax{stroke:var(--line);stroke-width:1}
+.trk{height:30px;border-radius:15px;background:var(--bg);position:relative;margin-bottom:14px}
+.trk i{position:absolute;top:5px;left:5px;width:20px;height:20px;border-radius:50%;background:var(--a);animation:slide calc(var(--T)/2) var(--e) infinite alternate}
+@keyframes slide{to{left:calc(100% - 25px)}}
+.cd code{font:400 11px var(--mono);color:var(--a);word-break:break-all}
+.api{border-top:1px solid var(--line)}
+.api a{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.api a:hover b{color:var(--y)}.api time,.api span{font:400 12px var(--mono);color:var(--mut)}.api b{font:600 22px/1.3 "Instrument Sans";letter-spacing:-.02em}
+pre{margin:0;background:var(--bg2);border-radius:14px;padding:24px;font:400 14px/1.8 var(--mono);color:var(--mut);overflow:auto}
+pre .s{color:var(--g)}pre .n{color:var(--o)}pre .p{color:var(--c)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}.ab p{font-size:22px;margin:0}
+.ct{text-align:center}.ct a{font:700 clamp(30px,6vw,96px)/1 "Instrument Sans";letter-spacing:-.05em;text-decoration:none;display:inline-block}
+.ct a .ch{display:inline-block;animation:wave calc(var(--T)/2) cubic-bezier(.65,0,.35,1) infinite alternate;animation-delay:calc(var(--i) * -90ms)}
+@keyframes wave{to{transform:translateY(-.12em) rotate(-4deg);color:var(--c)}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:14px;padding:14px 4vw;background:rgba(24,24,27,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);font:400 12px var(--mono)}
+.bar #pp{width:44px;text-align:center;font-size:15px}
+.bar input{flex:1;accent-color:var(--y);min-width:60px}
+.bar output{min-width:122px;color:var(--y)}
+.bar .sp{display:flex;gap:6px}
+.bar .sp button{padding:8px 10px}
+.clock{position:absolute;width:1px;height:1px;opacity:0;animation:tick var(--T) linear infinite}@keyframes tick{to{transform:translateX(1px)}}
+footer{padding:22px 4vw;font:400 12px var(--mono);color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.stg{grid-template-columns:1fr}.opts{grid-template-columns:repeat(2,1fr)}.opts p{grid-column:1/-1}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.ab{grid-template-columns:1fr}.api a{grid-template-columns:1fr}header nav{display:none}.bar .sp,.bar output{display:none}}
+</style>
+</head>
+<body>
+<i class="clock" id="clock" aria-hidden="true"></i>
+<header><span>juno.arai <span class="v">v11</span></span><nav><a href="#stagger">stagger()</a><a href="#work">easings</a><a href="#writing">docs</a><a href="#contact">contact</a></nav></header>
+<div class="hero"><h1 id="h1" aria-label="Motion is a function of time.">Motion is a function of time.</h1><p>Juno Arai designs and engineers interfaces where every transition has a reason. Every animation on this page runs on one timeline. Scrub it with the bar at the bottom.</p></div>
+<section id="stagger"><span class="k">// stagger({ grid, from })</span><h2>One delay, a hundred dots.</h2>
+<div class="stg"><div class="grid" id="grid" aria-label="Staggered dot grid" role="img"></div>
+<div class="opts" role="group" aria-label="Stagger origin"><p>Pick where the wave starts, or click any dot.</p><button data-f="center" aria-pressed="true">from: 'center'</button><button data-f="first" aria-pressed="false">from: 'first'</button><button data-f="last" aria-pressed="false">from: 'last'</button><button data-f="random" aria-pressed="false">from: 'random'</button></div></div></section>
+<section id="work"><span class="k">// projects.map(p =&gt; p.easing)</span><h2>Four projects, four curves.</h2><div class="cards" id="cards"></div></section>
+<section id="writing"><span class="k">// docs</span><h2>Reference notes.</h2><div class="api">
+<a href="#writing"><time>2026-11</time><b>Tokens are an API, so version them</b><span>9 min</span></a>
+<a href="#writing"><time>2026-09</time><b>What a transit app taught me about empty states</b><span>6 min</span></a>
+<a href="#writing"><time>2026-06</time><b>Offline-first without the word "sync"</b><span>12 min</span></a>
+<a href="#writing"><time>2026-03</time><b>Designing for wet hands and no network</b><span>7 min</span></a></div></section>
+<section id="about"><span class="k">// about</span><div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+<pre><span class="p">const</span> juno = {
+  base: <span class="s">'Lisbon'</span>,
+  years: <span class="n">11</span>,
+  skills: [<span class="s">'design systems'</span>, <span class="s">'TypeScript'</span>,
+    <span class="s">'Swift'</span>, <span class="s">'React Native'</span>, <span class="s">'WebGL'</span>,
+    <span class="s">'accessibility'</span>, <span class="s">'offline-first'</span>],
+  available: <span class="p">true</span>,
+};</pre></div></section>
+<section class="ct" id="contact"><span class="k">// contact()</span><a href="mailto:hello@juno.example" id="mail" aria-label="hello@juno.example">hello@juno.example</a></section>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>document.getAnimations() · no libraries</span></footer>
+<div class="bar" role="group" aria-label="Global timeline">
+<button id="pp" aria-label="Pause all animations">❚❚</button>
+<input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Timeline position">
+<output id="out">t = 0000 / 4000ms</output>
+<div class="sp" role="group" aria-label="Playback speed"><button data-r=".5" aria-pressed="false">0.5×</button><button data-r="1" aria-pressed="true">1×</button><button data-r="2" aria-pressed="false">2×</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=4000,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const split=(el)=>{let i=0;el.innerHTML=el.textContent.split(' ').map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ')};split($('#h1'));split($('#mail'));
+// stagger grid
+const cols=()=>innerWidth<620?9:innerWidth<1000?13:17,rows=9;const pal=['--r','--o','--y','--g','--c','--v'];
+let C=cols(),from='center',orig=null;
+function buildGrid(){C=cols();const g=$('#grid');g.style.setProperty('--cols',C);g.innerHTML=Array.from({length:C*rows},(_,i)=>`<i class="dot" data-i="${i}" style="--c0:var(${pal[(i%C)%pal.length]})"></i>`).join('');restagger()}
+let rs=3;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
+function restagger(){const ds=$$('.dot');let ox,oy;if(orig!==null){ox=orig%C;oy=Math.floor(orig/C)}else if(from==='center'){ox=(C-1)/2;oy=(rows-1)/2}else if(from==='first'){ox=0;oy=0}else if(from==='last'){ox=C-1;oy=rows-1}
+ds.forEach((d,i)=>{const x=i%C,y=Math.floor(i/C);const dist=from==='random'&&orig===null?rnd()*10:Math.hypot(x-ox,y-oy);d.style.animationDelay=`${-dist*110}ms`});sync()}
+$('#grid').addEventListener('click',e=>{const d=e.target.closest('.dot');if(!d)return;orig=+d.dataset.i;$$('.opts button').forEach(b=>b.setAttribute('aria-pressed','false'));restagger()});
+$$('.opts button').forEach(b=>b.onclick=()=>{from=b.dataset.f;orig=null;$$('.opts button').forEach(x=>x.setAttribute('aria-pressed',x===b));restagger()});
+let lastW=innerWidth;addEventListener('resize',()=>{if(cols()!==C){buildGrid()}});
+// easing cards
+const E=[["Tideline","Wayfinding and design system for a regional transit app, from tokens to React Native.","cubic-bezier(.16,1,.3,1)","M0 90 C16 -10 30 0 100 0","--c"],
+["Loomwork","A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.","linear(0, 1.18 32%, .92 48%, 1.04 64%, .99 80%, 1)","M0 90 L32 -16 L48 7 L64 -4 L80 1 L100 0","--v"],
+["Fieldnote","Offline-first notebook for field researchers. Two devices, no signal, no conflicts.","steps(6, end)","M0 90 H16.7 V75 H33.3 V60 H50 V45 H66.7 V30 H83.3 V15 H100 V0","--g"],
+["Murmur","A voice interface for kitchens, prototyped on-device for wet hands and no network.","cubic-bezier(.68,-.6,.32,1.6)","M0 90 C68 144 32 -54 100 0","--o"]];
+$('#cards').innerHTML=E.map(([n,d,e,p,a])=>`<article class="cd" style="--a:var(${a});--e:${e}"><svg viewBox="-4 -24 108 130" preserveAspectRatio="none" aria-hidden="true"><path class="ax" d="M0 90H100M0 0H100"/><path d="${p}" vector-effect="non-scaling-stroke"/></svg><div class="trk" aria-hidden="true"><i></i></div><h3>${n}</h3><p>${d}</p><code>easing: '${e}'</code></article>`).join('');
+// global timeline
+let playing=!reduce,rate=1,scrubbing=false;
+const anims=()=>document.getAnimations();
+function setAll(t){anims().forEach(a=>{a.currentTime=t})}
+function sync(){// keep newly-created/changed animations in step with the clock
+const ck=$('#clock').getAnimations()[0];const t=ck?ck.currentTime:0;anims().forEach(a=>{a.updatePlaybackRate?a.updatePlaybackRate(rate):a.playbackRate=rate;if(!playing)a.pause();else a.play()});if(ck)setAll(t)}
+function setPlay(v){playing=v;anims().forEach(a=>v?a.play():a.pause());$('#pp').textContent=v?'❚❚':'▶';$('#pp').setAttribute('aria-label',v?'Pause all animations':'Play all animations')}
+$('#pp').onclick=()=>setPlay(!playing);
+$('#scrub').addEventListener('input',e=>{scrubbing=true;if(playing)setPlay(false);setAll(+e.target.value/1000*T)});
+$('#scrub').addEventListener('change',()=>scrubbing=false);
+$$('.sp button').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;anims().forEach(a=>a.updatePlaybackRate?a.updatePlaybackRate(rate):a.playbackRate=rate);$$('.sp button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function loop(){const ck=$('#clock').getAnimations()[0];if(ck){const t=((ck.currentTime||0)%T+T)%T;if(!scrubbing)$('#scrub').value=Math.round(t/T*1000);$('#out').textContent=`t = ${String(Math.round(t)).padStart(4,'0')} / ${T}ms`}requestAnimationFrame(loop)}
+buildGrid();
+if(reduce){setAll(T*.25);setPlay(false)}
+loop();
+</script>
+</body></html>

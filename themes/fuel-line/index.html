@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Fuel Line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--ink:#f1ede4;--mut:#8a857b;--amber:#ff9a1f;--amb2:#ffcf6b;--co2:#7d8a99;--line:#22242a;--mono:"DM Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+header{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(var(--bg),transparent)}
+header nav{display:flex;gap:24px}header a{text-decoration:none;color:var(--mut)}header a:hover{color:var(--amber)}header .lg{color:var(--ink)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 8vh;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:38%;width:70vmin;height:70vmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,154,31,.35),rgba(255,154,31,.06) 60%,transparent);filter:blur(10px);animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(-50%,-50%) scale(1.12);opacity:.8}}
+h1{position:relative;font:700 clamp(56px,10.5vw,170px)/.88 Archivo,sans-serif;font-stretch:78%;letter-spacing:-.03em;margin:0;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--amber)}
+.hero p{position:relative;max-width:46ch;color:#c4bfb4;font-size:20px;margin:24px 0 0}
+.flow{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);gap:5vw;padding:0 4vw;position:relative}
+.pipe{position:sticky;top:12vh;height:76vh;align-self:start}
+.pipe svg{width:100%;height:100%;overflow:visible}
+.st{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10vh 0;border-top:1px solid var(--line)}
+.st .n{font:500 13px var(--mono);color:var(--amber);letter-spacing:.14em}
+.st h2{font:700 clamp(40px,6vw,96px)/.92 Archivo,sans-serif;font-stretch:80%;text-transform:uppercase;letter-spacing:-.02em;margin:10px 0 18px}
+.st p.l{font-size:20px;color:#c4bfb4;max-width:44ch;margin:0 0 30px}
+.proj{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.proj article{border:1px solid var(--line);padding:22px;background:linear-gradient(180deg,rgba(255,154,31,.06),transparent);transition:border-color .3s}.proj article:hover{border-color:var(--amber)}
+.proj h3{margin:0 0 6px;font:700 26px Archivo;font-stretch:85%;text-transform:uppercase}.proj p{margin:0;color:var(--mut);font-size:15px}.proj small{display:block;margin-top:12px;font:500 11px var(--mono);color:var(--amber);letter-spacing:.1em}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gauge{border:1px solid var(--line);padding:18px;text-align:center}.gauge svg{width:100%;max-width:140px}.gauge b{display:block;font:700 18px Archivo;font-stretch:85%;text-transform:uppercase;margin-top:4px}.gauge span{font:500 11px var(--mono);color:var(--mut)}
+.wr a{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font:600 22px/1.2 Archivo;font-stretch:90%}.wr a:first-child{border-top:1px solid var(--line)}.wr a span{font:500 12px var(--mono);color:var(--mut);white-space:nowrap}.wr a:hover{color:var(--amber)}
+.big{font:700 clamp(80px,14vw,220px)/.85 Archivo;font-stretch:75%;color:var(--amber);margin:0}
+.mail{display:inline-block;margin-top:20px;background:var(--amber);color:#111;text-decoration:none;font:700 clamp(15px,4.4vw,20px) Archivo,system-ui,sans-serif;padding:16px clamp(16px,4vw,28px);text-transform:uppercase;letter-spacing:.02em;max-width:100%;overflow-wrap:anywhere}.mail:hover{background:var(--amb2)}
+footer{padding:30px 4vw;font:500 11px var(--mono);color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;letter-spacing:.08em;border-top:1px solid var(--line)}
+.meter{position:fixed;left:4vw;bottom:20px;z-index:20;font:500 11px var(--mono);color:var(--mut);letter-spacing:.1em}.meter b{color:var(--amber);font-weight:500}
+@media(max-width:860px){.st h2{font-size:clamp(28px,9vw,40px)}.flow{grid-template-columns:56px minmax(0,1fr);gap:16px;padding:0 4vw}.proj,.gauges{grid-template-columns:1fr}header nav{display:none}.pipe .lbl{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="lg" href="#top">Juno Arai</a><nav><a href="#work">Capture</a><a href="#skills">Convert</a><a href="#writing">Refine</a><a href="#contact">Fuel</a></nav></header>
+<div class="hero" id="top"><h1>From thin air<br>to <em>finished</em><br>product.</h1><p>Juno Arai turns loose ideas into shipped interfaces, one stage at a time. Scroll to run the line.</p></div>
+
+<div class="flow">
+<div class="pipe" aria-hidden="true"><svg viewBox="0 0 120 800" preserveAspectRatio="xMidYMin meet">
+<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8a99"/><stop offset=".45" stop-color="#b9a07a"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient><clipPath id="clip"><rect id="lvl" x="0" y="0" width="120" height="0"/></clipPath></defs>
+<path id="pp" d="M60 10 V170 C60 200 100 200 100 230 V330 C100 360 20 360 20 390 V520 C20 550 60 550 60 580 V790" fill="none" stroke="#22242a" stroke-width="22" stroke-linecap="round"/>
+<path d="M60 10 V170 C60 200 100 200 100 230 V330 C100 360 20 360 20 390 V520 C20 550 60 550 60 580 V790" fill="none" stroke="url(#fl)" stroke-width="12" stroke-linecap="round" clip-path="url(#clip)"/>
+<path id="dash" d="M60 10 V170 C60 200 100 200 100 230 V330 C100 360 20 360 20 390 V520 C20 550 60 550 60 580 V790" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 18" clip-path="url(#clip)"/>
+<g font-family="DM Mono,monospace" font-size="11" fill="#8a857b" class="lbl"><circle cx="60" cy="10" r="9" fill="#07080a" stroke="#7d8a99" stroke-width="2"/><circle id="n1" cx="100" cy="280" r="9" fill="#07080a" stroke="#22242a" stroke-width="2"/><circle id="n2" cx="20" cy="455" r="9" fill="#07080a" stroke="#22242a" stroke-width="2"/><circle id="n3" cx="60" cy="690" r="9" fill="#07080a" stroke="#22242a" stroke-width="2"/></g></svg></div>
+<div>
+<section class="st" id="work"><span class="n">STAGE 01 · CAPTURE</span><h2>Pull the signal from the air.</h2><p class="l">Every project starts as something vague. The first job is to capture what matters and leave the rest.</p>
+<div class="proj"><article><h3>Tideline</h3><p>Wayfinding and design system for a regional transit app, from tokens to React Native.</p><small>2.3M RIDERS</small></article><article><h3>Loomwork</h3><p>A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.</p><small>BETA</small></article><article><h3>Fieldnote</h3><p>Offline-first notebook for field researchers. Two devices, no signal, no conflicts.</p><small>FIRST LAB TRIAL</small></article><article><h3>Murmur</h3><p>A voice interface for kitchens, prototyped on-device for wet hands and no network.</p><small>PROTOTYPE</small></article></div></section>
+<section class="st" id="skills"><span class="n">STAGE 02 · CONVERT</span><h2>Concentrate. Convert.</h2><p class="l">The same person turns the concentrate into a system and the system into code.</p><div class="gauges" id="gg"></div></section>
+<section class="st" id="writing"><span class="n">STAGE 03 · REFINE</span><h2>Refine in public.</h2><p class="l">Notes from the process.</p><div class="wr"><a href="#writing">Tokens are an API, so version them<span>NOV 2026</span></a><a href="#writing">What a transit app taught me about empty states<span>SEP 2026</span></a><a href="#writing">Offline-first without the word "sync"<span>JUN 2026</span></a><a href="#writing">Designing for wet hands and no network<span>MAR 2026</span></a></div></section>
+<section class="st" id="about"><span class="n">STAGE 04 · OUTPUT</span><p class="big">11 yrs</p><p class="l" style="margin-top:20px">between the design file and the shipped build. Small teams, hard constraints, products that still run on one bar of signal.</p></section>
+<section class="st" id="contact" style="min-height:70vh"><span class="n">DELIVERY</span><h2>Fill the tank.</h2><p class="l">One project slot open this quarter.</p><div><a class="mail" href="mailto:hello@juno.example">hello@juno.example</a></div></section>
+</div></div>
+<footer><span>© 2026 JUNO ARAI · PLACEHOLDER CONTENT</span><span>NO CARBON WAS CAPTURED IN THE MAKING OF THIS PAGE</span></footer>
+<div class="meter" aria-live="off">LINE FILL <b id="pct">0%</b></div>
+<script>
+const $=s=>document.querySelector(s);
+const G=[["Design systems",94],["Engineering",90],["Interaction",86],["Motion",78],["Accessibility",92],["Offline-first",82]];
+$('#gg').innerHTML=G.map(([n,v])=>`<div class="gauge"><svg viewBox="0 0 120 70"><path d="M10 64 A50 50 0 0 1 110 64" fill="none" stroke="#22242a" stroke-width="8" stroke-linecap="round"/><path class="ga" data-v="${v}" d="M10 64 A50 50 0 0 1 110 64" fill="none" stroke="#ff9a1f" stroke-width="8" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/><text x="60" y="58" text-anchor="middle" fill="#f1ede4" font-family="Archivo,sans-serif" font-weight="700" font-size="20">${v}</text></svg><b>${n}</b><span>OCTANE</span></div>`).join('');
+const lvl=$('#lvl'),flow=document.querySelector('.flow'),dash=$('#dash');let off=0;
+function upd(){const r=flow.getBoundingClientRect(),h=r.height-innerHeight*.6;const p=Math.min(1,Math.max(0,(innerHeight*.5-r.top)/h));lvl.setAttribute('height',p*800);$('#pct').textContent=Math.round(p*100)+'%';
+[['n1',.32],['n2',.55],['n3',.85]].forEach(([id,t])=>$('#'+id).setAttribute('stroke',p>t?'#ff9a1f':'#22242a'));
+document.querySelectorAll('.ga').forEach(g=>{const rr=g.getBoundingClientRect();if(rr.top<innerHeight*.85)g.style.strokeDashoffset=157*(1-g.dataset.v/100)})}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+document.querySelectorAll('.ga').forEach(g=>g.style.transition='stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function f(){off-=.6;dash.setAttribute('stroke-dashoffset',off);requestAnimationFrame(f)})();
+</script>
+</body></html>

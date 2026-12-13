@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Statement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f0;--ink:#0b0b0b;--mut:#7a7a74;--line:#d3d3cc;--acc:#2e2bff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px 2.4vw;mix-blend-mode:difference;color:#fff}
+header b{font:800 20px "Big Shoulders Display",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+header nav{display:flex;gap:18px;font:500 14px "Familjen Grotesk"}header nav a,header nav button{text-decoration:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+header nav a:hover,header nav button:hover{text-decoration:underline}
+.hero{min-height:100vh;overflow-x:clip;display:flex;flex-direction:column;justify-content:flex-end;padding:0 2.4vw 4vh}
+.kin{font-family:"Big Shoulders Display",sans-serif;font-size:min(15vw,270px);line-height:.8;text-transform:uppercase;margin:0;letter-spacing:-.01em;user-select:none}
+.kin .ln{display:block;white-space:nowrap}
+.kin .c{display:inline-block;font-variation-settings:"wght" var(--w,200);transition:font-variation-settings .25s}
+.kin .ln.it{color:var(--acc)}
+.sub{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:3vh;font-size:19px}
+.sub p{max-width:42ch;margin:0}.sub>span{color:var(--mut);font-size:14px}
+.rot{display:inline-block;color:var(--acc);min-width:5ch}
+.lbl{display:flex;justify-content:space-between;padding:0 2.4vw 14px;font:500 13px "Familjen Grotesk";color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.idx{border-top:1px solid var(--ink);margin:0 2.4vw}
+.row{display:grid;grid-template-columns:60px 1fr 180px 80px;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.row .n,.row .y,.row .c{font:500 14px "Familjen Grotesk";color:var(--mut)}
+.row .t{font:700 clamp(34px,5.4vw,84px)/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase;letter-spacing:-.005em;transition:transform .4s cubic-bezier(.2,.8,.2,1),color .2s}
+.row:hover .t,.row:focus-visible .t{transform:translateX(18px);color:var(--acc)}
+.row .y{text-align:right}
+.pv{position:fixed;left:0;top:0;width:300px;height:370px;pointer-events:none;z-index:25;border-radius:4px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-4deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.pv.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--r,0deg))}
+.pv svg{width:100%;height:100%;display:block}
+.blk{padding:16vh 2.4vw}
+.blk h2{font:800 clamp(40px,7vw,120px)/.85 "Big Shoulders Display";text-transform:uppercase;margin:0 0 40px;letter-spacing:-.005em}
+.wr .row{grid-template-columns:110px 1fr 80px}.wr .row .t{font-size:clamp(26px,3.4vw,52px);line-height:.95}
+.mq{overflow:hidden;background:var(--ink);color:var(--bg);display:block;text-decoration:none;padding:3vh 0}
+.mq .tr{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq:hover .tr{animation-duration:9s}.mq:hover{background:var(--acc)}
+.mq span{font:800 clamp(56px,9vw,150px)/1 "Big Shoulders Display";text-transform:uppercase;padding-right:.4em;white-space:nowrap}
+.mq span i{font-style:normal;color:var(--acc)}.mq:hover span i{color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px 2.4vw;font:500 13px "Familjen Grotesk";color:var(--mut)}
+dialog{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--ink);color:var(--bg)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog[open]{animation:dl .6s cubic-bezier(.7,0,.2,1)}@keyframes dl{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.dlg{min-height:100%;padding:16px 2.4vw 6vh;display:grid;grid-template-rows:auto 1fr auto;gap:5vh}
+.dlg .tp{display:flex;justify-content:space-between;align-items:center}.dlg .tp b{font:800 20px "Big Shoulders Display";text-transform:uppercase}
+.dlg button{font:500 14px "Familjen Grotesk";background:var(--bg);color:var(--ink);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.dlg h2{font:800 clamp(48px,8.4vw,150px)/.85 "Big Shoulders Display";text-transform:uppercase;margin:0;align-self:end}
+.dlg .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:4vw;font-size:18px}.dlg .cols p{margin:0}
+.dlg ul{list-style:none;margin:0;padding:0}.dlg li{border-top:1px solid #333;padding:8px 0}.dlg .m{color:#8b8b85;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+@media(max-width:760px){.row{grid-template-columns:36px 1fr}.row .c,.row .y{display:none}.wr .row{grid-template-columns:1fr}.wr .row .n{display:none}.sub{flex-direction:column;align-items:start}.dlg .cols{grid-template-columns:1fr}.pv{display:none}header nav a{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.mq .tr{animation:none}dialog[open]{animation:none}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav><a href="#work">Work</a><a href="#writing">Writing</a><button id="ab" aria-haspopup="dialog">About</button><a href="#contact">Contact</a></nav></header>
+<section class="hero"><h1 class="kin" id="kin" aria-label="Juno Arai, designer and engineer"><span class="ln">Juno Arai</span><span class="ln it">Designs &amp;</span><span class="ln">Engineers</span></h1>
+<div class="sub"><p>Interfaces that <span class="rot" id="rot">ship</span> without a handoff. Eleven years, Lisbon based, one pair of hands from first token to production build.</p><span>Move across the type ↖</span></div></section>
+<div class="lbl" id="work"><span>Selected work</span><span>(04)</span></div>
+<div class="idx" id="idx"></div>
+<section class="blk wr" id="writing"><h2>Writing</h2><div class="idx" style="margin:0" id="wl"></div></section>
+<a class="mq" id="contact" href="mailto:hello@juno.example" aria-label="Email hello@juno.example"><div class="tr" aria-hidden="true"><span>Let's work together <i>✺</i> hello@juno.example <i>✺</i></span><span>Let's work together <i>✺</i> hello@juno.example <i>✺</i></span></div></a>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Lisbon · UTC+0</span></footer>
+<div class="pv" id="pv" aria-hidden="true"></div>
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg"><div class="tp"><b>About</b><button id="dx">Close ✕</button></div><h2 id="dlg-t">Between the file and the build.</h2>
+<div class="cols"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+<div><p class="m">Practice</p><ul><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li></ul></div>
+<div><p class="m">Also</p><ul><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li><li><a href="mailto:hello@juno.example">hello@juno.example</a></li></ul></div></div></div></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// kinetic type: per-letter weight follows the cursor
+$$('#kin .ln').forEach(l=>{l.setAttribute('aria-hidden','true');l.innerHTML=[...l.textContent].map(ch=>ch===' '?' ':`<span class="c">${ch}</span>`).join('')});
+const cs=$$('#kin .c');let mx=-1e4,my=-1e4;
+function kin(){const fl=reduce?0:1;cs.forEach(c=>{const r=c.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-mx,r.top+r.height/2-my);const w=fl?Math.round(200+700*Math.max(0,1-d/360)):800;c.style.setProperty('--w',w)})}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;kin()},{passive:true});addEventListener('scroll',kin,{passive:true});
+// idle wave before the first move
+let t=0,moved=false;addEventListener('pointermove',()=>moved=true,{once:true});
+(function wave(){if(moved||reduce){kin();return}t+=.03;cs.forEach((c,i)=>c.style.setProperty('--w',Math.round(500+400*Math.sin(t+i*.45))));requestAnimationFrame(wave)})();
+// rotating verb
+const V=['ship','scale','hold up','work offline'];let vi=0;if(!reduce)setInterval(()=>{vi=(vi+1)%V.length;$('#rot').textContent=V[vi]},1800);
+// index rows with preview
+const P=[["Tideline","System, mobile","2026","#1d3557",'<g fill="none" stroke="#f4f4f0" stroke-width="8"><path d="M-10 280C80 230 160 330 260 280S420 230 420 230"/><path d="M-10 330C80 280 160 380 260 330S420 280 420 280"/></g><circle cx="270" cy="130" r="50" fill="#2e2bff"/>'],
+["Loomwork","Tool, WebGL","2025","#e5e1d6",'<g fill="#0b0b0b">'+Array.from({length:6},(_,i)=>`<circle cx="${60+i*50}" cy="${200+Math.sin(i*1.2)*90}" r="${12+i*3}"/>`).join('')+'</g>'],
+["Fieldnote","iOS, offline","2025","#2e2bff",'<rect x="80" y="70" width="240" height="320" fill="#f4f4f0"/><g stroke="#2e2bff" stroke-width="4">'+Array.from({length:8},(_,i)=>`<path d="M110 ${120+i*30}H${290-(i%3)*40}"/>`).join('')+'</g>'],
+["Murmur","Voice, prototype","2024","#0b0b0b",'<g stroke="#f4f4f0" stroke-width="12" stroke-linecap="round">'+Array.from({length:9},(_,i)=>`<path d="M${80+i*30} ${230-Math.abs(Math.sin(i))*110}V${230+Math.abs(Math.sin(i))*110}"/>`).join('')+'</g>']];
+const svg=(bg,a)=>`<svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice"><rect width="400" height="460" fill="${bg}"/>${a}</svg>`;
+const D=["Wayfinding and design system for a regional transit app, from tokens to React Native.","A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.","Offline-first notebook for field researchers. Two devices, no signal, no conflicts.","A voice interface for kitchens, prototyped on-device for wet hands and no network."];
+$('#idx').innerHTML=P.map(([n,c,y],i)=>`<a class="row" href="#work" data-p="${i}" title="${D[i]}"><span class="n">0${i+1}</span><span class="t">${n}</span><span class="c">${c}</span><span class="y">${y}</span></a>`).join('');
+const W=[["Nov 2026","Tokens are an API, so version them","9 min"],["Sep 2026","What a transit app taught me about empty states","6 min"],["Jun 2026","Offline-first without the word \"sync\"","12 min"],["Mar 2026","Designing for wet hands and no network","7 min"]];
+$('#wl').innerHTML=W.map(([d,t,m])=>`<a class="row" href="#writing"><span class="n">${d}</span><span class="t">${t}</span><span class="y">${m}</span></a>`).join('');
+const pv=$('#pv');let px=0,py=0,tx=0,ty=0,on=false,cur=-1;
+$('#idx').addEventListener('pointerover',e=>{const r=e.target.closest('.row');if(!r)return;const i=+r.dataset.p;if(i!==cur){cur=i;pv.innerHTML=svg(P[i][3],P[i][4]);pv.style.setProperty('--r',(i%2?3:-3)+'deg')}on=true;pv.classList.add('on')});
+$('#idx').addEventListener('pointerleave',()=>{on=false;pv.classList.remove('on')});
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+(function follow(){const k=reduce?1:.16;px+=(tx-px)*k;py+=(ty-py)*k;pv.style.left=px+'px';pv.style.top=py+'px';requestAnimationFrame(follow)})();
+// about modal
+const dlg=$('#dlg');$('#ab').onclick=()=>dlg.showModal();$('#dx').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script>
+</body></html>

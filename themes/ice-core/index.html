@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Ice Core</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04070d;--ink:#e8f4ff;--mut:#7f95ad;--ice:#9fe7ff;--line:rgba(159,231,255,.18);--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:1px solid var(--ice);outline-offset:4px}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.frame{position:fixed;inset:14px;border:1px solid var(--line);pointer-events:none;z-index:30}
+.frame i{position:absolute;width:12px;height:12px;border-color:var(--ice);border-style:solid}.frame i:nth-child(1){left:-1px;top:-1px;border-width:1px 0 0 1px}.frame i:nth-child(2){right:-1px;top:-1px;border-width:1px 1px 0 0}.frame i:nth-child(3){left:-1px;bottom:-1px;border-width:0 0 1px 1px}.frame i:nth-child(4){right:-1px;bottom:-1px;border-width:0 1px 1px 0}
+header{position:fixed;z-index:31;left:34px;right:34px;top:26px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+header nav{display:flex;gap:22px}header a{text-decoration:none;color:var(--mut)}header a:hover{color:var(--ice)}
+.hero{height:100vh;min-height:600px;position:relative;display:grid;place-items:center}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.ht{position:relative;text-align:center;pointer-events:none}
+h1{font:300 clamp(40px,8vw,120px)/.95 Unbounded,system-ui,sans-serif;letter-spacing:-.03em;margin:0;text-shadow:0 0 40px rgba(159,231,255,.35)}
+h1 b{font-weight:700}
+.ht p{color:var(--mut);letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin:18px 0 0}
+.read{position:absolute;left:34px;bottom:34px;font-size:11px;color:var(--mut);line-height:1.8;letter-spacing:.08em}.read b{color:var(--ice);font-weight:400}
+.scr{position:absolute;right:34px;bottom:34px;font-size:11px;color:var(--mut);letter-spacing:.2em}
+section{padding:120px 8vw;position:relative}
+.lab{font-size:11px;color:var(--ice);letter-spacing:.24em;text-transform:uppercase;margin:0 0 18px;display:flex;gap:14px;align-items:center}.lab::after{content:"";flex:1;max-width:160px;height:1px;background:var(--line)}
+h2{font:300 clamp(30px,4.6vw,64px)/1.05 Unbounded,sans-serif;letter-spacing:-.03em;margin:0 0 50px;max-width:16ch}
+.cores{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.core{position:relative;border:1px solid var(--line);padding:22px 20px 26px;background:linear-gradient(180deg,rgba(159,231,255,.07),rgba(159,231,255,0));backdrop-filter:blur(6px);min-height:300px;display:flex;flex-direction:column;transition:border-color .3s,transform .4s;overflow:hidden}
+.core:hover,.core:focus-within{border-color:var(--ice);transform:translateY(-6px)}
+.core::before{content:"";position:absolute;inset:auto -40% -60% -40%;height:70%;background:radial-gradient(closest-side,rgba(159,231,255,.25),transparent);opacity:0;transition:opacity .4s}.core:hover::before{opacity:1}
+.core .id{font-size:11px;color:var(--mut);letter-spacing:.14em}.core h3{font:500 24px Unbounded,sans-serif;margin:auto 0 10px;letter-spacing:-.02em}.core p{color:var(--mut);margin:0;font-size:13.5px}
+.core .t{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.core .t span{font-size:10.5px;border:1px solid var(--line);padding:2px 7px;letter-spacing:.06em}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.spec div{padding:24px 20px 24px 0;border-bottom:1px solid var(--line)}.spec b{display:block;font:500 17px Unbounded,sans-serif;margin-bottom:4px;font-weight:500}.spec span{color:var(--mut);font-size:13px}
+.spec i{display:block;height:2px;background:var(--line);margin-top:14px;position:relative;overflow:hidden}.spec i::after{content:"";position:absolute;inset:0;width:var(--v);background:var(--ice);box-shadow:0 0 10px var(--ice)}
+.log a{display:grid;grid-template-columns:110px 1fr 70px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}.log a:first-child{border-top:1px solid var(--line)}
+.log time{color:var(--mut);font-size:12px}.log b{font:400 19px Unbounded,sans-serif;letter-spacing:-.01em;font-weight:300}.log span{color:var(--mut);text-align:right;font-size:12px}.log a:hover b{color:var(--ice)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}.ab p{color:#b9cbe0;font-size:16px;margin:0 0 14px}
+.ct{text-align:center;padding:160px 8vw}.ct h2{margin:0 auto 30px;max-width:none}
+.btn{display:inline-flex;gap:12px;align-items:center;border:1px solid var(--ice);padding:16px 28px;text-decoration:none;letter-spacing:.16em;text-transform:uppercase;font-size:12px;position:relative;overflow:hidden;transition:color .3s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ice);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}.btn:hover{color:#04070d}.btn:hover::before{transform:none}.btn{isolation:isolate}
+footer{padding:30px 34px 40px;display:flex;justify-content:space-between;font-size:11px;color:var(--mut);letter-spacing:.1em;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.cores{grid-template-columns:1fr 1fr}.spec{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr}header nav{display:none}}
+@media(max-width:560px){.cores,.spec{grid-template-columns:1fr}.core{min-height:220px}.log a{grid-template-columns:1fr;gap:4px}.log span{display:none}.read{display:none}}
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header><a href="#top" data-s>JUNO/ARAI</a><nav><a href="#work" data-s>Cores</a><a href="#skills" data-s>Spec</a><a href="#writing" data-s>Log</a><a href="#contact" data-s>Signal</a></nav></header>
+<div class="hero" id="top"><canvas id="c" aria-hidden="true"></canvas>
+<div class="ht"><h1 data-s>Frozen <b>precision</b></h1><p data-s>Designer-engineer · Systems · Interfaces</p></div>
+<div class="read" aria-hidden="true">TEMP <b>-41.6°C</b><br>PARTICLES <b id="pc">0</b><br>ROT <b id="rt">0.00</b></div><div class="scr" aria-hidden="true">SCROLL ↓</div></div>
+
+<section id="work"><p class="lab">01 · Cores</p><h2 data-s>Four samples drilled from eleven years.</h2><div class="cores" id="cores"></div></section>
+<section id="skills"><p class="lab">02 · Spec</p><h2 data-s>Composition of the ice.</h2><div class="spec" id="spec"></div></section>
+<section id="writing"><p class="lab">03 · Log</p><h2 data-s>Field log.</h2><div class="log"><a href="#writing"><time>2026.11</time><b>Tokens are an API, so version them</b><span>09 MIN</span></a><a href="#writing"><time>2026.09</time><b>What a transit app taught me about empty states</b><span>06 MIN</span></a><a href="#writing"><time>2026.06</time><b>Offline-first without the word "sync"</b><span>12 MIN</span></a><a href="#writing"><time>2026.03</time><b>Designing for wet hands and no network</b><span>07 MIN</span></a></div></section>
+<section id="about"><p class="lab">04 · Origin</p><div class="ab"><h2 data-s style="margin:0">Cold, clear, built to last.</h2><div><p>Juno Arai has spent eleven years in the gap between the design file and the shipped build: tokens, components, screens and the code behind them.</p><p>Small teams, hard constraints, products that still work with one bar of signal. Based in Lisbon.</p></div></div></section>
+<section class="ct" id="contact"><p class="lab" style="justify-content:center">05 · Signal</p><h2 data-s>Open a channel.</h2><a class="btn" href="mailto:hello@juno.example" data-s>hello@juno.example</a></section>
+<footer><span>© 2026 JUNO ARAI · PLACEHOLDER CONTENT</span><span>HOVER ANY HEADING TO DECODE IT</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[["C-01","Tideline","Wayfinding and design system for a regional transit app, from tokens to React Native.",["SYSTEM","RN"]],["C-02","Loomwork","A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.",["WEBGL","NODES"]],["C-03","Fieldnote","Offline-first notebook for field researchers. Two devices, no signal, no conflicts.",["SWIFT","CRDT"]],["C-04","Murmur","A voice interface for kitchens, prototyped on-device for wet hands and no network.",["VOICE","ON-DEVICE"]]];
+$('#cores').innerHTML=P.map(([i,n,d,t])=>`<article class="core" tabindex="0"><span class="id">${i} · DEPTH ${(Math.random()*900+100|0)}M</span><h3 data-s>${n}</h3><p>${d}</p><div class="t">${t.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+const S=[["Design systems","Tokens, theming, docs","94%"],["Product engineering","TypeScript, Swift, React Native","90%"],["Interaction","Prototypes that run","86%"],["WebGL & motion","Shaders, springs","78%"],["Accessibility","WCAG 2.2 AA","92%"],["Offline-first","CRDTs, local-first sync","82%"]];
+$('#spec').innerHTML=S.map(([a,b,v])=>`<div><b>${a}</b><span>${b}</span><i style="--v:${v}"></i></div>`).join('');
+// scramble decode
+const G='!<>-_\\/[]{}—=+*^?#ABCDEF0123456789';
+function scramble(el){if(reduce||el._run)return;const txt=el.dataset.t||(el.dataset.t=el.textContent);el._run=1;const html=el.innerHTML;let f=0;const N=txt.length;const q=[...txt].map((ch,i)=>({ch,s:Math.random()*18|0,e:(Math.random()*18|0)+18+i*.6}));
+(function tick(){let out='',d=0;q.forEach(o=>{if(f>=o.e){out+=o.ch;d++}else if(f>=o.s&&o.ch!==' '){out+=G[Math.random()*G.length|0]}else out+=o.ch});el.textContent=out;f++;if(d<N)requestAnimationFrame(tick);else{el.innerHTML=html;el._run=0}})()}
+$$('[data-s]').forEach(el=>{el.addEventListener('mouseenter',()=>scramble(el));el.addEventListener('focus',()=>scramble(el))});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);io.unobserve(e.target)}}),{threshold:.6});$$('h2[data-s]').forEach(h=>io.observe(h));
+setTimeout(()=>scramble($('h1')),200);
+// point cloud dome
+const cv=$('#c'),x=cv.getContext('2d');let W,H,dpr;function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',size);size();
+const pts=[];for(let i=0;i<1400;i++){const u=Math.random(),v=Math.random()*Math.PI*2,phi=Math.acos(u);const r=1+(Math.random()-.5)*.04;pts.push([Math.sin(phi)*Math.cos(v)*r,-Math.cos(phi)*r+.35,Math.sin(phi)*Math.sin(v)*r,Math.random()])}
+for(let i=0;i<500;i++){const a=Math.random()*Math.PI*2,r=Math.random()*1.9+.2;pts.push([Math.cos(a)*r,.36,Math.sin(a)*r,Math.random()*.5])}
+for(let i=0;i<220;i++){const t=Math.random(),a=(Math.random()-.5)*.9;pts.push([Math.sin(a)*.32,.36-t*.38,1+t*.55,Math.random()])}
+$('#pc').textContent=pts.length;
+let ry=0,mx=0,my=0,tmx=0,tmy=0;addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5});
+function draw(){mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;if(!reduce)ry+=.0025;x.clearRect(0,0,W,H);const s=Math.min(W,H)*.34,cy=Math.cos(ry+mx*1.2),sy=Math.sin(ry+mx*1.2),cx2=Math.cos(.35+my*.6),sx2=Math.sin(.35+my*.6);
+const sc=Math.max(0,1-scrollY/innerHeight);
+for(const p of pts){let X=p[0]*cy-p[2]*sy,Z=p[0]*sy+p[2]*cy,Y=p[1]*cx2-Z*sx2;Z=p[1]*sx2+Z*cx2;const k=3/(3+Z+1.5);const px=W/2+X*s*k,py=H*.52+Y*s*k;const a=(.25+.75*(1-(Z+1.5)/3))*(.5+p[3]*.5)*(.3+.7*sc);
+x.fillStyle=`rgba(${190+p[3]*60|0},${235},255,${a})`;const r=k*1.3;x.fillRect(px,py,r,r)}
+$('#rt').textContent=(ry%6.283).toFixed(2);requestAnimationFrame(draw)}draw();
+</script>
+</body></html>

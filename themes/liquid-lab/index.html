@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Liquid Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--mut:#6b6b6b;--bg:#f3f3f1;--blue:#1a2ffb;--line:#dcdcd8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:999px}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{position:fixed;z-index:30;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:18px 28px}
+.lg{font-weight:800;font-size:20px;letter-spacing:-.04em;text-decoration:none;display:flex;gap:8px;align-items:center}.lg i{width:16px;height:16px;border-radius:50%;background:var(--blue)}
+.pill{display:flex;gap:4px;background:#fff;padding:5px;border-radius:999px;box-shadow:0 1px 0 rgba(0,0,0,.05)}.pill a{text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}.pill a:hover{background:var(--ink);color:#fff}
+.cta{background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14px;text-decoration:none}.cta:hover{background:var(--blue)}
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;cursor:none}
+.goo{position:absolute;inset:0;filter:url(#goo)}
+.b{position:absolute;left:0;top:0;border-radius:50%;background:var(--blue);will-change:transform}
+.cur{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;left:-20px;top:-20px;z-index:4}
+.ht{position:absolute;left:28px;right:28px;bottom:40px;z-index:3;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;mix-blend-mode:difference;color:#fff}
+h1{font:800 clamp(56px,11vw,180px)/.86 Manrope,sans-serif;letter-spacing:-.065em;margin:0}
+.ht p{max-width:28ch;margin:0 0 10px;font-size:18px}
+.tip{position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:3;background:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+section{padding:120px 28px}
+.eb{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 20px}.eb::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}
+h2{font:800 clamp(40px,6.4vw,100px)/.92 Manrope,sans-serif;letter-spacing:-.055em;margin:0 0 60px;max-width:13ch}
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:#fff;border-radius:28px;overflow:hidden;text-decoration:none;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:scale(.985)}
+.card .vis{height:340px;position:relative;overflow:hidden;background:var(--c)}
+.card .vis i{position:absolute;border-radius:50%;background:rgba(255,255,255,.85);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card:hover .vis i:nth-child(1){transform:translate(30px,-20px) scale(1.2)}.card:hover .vis i:nth-child(2){transform:translate(-40px,20px) scale(.8)}.card:hover .vis i:nth-child(3){transform:translate(10px,30px) scale(1.3)}
+.card .tx{display:flex;justify-content:space-between;gap:20px;padding:22px 26px 26px;align-items:flex-start}.card h3{margin:0;font-size:28px;letter-spacing:-.04em;font-weight:800}.card p{margin:4px 0 0;color:var(--mut);font-size:15px;max-width:40ch}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.tags span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.sk{display:flex;flex-wrap:wrap;gap:12px;max-width:1100px}.sk span{font:800 clamp(26px,3.6vw,52px)/1 Manrope;letter-spacing:-.05em;border:2px solid var(--ink);border-radius:999px;padding:12px 28px;transition:background .3s,color .3s}.sk span:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.wr{border-top:1px solid var(--line)}.wr a{display:flex;justify-content:space-between;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;font:700 clamp(20px,2.6vw,34px)/1.15 Manrope;letter-spacing:-.04em;align-items:center}
+.wr a span{font-size:14px;color:var(--mut);letter-spacing:0;white-space:nowrap}.wr a::after{content:"→";width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px;flex:none;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}.wr a:hover::after{transform:scale(1)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:40px}.ab p{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:600}.ab p+p{color:var(--mut)}
+.end{background:var(--blue);color:#fff;border-radius:40px;margin:0 20px 20px;padding:120px 40px;text-align:center;position:relative;overflow:hidden}
+.end h2{margin:0 auto 34px;color:#fff}.end a.big{display:inline-block;background:#fff;color:var(--ink);font-weight:800;font-size:20px;padding:20px 34px;border-radius:999px;text-decoration:none}.end a.big:hover{transform:scale(1.05)}
+footer{display:flex;justify-content:space-between;padding:10px 28px 28px;color:var(--mut);font-size:14px;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.pill{display:none}.work,.ab{grid-template-columns:1fr}.ht{flex-direction:column;align-items:flex-start}.card .vis{height:240px}.card .tx{flex-direction:column}.tags{justify-content:flex-start}.hero{cursor:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="18" result="b"/><feColorMatrix in="b" mode="matrix" values="0 0 0 0 .102  0 0 0 0 .184  0 0 0 0 .984  0 0 0 30 -12"/></filter></svg>
+<header><a class="lg" href="#top"><i></i>juno arai</a><nav class="pill"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#writing">Writing</a><a href="#about">About</a></nav><a class="cta" href="#contact">Let's talk</a></header>
+<div class="hero" id="top" aria-label="Liquid blobs follow your cursor; click or tap to split off a drop.">
+<div class="goo" id="pool"></div><div class="cur" id="cur"></div>
+<span class="tip">Move to stir · click to drip</span>
+<div class="ht"><h1>Beyond<br>the mock.</h1><p>Juno Arai is a designer-engineer making interfaces that move like they were poured, not placed.</p></div></div>
+
+<section id="work"><p class="eb">Selected work</p><h2>Things that flow from file to build.</h2><div class="work" id="wk"></div></section>
+<section id="skills"><p class="eb">Capabilities</p><h2>What's in the beaker.</h2><div class="sk"><span>Design systems</span><span>Product engineering</span><span>Interaction</span><span>WebGL</span><span>Motion</span><span>Accessibility</span><span>Offline-first</span></div></section>
+<section id="writing"><p class="eb">Writing</p><h2>Lab notes.</h2><div class="wr"><a href="#writing">Tokens are an API, so version them<span>Nov 2026</span></a><a href="#writing">What a transit app taught me about empty states<span>Sep 2026</span></a><a href="#writing">Offline-first without the word "sync"<span>Jun 2026</span></a><a href="#writing">Designing for wet hands and no network<span>Mar 2026</span></a></div></section>
+<section id="about"><p class="eb">About</p><div class="ab"><p>Eleven years in the gap between the design file and the shipped build.</p><p>I like small teams, hard constraints and products that still work with one bar of signal. Lisbon-based, working everywhere.</p></div></section>
+<div class="end" id="contact"><h2>Got something liquid in mind?</h2><a class="big" href="mailto:hello@juno.example">hello@juno.example</a></div>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Made with one SVG filter</span></footer>
+<script>
+const $=s=>document.querySelector(s);
+const P=[["Tideline","Wayfinding and design system for a regional transit app, from tokens to React Native.",["Design system","React Native"],"#1a2ffb"],["Loomwork","A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.",["WebGL","Node editor"],"#0a0a0a"],["Fieldnote","Offline-first notebook for field researchers. Two devices, no signal, no conflicts.",["Swift","CRDT"],"#c9d1ff"],["Murmur","A voice interface for kitchens, prototyped on-device for wet hands and no network.",["Voice","On-device"],"#ff5c39"]];
+$('#wk').innerHTML=P.map(([n,d,t,c],i)=>`<a class="card" href="#contact" style="--c:${c}"><div class="vis"><i style="width:180px;height:180px;left:${12+i*6}%;top:20%"></i><i style="width:120px;height:120px;left:52%;top:${40-i*4}%"></i><i style="width:70px;height:70px;left:72%;top:18%"></i></div><div class="tx"><div><h3>${n}</h3><p>${d}</p></div><div class="tags">${t.map(x=>`<span>${x}</span>`).join('')}</div></div></a>`).join('');
+const hero=$('#top'),goo=$("#pool"),cur=$('#cur');const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H;function size(){W=hero.clientWidth;H=hero.clientHeight}addEventListener('resize',size);size();
+const blobs=[];function add(x,y,r,home){const e=document.createElement('div');e.className='b';e.style.width=e.style.height=r*2+'px';goo.append(e);const b={e,x,y,vx:0,vy:0,r,home,life:home?1e9:900};blobs.push(b);return b}
+// resting blobs
+const homes=[[.62,.38,120],[.76,.52,90],[.55,.6,70],[.84,.3,60],[.7,.25,46]];homes.forEach(([a,b,r])=>add(a*W,b*H,r,[a,b]));
+const lead=add(W*.5,H*.5,64,null);lead.life=1e9;lead.lead=1;
+let mx=W*.62,my=H*.45,inside=false;
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;inside=true;cur.style.transform=`translate(${mx+15}px,${my+15}px)`});
+hero.addEventListener('pointerleave',()=>inside=false);
+hero.addEventListener('pointerdown',e=>{const r=hero.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;for(let i=0;i<3;i++){const b=add(x,y,26+Math.random()*24,null);b.vx=(Math.random()-.5)*14;b.vy=-6-Math.random()*8}});
+let t=0;function step(){t+=.016;
+blobs.forEach(b=>{let tx,ty,k=.02;
+if(b.lead){tx=inside?mx:W*(.62+Math.sin(t*.7)*.12);ty=inside?my:H*(.45+Math.cos(t*.9)*.12);k=.12}
+else if(b.home){tx=b.home[0]*W+Math.sin(t+b.r)*18;ty=b.home[1]*H+Math.cos(t*1.3+b.r)*14;const dx=lead.x-b.x,dy=lead.y-b.y,d=Math.hypot(dx,dy);if(d<220){tx+=dx*.35;ty+=dy*.35}}
+else{b.vy+=.35;b.life-=16;tx=b.x+b.vx;ty=b.y+b.vy}
+if(b.home||b.lead){b.vx=(b.vx+(tx-b.x)*k)*.82;b.vy=(b.vy+(ty-b.y)*k)*.82}
+b.x+=b.vx;b.y+=b.vy;if(!b.home&&!b.lead&&b.y>H-b.r){b.y=H-b.r;b.vy*=-.4;b.vx*=.8}
+const s=!b.home&&!b.lead?Math.max(.2,Math.min(1,b.life/400)):1;b.e.style.transform=`translate(${b.x-b.r}px,${b.y-b.r}px) scale(${s})`});
+for(let i=blobs.length-1;i>=0;i--)if(blobs[i].life<=0){blobs[i].e.remove();blobs.splice(i,1)}
+if(!reduce)requestAnimationFrame(step)}
+step();if(reduce)blobs.forEach(b=>b.e.style.transform=`translate(${b.x-b.r}px,${b.y-b.r}px)`);
+</script>
+</body></html>

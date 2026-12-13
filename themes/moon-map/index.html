@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Moon Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--ink:#ececea;--mut:#8a8a86;--line:rgba(236,236,234,.16);--sig:#f2c94c;--mono:"Chivo Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 Chivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 3vw;border-bottom:1px solid var(--line);font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.top b{font:900 15px Chivo;letter-spacing:-.01em;text-transform:none}
+.clk{display:flex;gap:22px}.clk span{color:var(--mut)}.clk b{font:500 12px var(--mono);color:var(--sig);letter-spacing:.08em}
+.map{position:relative;height:calc(100vh - 50px);min-height:520px;overflow:hidden;background:#111;cursor:grab;outline:none}
+.map.drag{cursor:grabbing}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hs{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.hs i{width:18px;height:18px;border-radius:50%;border:2px solid var(--sig);position:relative;flex:none;background:rgba(0,0,0,.4)}
+.hs i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--sig);opacity:.6;animation:ping 2.2s ease-out infinite}
+@keyframes ping{from{transform:scale(.5);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.hs span{background:rgba(5,5,5,.75);padding:4px 8px;border:1px solid var(--line)}
+.hs.on i{background:var(--sig)}.hs.on span{border-color:var(--sig);color:var(--sig)}
+.hud{position:absolute;left:3vw;top:22px;max-width:440px;pointer-events:none}
+.hud h1{font:900 clamp(40px,5.4vw,84px)/.9 Chivo;letter-spacing:-.045em;margin:0 0 14px;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.hud p{color:#c9c9c5;margin:0;font-size:16px;text-shadow:0 1px 14px rgba(0,0,0,.8);max-width:36ch}
+.zm{position:absolute;right:3vw;top:22px;display:flex;flex-direction:column;gap:6px}
+.zm button,.ls button{font:500 12px var(--mono);background:rgba(5,5,5,.8);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.zm button{width:40px;height:40px;font-size:18px}.zm button:hover,.ls button:hover{border-color:var(--sig)}
+.mini{position:absolute;right:3vw;bottom:22px;width:180px;aspect-ratio:3/2;border:1px solid var(--line);background:#222 center/cover;pointer-events:none}
+.mini i{position:absolute;border:1px solid var(--sig)}
+.ls{position:absolute;left:3vw;bottom:22px;display:flex;flex-wrap:wrap;gap:6px;max-width:60%}
+.ls button{padding:8px 10px;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.ls button[aria-pressed=true]{border-color:var(--sig);color:var(--sig)}
+.hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(5,5,5,.85);padding:10px 14px;border:1px solid var(--line);opacity:0;transition:opacity .3s;pointer-events:none}
+.hint.on{opacity:1}
+.card{position:absolute;right:3vw;top:130px;width:min(340px,calc(100% - 6vw));background:rgba(5,5,5,.9);border:1px solid var(--sig);padding:20px;backdrop-filter:blur(6px)}
+.card[hidden]{display:none}
+.card .k{font:500 11px var(--mono);letter-spacing:.1em;color:var(--sig);text-transform:uppercase;margin:0 0 8px}
+.card h2{font:900 30px/1 Chivo;letter-spacing:-.03em;margin:0 0 10px}.card p{margin:0 0 12px;color:#c9c9c5;font-size:15px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font:400 11px var(--mono);margin:0;color:var(--mut)}.card dd{margin:0;color:var(--ink)}
+.card .x{position:absolute;right:10px;top:10px;background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+section{padding:12vh 3vw;border-top:1px solid var(--line)}
+.sk{font:500 12px var(--mono);letter-spacing:.1em;color:var(--sig);text-transform:uppercase;margin:0 0 16px}
+h3{font:900 clamp(36px,4.6vw,68px)/.95 Chivo;letter-spacing:-.045em;margin:0 0 36px;max-width:16ch}
+.log{border-top:1px solid var(--line)}.log a{display:grid;grid-template-columns:150px 1fr auto;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}.log a:hover b{color:var(--sig)}
+.log time,.log span{font:400 12px var(--mono);color:var(--mut)}.log b{font:400 22px/1.3 Chivo}
+.crew{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw}.crew p{font-size:22px;margin:0}.crew ul{list-style:none;margin:0;padding:0;font:400 13px var(--mono);border-top:1px solid var(--line)}.crew li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.crew li span{color:var(--mut)}
+.cta{font:900 clamp(32px,5.6vw,84px)/1 Chivo;letter-spacing:-.05em;text-decoration:none}.cta:hover{color:var(--sig)}
+footer{padding:22px 3vw;font:400 11px var(--mono);color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);letter-spacing:.06em}
+@media(max-width:760px){.clk span.o{display:none}.mini{display:none}.map{touch-action:pan-y}.ls{max-width:none;right:3vw}.card{top:auto;bottom:110px}.log a{grid-template-columns:1fr}.crew{grid-template-columns:1fr}.hud p{display:none}.hud{right:70px}.hud h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><b>Juno Arai</b><div class="clk"><span class="o">Mission elapsed <b id="met">00:00:00</b></span><span>Surface time left <b id="left">21:00:00</b></span></div></div>
+<div class="map" id="map" tabindex="0" role="application" aria-label="Lunar surface map. Drag or use arrow keys to pan, plus and minus to zoom.">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div id="pins"></div>
+<div class="hud"><h1>Twenty-one hours on the surface.</h1><p>Juno Arai, designer-engineer. Drag the terrain, zoom with the buttons or Ctrl + scroll, and visit five landing sites.</p></div>
+<div class="zm"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset view" style="font-size:12px">⌂</button></div>
+<div class="card" id="card" hidden aria-live="polite"></div>
+<div class="ls" id="ls" role="group" aria-label="Landing sites"></div>
+<div class="mini" id="mini" aria-hidden="true"><i id="vp"></i></div>
+<div class="hint" id="hint">Use Ctrl + scroll to zoom</div>
+</div>
+<section id="log"><p class="sk">Mission log</p><h3>Transmissions from the surface.</h3><div class="log">
+<a href="#log"><time>T+ 2026.11</time><b>Tokens are an API, so version them</b><span>9 min</span></a>
+<a href="#log"><time>T+ 2026.09</time><b>What a transit app taught me about empty states</b><span>6 min</span></a>
+<a href="#log"><time>T+ 2026.06</time><b>Offline-first without the word "sync"</b><span>12 min</span></a>
+<a href="#log"><time>T+ 2026.03</time><b>Designing for wet hands and no network</b><span>7 min</span></a></div></section>
+<section id="crew"><p class="sk">Crew</p><div class="crew"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal, or none at all.</p><ul><li>Design systems<span>Primary</span></li><li>TypeScript / React Native<span>Primary</span></li><li>Swift<span>Secondary</span></li><li>WebGL<span>Secondary</span></li><li>Accessibility<span>Always on</span></li><li>Offline-first sync<span>Mission critical</span></li></ul></div></section>
+<section id="contact"><p class="sk">Return channel</p><a class="cta" href="mailto:hello@juno.example">hello@juno.example</a></section>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Procedural terrain · canvas 2D</span></footer>
+<script>
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// procedural lunar surface, drawn once
+const SW=2600,SH=1734;const sf=document.createElement('canvas');sf.width=SW;sf.height=SH;const s=sf.getContext('2d');
+let sd=21;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+s.fillStyle='#8a8985';s.fillRect(0,0,SW,SH);
+for(let i=0;i<14;i++){const x=rnd()*SW,y=rnd()*SH,r=200+rnd()*420;const g=s.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(40,40,42,.5)');g.addColorStop(.7,'rgba(40,40,42,.28)');g.addColorStop(1,'rgba(40,40,42,0)');s.fillStyle=g;s.beginPath();s.ellipse(x,y,r,r*(.6+rnd()*.5),rnd()*3,0,7);s.fill()}
+for(let i=0;i<26000;i++){const v=rnd();s.fillStyle=v<.5?`rgba(0,0,0,${rnd()*.09})`:`rgba(255,255,255,${rnd()*.07})`;s.fillRect(rnd()*SW,rnd()*SH,1+rnd()*3,1+rnd()*3)}
+function crater(x,y,r){// light from upper-left: shadow crescent on the inner upper-left wall, lit crescent lower-right
+s.save();s.beginPath();s.arc(x,y,r,0,7);s.clip();
+s.fillStyle=`rgba(0,0,0,${r>50?.24:.32})`;s.beginPath();s.arc(x,y,r,0,7);s.arc(x+r*.28,y+r*.28,r*.98,0,7,true);s.fill('evenodd');
+s.fillStyle='rgba(255,255,255,.13)';s.beginPath();s.arc(x,y,r,0,7);s.arc(x-r*.16,y-r*.16,r*.96,0,7,true);s.fill('evenodd');
+s.restore();
+s.lineWidth=Math.max(.6,r*.035);s.strokeStyle='rgba(255,255,255,.1)';s.beginPath();s.arc(x,y,r*1.03,Math.PI*.9,Math.PI*1.6);s.stroke();
+if(r>50){const g=s.createRadialGradient(x,y,r,x,y,r*2.4);g.addColorStop(0,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(255,255,255,0)');s.fillStyle=g;s.beginPath();s.arc(x,y,r*2.4,0,7);s.fill()}}
+for(let i=0;i<12;i++)crater(rnd()*SW,rnd()*SH,55+rnd()*80);for(let i=0;i<80;i++)crater(rnd()*SW,rnd()*SH,16+Math.pow(rnd(),2)*30);for(let i=0;i<1500;i++)crater(rnd()*SW,rnd()*SH,2+Math.pow(rnd(),3)*14);
+// sites in surface coords
+const SITES=[{x:960,y:1110,n:"Tideline",c:"Site A",d:"Wayfinding and design system for a regional transit app, from tokens to React Native.",dl:[["Role","Design system lead"],["Stack","Tokens, React Native"],["Riders","2.3M"]]},
+{x:1640,y:430,n:"Loomwork",c:"Site B",d:"A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.",dl:[["Role","Design and engineering"],["Stack","WebGL, TypeScript"],["Status","Open beta"]]},
+{x:1380,y:930,n:"Fieldnote",c:"Site C",d:"Offline-first notebook for field researchers. Two devices, no signal, no conflicts.",dl:[["Role","Product, iOS"],["Stack","Swift, CRDT"],["Signal","None required"]]},
+{x:2120,y:1180,n:"Murmur",c:"Site D",d:"A voice interface for kitchens, prototyped on-device for wet hands and no network.",dl:[["Role","Prototype lead"],["Stack","On-device speech"],["Status","Prototype"]]},
+{x:420,y:1330,n:"Contact",c:"Base",d:"Return channel open. One slot for 2027. Replies within 48 hours, Lisbon time.",dl:[["Email",'<a href="mailto:hello@juno.example">hello@juno.example</a>'],["Base","Lisbon, UTC+0"]]}];
+SITES.forEach(p=>crater(p.x+(rnd()-.5)*240,p.y+(rnd()-.5)*240,24+rnd()*22));
+$('#mini').style.backgroundImage=`url(${sf.toDataURL('image/jpeg',.6)})`;
+const map=$('#map'),cv=$('#cv'),c=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1);
+let cam={x:SW/2,y:SH/2,z:1},tgt={x:SW/2,y:SH/2,z:1},minZ=1;
+function size(){W=map.clientWidth;H=map.clientHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);minZ=Math.max(W/SW,H/SH);tgt.z=Math.max(tgt.z,minZ);cam.z=Math.max(cam.z,minZ);clampT()}
+function clampT(){tgt.z=Math.min(Math.max(tgt.z,minZ),minZ*4.5);const hw=W/2/tgt.z,hh=H/2/tgt.z;tgt.x=Math.min(SW-hw,Math.max(hw,tgt.x));tgt.y=Math.min(SH-hh,Math.max(hh,tgt.y))}
+$('#pins').innerHTML=SITES.map((p,i)=>`<button class="hs" data-i="${i}" tabindex="-1" aria-hidden="true"><i></i><span>${p.c} · ${p.n}</span></button>`).join('');
+$('#ls').innerHTML=SITES.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p.c} · ${p.n}</button>`).join('');
+const pins=[...document.querySelectorAll('.hs')],lsb=[...document.querySelectorAll('#ls button')];let sel=-1;
+function lat(p){const la=((SH/2-p.y)/SH*60).toFixed(1),lo=((p.x-SW/2)/SW*90).toFixed(1);return`${Math.abs(la)}°${la>=0?'N':'S'} ${Math.abs(lo)}°${lo>=0?'E':'W'}`}
+function go(i){sel=i;const p=SITES[i];tgt.x=p.x+(W>760?W*.12/(minZ*2.4):0);tgt.y=p.y;tgt.z=minZ*2.4;clampT();pins.forEach((b,k)=>b.classList.toggle('on',k===i));lsb.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+const cd=$('#card');cd.hidden=false;cd.innerHTML=`<button class="x" id="cx" aria-label="Close">✕</button><p class="k">${p.c} · ${lat(p)}</p><h2>${p.n}</h2><p>${p.d}</p><dl>${p.dl.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;$('#cx').onclick=()=>{cd.hidden=true;sel=-1;pins.forEach(b=>b.classList.remove('on'));lsb.forEach(b=>b.setAttribute('aria-pressed','false'))}}
+$('#pins').addEventListener('click',e=>{const b=e.target.closest('.hs');if(b&&!moved)go(+b.dataset.i)});
+$('#ls').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+// pan + zoom
+let drag=null,moved=false;
+map.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.card'))return;drag={x:e.clientX,y:e.clientY,cx:tgt.x,cy:tgt.y};moved=false;map.classList.add('drag');map.setPointerCapture(e.pointerId)});
+map.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;tgt.x=drag.cx-dx/tgt.z;tgt.y=drag.cy-dy/tgt.z;clampT();if(reduce)Object.assign(cam,tgt)});
+const end=()=>{drag=null;map.classList.remove('drag');setTimeout(()=>moved=false,0)};map.addEventListener('pointerup',end);map.addEventListener('pointercancel',end);
+function zoomAt(f,sx=W/2,sy=H/2){const wx=cam.x+(sx-W/2)/cam.z,wy=cam.y+(sy-H/2)/cam.z;tgt.z*=f;clampT();tgt.x=wx-(sx-W/2)/tgt.z;tgt.y=wy-(sy-H/2)/tgt.z;clampT()}
+let ht;map.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)){$('#hint').classList.add('on');clearTimeout(ht);ht=setTimeout(()=>$('#hint').classList.remove('on'),900);return}e.preventDefault();const r=map.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0025),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('#zi').onclick=()=>zoomAt(1.4);$('#zo').onclick=()=>zoomAt(1/1.4);$('#zr').onclick=()=>{tgt={x:SW/2,y:SH/2,z:minZ};clampT()};
+map.addEventListener('keydown',e=>{if(e.target!==map)return;const st=80/tgt.z;const m={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];if(m){e.preventDefault();tgt.x+=m[0];tgt.y+=m[1];clampT()}else if(e.key==='+'||e.key==='='){zoomAt(1.3)}else if(e.key==='-'){zoomAt(1/1.3)}});
+addEventListener('resize',size);size();cam={...tgt};
+function frame(){const k=reduce?1:.14;cam.x+=(tgt.x-cam.x)*k;cam.y+=(tgt.y-cam.y)*k;cam.z+=(tgt.z-cam.z)*k;
+const sw=W/cam.z,sh=H/cam.z;c.imageSmoothingQuality='high';c.drawImage(sf,cam.x-sw/2,cam.y-sh/2,sw,sh,0,0,W,H);
+// terminator shading on the right edge for depth
+const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(0,0,0,.25)');g.addColorStop(.35,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.35)');c.fillStyle=g;c.fillRect(0,0,W,H);
+pins.forEach((b,i)=>{const p=SITES[i];b.style.transform=`translate(${(p.x-cam.x)*cam.z+W/2}px,${(p.y-cam.y)*cam.z+H/2}px) translate(-9px,-50%)`});
+const vp=$('#vp');vp.style.left=((cam.x-sw/2)/SW*100)+'%';vp.style.top=((cam.y-sh/2)/SH*100)+'%';vp.style.width=(sw/SW*100)+'%';vp.style.height=(sh/SH*100)+'%';
+requestAnimationFrame(frame)}
+frame();
+// mission clocks
+const t0=Date.now(),pad=n=>String(n).padStart(2,'0'),fmt=s=>`${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`;
+setInterval(()=>{const e=Math.floor((Date.now()-t0)/1000);$('#met').textContent=fmt(e);$('#left').textContent=fmt(Math.max(0,21*3600-e))},1000);
+</script>
+</body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Object Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600;800&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e7e6e2;--ink:#151515;--mut:#77756f;--line:#c9c7c1;--acc:#ff4f00;--mono:"Red Hat Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 Geologica,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 3vw;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+header .ph{display:flex;gap:4px}header .ph span{padding:4px 8px;border:1px solid var(--line);border-radius:999px;transition:all .3s}header .ph span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.study{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.txt{padding:0 3vw}
+.pn{min-height:110vh;display:flex;flex-direction:column;justify-content:center;max-width:470px}
+.pn .k{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 16px}
+.pn h1,.pn h2{font:800 clamp(44px,5.6vw,88px)/.92 Geologica,sans-serif;letter-spacing:-.05em;margin:0 0 22px}
+.pn p{color:var(--mut);margin:0 0 16px;font-size:19px}
+.layers{list-style:none;padding:0;margin:8px 0 0;border-top:1px solid var(--ink)}
+.layers li{border-bottom:1px solid var(--line)}
+.layers button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px 1fr;gap:10px;width:100%;padding:14px 0;cursor:pointer}
+.layers button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.layers .n{font:500 12px var(--mono);color:var(--mut);padding-top:4px}.layers b{font:600 20px Geologica;letter-spacing:-.02em;display:block}.layers span.d{color:var(--mut);font-size:15px;display:block;max-height:0;overflow:hidden;transition:max-height .4s}
+.layers li.on b{color:var(--acc)}.layers li.on span.d{max-height:120px}
+.stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;perspective:1400px;overflow:hidden}
+.obj{position:relative;width:min(30vw,300px);aspect-ratio:1;transform-style:preserve-3d}
+.ly{position:absolute;inset:0;border-radius:22%;transform-style:preserve-3d;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:background .3s,filter .3s}
+.ly.top{background:linear-gradient(140deg,#fbfaf7,#d9d7d1);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset 0 -10px 30px rgba(0,0,0,.08)}
+.ly.top svg{width:42%;height:42%}
+.ly.hi{background:var(--acc)!important}
+.draw{position:absolute;inset:-18%;pointer-events:none;opacity:0;transition:opacity .4s}
+.draw *{fill:none;stroke:var(--ink);stroke-width:1}.draw text{fill:var(--ink);stroke:none;font:500 11px var(--mono)}
+.cap{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+section.pl{padding:14vh 3vw;border-top:1px solid var(--line)}
+section.pl .k{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0 0 16px}
+h3{font:800 clamp(36px,4.6vw,68px)/.95 Geologica;letter-spacing:-.045em;margin:0 0 36px;max-width:16ch}
+.wr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.wr a{display:flex;flex-direction:column;justify-content:space-between;min-height:220px;text-decoration:none;background:#f3f2ef;border-radius:18px;padding:22px;transition:transform .3s}.wr a:hover{transform:translateY(-4px)}
+.wr b{font:600 22px/1.2 Geologica;letter-spacing:-.02em}.wr span{font:500 12px var(--mono);color:var(--mut)}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:4vw}.ab p{font-size:22px;margin:0}.ab dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 20px;font:500 13px var(--mono);border-top:1px solid var(--ink)}.ab dt,.ab dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.ab dt{color:var(--mut)}
+.foot{position:relative;height:72vh;min-height:420px;background:var(--ink);color:var(--bg);overflow:hidden}
+#pt{position:absolute;inset:0;width:100%;height:100%}
+.foot .row{position:absolute;left:3vw;right:3vw;bottom:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.foot a{color:var(--bg)}.foot .lead{position:absolute;left:3vw;top:28px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9a988f}
+@media(max-width:900px){.study{grid-template-columns:1fr}.stage{grid-row:1;height:56vh;z-index:0}.txt{grid-row:2;margin-top:-56vh;position:relative;z-index:1}.pn{min-height:100vh;justify-content:flex-end;padding:60vh 0 8vh}.pn>*{background:rgba(231,230,226,.88)}.obj{width:min(46vw,220px)}.wr{grid-template-columns:1fr 1fr}.ab{grid-template-columns:1fr}header .ph span:not(.on){display:none}}
+@media(max-width:480px){.wr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><span>Juno Arai · Object study</span><span class="ph" id="ph"><span>3D</span><span>2D</span><span>Exploded</span></span></header>
+<div class="study" id="study">
+<div class="txt">
+<div class="pn"><p class="k">Fig. 01 · The object</p><h1>One small object, studied closely.</h1><p>Juno Arai is a designer-engineer in Lisbon. This page turns a single token over: first as a thing, then as a drawing, then taken apart.</p></div>
+<div class="pn"><p class="k">Fig. 02 · The drawing</p><h2>Flatten it, and it becomes a spec.</h2><p>Every good object has a drawing behind it: measured, toleranced, agreed. Design systems are the same. Tokens are the drawing.</p></div>
+<div class="pn"><p class="k">Fig. 03 · Exploded view</p><h2>Four layers, four projects.</h2><p>Select a layer to read about it.</p>
+<ul class="layers" id="layers"></ul></div>
+</div>
+<div class="stage" aria-hidden="true"><div class="obj" id="obj"></div><span class="cap" id="cap">Fig. 01 · Perspective</span></div>
+</div>
+<section class="pl" id="writing"><p class="k">Notes</p><h3>Written while making things.</h3><div class="wr">
+<a href="#writing"><b>Tokens are an API, so version them</b><span>Nov 2026 · 9 min</span></a>
+<a href="#writing"><b>What a transit app taught me about empty states</b><span>Sep 2026 · 6 min</span></a>
+<a href="#writing"><b>Offline-first without the word "sync"</b><span>Jun 2026 · 12 min</span></a>
+<a href="#writing"><b>Designing for wet hands and no network</b><span>Mar 2026 · 7 min</span></a></div></section>
+<section class="pl" id="about"><p class="k">About</p><div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p><dl><dt>Material</dt><dd>Design systems, TypeScript, Swift</dd><dt>Process</dt><dd>React Native, WebGL, accessibility</dd><dt>Finish</dt><dd>Offline-first sync</dd><dt>Origin</dt><dd>Lisbon, Portugal</dd></dl></div></section>
+<footer class="foot" id="foot"><canvas id="pt" aria-hidden="true"></canvas><span class="lead">Move through the particles</span><div class="row"><a href="mailto:hello@juno.example">hello@juno.example</a><span>© 2026 Juno Arai · placeholder content</span></div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[["Tideline","Wayfinding and design system for a regional transit app, from tokens to React Native.","#d8d5cd"],["Loomwork","A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.","#c7c4bb"],["Fieldnote","Offline-first notebook for field researchers. Two devices, no signal, no conflicts.","#b7b3a9"],["Murmur","A voice interface for kitchens, prototyped on-device for wet hands and no network.","#a5a197"]];
+const PER=5,N=P.length*PER;const obj=$('#obj');
+obj.innerHTML=Array.from({length:N},(_,i)=>{const g=Math.floor(i/PER);return`<div class="ly${i===N-1?' top':''}" data-g="${g}" style="--c:${P[g][2]}">${i===N-1?'<svg viewBox="0 0 100 100"><path d="M62 16v46a20 20 0 0 1-40 0" fill="none" stroke="#151515" stroke-width="9" stroke-linecap="round"/><circle cx="62" cy="16" r="6" fill="#ff4f00"/></svg>':''}</div>`}).join('')+`<svg class="draw" id="draw" viewBox="-60 -60 420 420"><rect x="0" y="0" width="300" height="300" rx="66"/><path d="M0 -30H300M0 -38V-22M300 -38V-22"/><text x="128" y="-40">64 mm</text><path d="M330 0V300M322 0H338M322 300H338"/><text x="340" y="154">64</text><circle cx="150" cy="150" r="4"/><path d="M150 120V180M120 150H180" stroke-dasharray="3 3"/><path d="M0 0 L-30 -30" /><text x="-56" y="-36">R 14</text><text x="20" y="340">TOKEN / REV 11 / SCALE 1:1</text></svg>`;
+const ly=$$('.ly');
+$('#layers').innerHTML=P.map(([n,d],i)=>`<li><button aria-expanded="false" data-g="${i}"><span class="n">L${i+1}</span><span><b>${n}</b><span class="d">${d}</span></span></button></li>`).join('');
+let hi=-1;function hl(g){hi=g;ly.forEach(l=>l.classList.toggle('hi',+l.dataset.g===g&&!l.classList.contains('top')));$$('#layers li').forEach((li,i)=>{li.classList.toggle('on',i===g);li.querySelector('button').setAttribute('aria-expanded',i===g)})}
+let pin=-1;$('#layers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=+b.dataset.g;pin=pin===g?-1:g;hl(pin)});
+$('#layers').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)hl(+b.dataset.g)});$('#layers').addEventListener('pointerleave',()=>hl(pin));
+const seg=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a))),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+let t0=performance.now(),mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const phs=$$('#ph span');let lastPh=-1;
+function frame(now){const st=$('#study'),r=st.getBoundingClientRect(),h=st.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/h));
+const a=ease(seg(p,.18,.42)),b=ease(seg(p,.58,.82));// a: 3D->2D, b: 2D->exploded
+const spin=reduce?0:(now-t0)/1000*8;
+const rx=lerp(lerp(58,0,a),64,b)+(reduce?0:my*-8)*(1-a+b),rz=lerp(lerp(-34+spin*(1-a),0,a),-28,b),ry=(reduce?0:mx*14)*(1-a+b);
+const gap=lerp(lerp(2.2,0,a),2.2,b),explode=lerp(0,62,b);
+obj.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+ly.forEach((l,i)=>{const g=+l.dataset.g;l.style.transform=`translateZ(${i*gap+g*explode}px)`});
+$('#draw').style.opacity=seg(p,.34,.44)*(1-seg(p,.56,.62));
+const ph=p<.3?0:p<.62?1:2;if(ph!==lastPh){lastPh=ph;phs.forEach((s,i)=>s.classList.toggle('on',i===ph));$('#cap').textContent=['Fig. 01 · Perspective','Fig. 02 · Plan view, 1:1','Fig. 03 · Exploded, 4 layers'][ph]}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+// particle footer: particles settle into the word, cursor scatters them
+const cv=$('#pt'),c=cv.getContext('2d'),foot=$('#foot');let W,H,pts=[],dpr=Math.min(2,devicePixelRatio||1),fx=-999,fy=-999,vis=false;
+function build(){W=foot.clientWidth;H=foot.clientHeight;cv.width=W*dpr;cv.height=H*dpr;c.setTransform(dpr,0,0,dpr,0,0);
+const o=document.createElement('canvas');o.width=W;o.height=H;const oc=o.getContext('2d');const fs=Math.min(W/3.4,H*.5);oc.font=`800 ${fs}px Geologica, system-ui, sans-serif`;oc.textAlign='center';oc.textBaseline='middle';oc.fillText('JUNO',W/2,H*.48);
+const d=oc.getImageData(0,0,W,H).data,step=W<600?5:6,old=pts;pts=[];for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128){const q=old[pts.length];pts.push({tx:x,ty:y,x:q?q.x:Math.random()*W,y:q?q.y:Math.random()*H,vx:0,vy:0,o:Math.random()<.06})}}
+function tick(){if(vis){c.clearRect(0,0,W,H);for(const q of pts){let ax=(q.tx-q.x)*.04,ay=(q.ty-q.y)*.04;const dx=q.x-fx,dy=q.y-fy,d2=dx*dx+dy*dy;if(d2<9000){const f=(9000-d2)/9000*4;const d=Math.sqrt(d2)||1;ax+=dx/d*f;ay+=dy/d*f}q.vx=(q.vx+ax)*.86;q.vy=(q.vy+ay)*.86;q.x+=q.vx;q.y+=q.vy;c.fillStyle=q.o?'#ff4f00':'rgba(231,230,226,.85)';c.fillRect(q.x,q.y,2.2,2.2)}}requestAnimationFrame(tick)}
+foot.addEventListener('pointermove',e=>{const r=foot.getBoundingClientRect();fx=e.clientX-r.left;fy=e.clientY-r.top});foot.addEventListener('pointerleave',()=>{fx=fy=-999});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(foot);
+addEventListener('resize',build);document.fonts.ready.then(build);build();
+if(reduce){pts.forEach(q=>{q.x=q.tx;q.y=q.ty})}
+tick();
+</script>
+</body></html>

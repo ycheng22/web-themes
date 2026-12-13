@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Pinned Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f0f;--ink:#ecebe6;--mut:#8b8a84;--line:#2a2b2a;--sig:#ff5a1f;--mono:"Martian Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:30;height:56px;display:flex;align-items:center;gap:28px;padding:0 3vw;border-bottom:1px solid var(--line);background:rgba(14,15,15,.85);backdrop-filter:blur(10px);font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+header a{text-decoration:none;color:var(--mut)}header a:hover,header a.on{color:var(--ink)}header .lg{color:var(--ink);margin-right:auto}
+.prog{position:absolute;left:0;bottom:-1px;height:1px;background:var(--sig);width:0}
+.hero{min-height:100vh;display:grid;align-content:end;padding:0 3vw 7vh;border-bottom:1px solid var(--line)}
+.hero .k{font:400 11px var(--mono);color:var(--sig);text-transform:uppercase;letter-spacing:.1em;margin:0 0 20px}
+h1{font:600 clamp(48px,8.4vw,136px)/.9 "Inter Tight",sans-serif;letter-spacing:-.05em;margin:0;max-width:12ch}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}h1 .w>span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:40px;color:var(--mut);font-size:18px}.hero .row p{max-width:40ch;margin:0}
+.hero .row span{font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+/* pinned story */
+.story{position:relative;height:calc(var(--n) * 100vh)}
+.pin{position:sticky;top:56px;height:calc(100vh - 56px);display:grid;grid-template-columns:1fr 1.25fr;border-bottom:1px solid var(--line);overflow:hidden}
+.pin .left{padding:6vh 3vw;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.steps li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:16px;transition:color .3s}.steps li:last-child{border-bottom:1px solid var(--line)}.steps li.on{color:var(--ink)}.steps li.on::after{content:"";margin-left:auto;width:8px;height:8px;background:var(--sig);align-self:center}
+.copy{position:relative;height:42%}
+.copy div{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}.copy div.on{opacity:1;transform:none}
+.copy h2{font:600 clamp(30px,3.6vw,54px)/1 "Inter Tight";letter-spacing:-.04em;margin:0 0 14px}.copy p{color:var(--mut);margin:0;max-width:40ch}
+.stage{position:relative;background:#141515}
+.panel{position:absolute;inset:0;display:grid;place-items:center;clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}.panel.on{clip-path:inset(0 0 0 0)}.panel.past{clip-path:inset(0 0 100% 0)}
+.panel .vis{width:min(78%,560px);aspect-ratio:4/3;position:relative}
+.yard{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%;height:100%}
+.yard i{background:#232424;border:1px solid #2f3030;transition:background .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.panel.on .yard i.a{background:var(--sig)}.panel.on .yard i.b{background:#3b3c3b}
+.big{font:600 clamp(80px,14vw,220px)/.8 "Inter Tight";letter-spacing:-.07em;color:var(--ink)}.big small{display:block;font:400 11px var(--mono);letter-spacing:.1em;color:var(--mut);margin-top:16px;text-transform:uppercase}
+.lines{width:100%;height:100%}.lines path{fill:none;stroke:#3b3c3b;stroke-width:2}.panel.on .lines .s{stroke:var(--sig);stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.6s .3s forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.cnt{position:absolute;right:20px;bottom:16px;font:400 11px var(--mono);color:var(--mut);letter-spacing:.1em}
+section.plain{padding:14vh 3vw;border-bottom:1px solid var(--line)}
+.lbl{font:400 11px var(--mono);color:var(--sig);text-transform:uppercase;letter-spacing:.1em;margin:0 0 20px}
+h3{font:600 clamp(32px,4.4vw,64px)/1 "Inter Tight";letter-spacing:-.045em;margin:0 0 40px;max-width:18ch}
+.tbl{border-top:1px solid var(--line)}.tbl a{display:grid;grid-template-columns:110px 1fr 120px;gap:20px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline;position:relative;overflow:hidden}
+.tbl a::before{content:"";position:absolute;inset:0;background:var(--sig);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}.tbl a:hover::before{transform:scaleY(1)}.tbl a:hover{color:#0e0f0f}.tbl{isolation:isolate}
+.tbl time,.tbl span{font:400 11px var(--mono);letter-spacing:.06em;color:inherit;opacity:.7}.tbl b{font:500 22px "Inter Tight";letter-spacing:-.02em}.tbl span{text-align:right}
+.ct{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.ct a.m{font:600 clamp(28px,5vw,72px)/1 "Inter Tight";letter-spacing:-.05em;text-decoration:none;border-bottom:2px solid var(--sig)}.ct a.m:hover{color:var(--sig)}
+footer{padding:24px 3vw;font:400 11px var(--mono);color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;letter-spacing:.06em}
+@media(max-width:860px){.pin{grid-template-columns:1fr;grid-template-rows:auto 1fr}.pin .left{border-right:0;border-bottom:1px solid var(--line);padding:3vh 5vw}.steps{display:none}.copy{height:150px}header a:not(.lg){display:none}.tbl a{grid-template-columns:1fr}.tbl span{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .w>span{transform:none}html{scroll-behavior:auto}.panel.on .lines .s{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header><a class="lg" href="#top">Juno Arai</a><a href="#story">Process</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a><i class="prog" id="prog"></i></header>
+<div class="hero" id="top"><p class="k">Designer-engineer · Lisbon · Est. 2015</p>
+<h1 id="h1">Every handoff is a place things get lost.</h1>
+<div class="row"><p>Juno Arai designs and builds product interfaces end to end, so the work moves through one pair of hands from first token to shipped build.</p><span>Scroll ↓</span></div></div>
+
+<section class="story" id="story" style="--n:5"><div class="pin">
+<div class="left"><ol class="steps" id="steps"><li>01 Intake</li><li>02 System</li><li>03 Build</li><li>04 Ship</li><li>05 Scale</li></ol>
+<div class="copy" id="copy">
+<div><h2>Intake, without the queue.</h2><p>Every project arrives as a mess of requests. The first move is to sort it: what matters, what waits, what never ships.</p></div>
+<div><h2>A system before a screen.</h2><p>Tideline started as tokens for colour, type and space. The same file drives design and code.</p></div>
+<div><h2>Built by the same hands.</h2><p>Loomwork and Fieldnote were designed and engineered by one person: a shader graph in the browser, an offline-first notebook on CRDTs.</p></div>
+<div><h2>Shipped, not handed off.</h2><p>Murmur went from sketch to on-device prototype without a single handoff meeting.</p></div>
+<div><h2>Then it scales.</h2><p>Tideline now moves 2.3 million riders. The tokens haven't changed shape since launch.</p></div></div></div>
+<div class="stage" id="stage">
+<div class="panel"><div class="vis yard" id="y1"></div></div>
+<div class="panel"><div class="vis"><svg class="lines" viewBox="0 0 400 300"><path d="M20 260 H380"/><path d="M80 260 V60"/><path d="M200 260 V30"/><path d="M320 260 V90"/><path class="s" d="M20 260 H80 V60 H200 V30 H320 V90 H380"/></svg></div></div>
+<div class="panel"><div class="vis yard" id="y2"></div></div>
+<div class="panel"><div class="big">0<small>handoff meetings</small></div></div>
+<div class="panel"><div class="big">2.3M<small>riders on Tideline</small></div></div>
+<span class="cnt" id="cnt">01 / 05</span></div></div></section>
+
+<section class="plain" id="writing"><p class="lbl">Writing</p><h3>Notes from the yard.</h3><div class="tbl"><a href="#writing"><time>2026.11</time><b>Tokens are an API, so version them</b><span>9 MIN READ</span></a><a href="#writing"><time>2026.09</time><b>What a transit app taught me about empty states</b><span>6 MIN READ</span></a><a href="#writing"><time>2026.06</time><b>Offline-first without the word "sync"</b><span>12 MIN READ</span></a><a href="#writing"><time>2026.03</time><b>Designing for wet hands and no network</b><span>7 MIN READ</span></a></div></section>
+<section class="plain" id="about"><p class="lbl">About · Skills</p><h3>Design systems, TypeScript, Swift, React Native, WebGL, accessibility and offline-first sync.</h3><p style="color:var(--mut);max-width:60ch;font-size:19px">Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, products that still work with one bar of signal.</p></section>
+<section class="plain" id="contact"><p class="lbl">Contact</p><div class="ct"><a class="m" href="mailto:hello@juno.example">hello@juno.example</a><span style="font:400 11px var(--mono);color:var(--mut);letter-spacing:.08em">1 SLOT OPEN · REPLIES IN 48H</span></div></section>
+<footer><span>© 2026 JUNO ARAI · PLACEHOLDER CONTENT</span><span>CSS-LED MOTION · NO WEBGL</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// split headline into words
+const h=$('#h1');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="animation-delay:${i*.06}s">${w}</span></span>`).join(' ');
+['#y1','#y2'].forEach((id,k)=>{$(id).innerHTML=Array.from({length:24},(_,i)=>`<i class="${(k?[2,3,8,9,10,14,15,20]:[0,5,7,11,13,18,22]).includes(i)?'a':i%3?'':'b'}"></i>`).join('')});
+const story=$('#story'),panels=$$('.panel'),copies=$$('#copy>div'),steps=$$('#steps li');let cur=-1;
+function upd(){const r=story.getBoundingClientRect(),h=story.offsetHeight-innerHeight;const p=Math.min(.999,Math.max(0,-r.top/h));const i=Math.floor(p*panels.length);
+if(i!==cur){cur=i;panels.forEach((e,k)=>{e.classList.toggle('on',k===i);e.classList.toggle('past',k<i)});copies.forEach((e,k)=>e.classList.toggle('on',k===i));steps.forEach((e,k)=>e.classList.toggle('on',k===i));$('#cnt').textContent=String(i+1).padStart(2,'0')+' / 05'}
+const max=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(scrollY/max*100)+'%'}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+</script>
+</body></html>

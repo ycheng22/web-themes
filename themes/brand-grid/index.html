@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Brand Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800;900&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--ink:#17172b;--mono:"Fragment Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:22px 2.4vw 16px;font:400 13px var(--mono)}
+header b{font:900 20px "Hanken Grotesk";letter-spacing:-.03em}
+.grid{display:grid;gap:12px;padding:0 2.4vw 2.4vw;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(200px,27vh);grid-template-areas:"a a b c" "a a d e" "f g g h"}
+.tile{position:relative;border:0;border-radius:18px;padding:22px;text-align:left;cursor:pointer;background:var(--b);color:var(--f);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:translateY(-4px)}
+.tile:focus-visible{outline-color:var(--ink);outline-offset:4px}
+.tile .k{font:400 12px var(--mono);letter-spacing:.02em}
+.tile b{font:900 clamp(30px,3.2vw,52px)/.9 "Hanken Grotesk";letter-spacing:-.05em}
+.tile.big b{font-size:clamp(52px,7vw,120px)}
+.tile .m{position:absolute;right:18px;top:18px;width:30%;max-width:130px;aspect-ratio:1;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tile.big .m{width:46%;max-width:320px}
+.tile:hover .m{transform:rotate(90deg) scale(1.08)}
+.tile>span:last-child{position:relative;z-index:1}.tile .ar{font:400 13px var(--mono);opacity:0;transition:opacity .3s}.tile:hover .ar,.tile:focus-visible .ar{opacity:1}
+.m *{fill:var(--f)}
+.sheet{position:fixed;inset:0;z-index:50;background:var(--b);color:var(--f);clip-path:inset(0 0 0 0 round 0px);transition:clip-path .75s cubic-bezier(.7,0,.2,1);overflow:auto;overscroll-behavior:contain}
+.sheet[hidden]{display:none}
+.sheet .in{opacity:0;transform:translateY(24px);transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.sheet.on .in{opacity:1;transform:none;transition-delay:.45s}
+.sh-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 2.4vw;font:400 13px var(--mono);background:var(--b);z-index:2}
+.sh-top nav{display:flex;gap:8px}
+.sh-top button{font:400 13px var(--mono);background:transparent;color:var(--f);border:1.5px solid var(--f);border-radius:999px;padding:8px 14px;cursor:pointer}
+.sh-top button:hover{background:var(--f);color:var(--b)}
+.sh-top button:focus-visible{outline-color:var(--f)}
+.body{padding:4vh 2.4vw 10vh;display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:start}
+.body h2{font:900 clamp(64px,11vw,190px)/.82 "Hanken Grotesk";letter-spacing:-.06em;margin:0 0 30px;grid-column:1/-1}
+.body .lead{font:500 clamp(22px,2.4vw,32px)/1.3 "Hanken Grotesk";letter-spacing:-.02em;margin:0}
+.body dl{margin:0;display:grid;grid-template-columns:110px 1fr;font:400 14px var(--mono);border-top:1.5px solid}
+.body dt,.body dd{margin:0;padding:12px 0;border-bottom:1.5px solid}
+.body .big-m{grid-column:1/-1;height:34vh;max-height:340px}.body .big-m svg{height:100%;width:auto}.body .big-m *{fill:var(--f)}
+.body ul.ls{list-style:none;padding:0;margin:0;border-top:1.5px solid;grid-column:1/-1}.body ul.ls a{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1.5px solid;text-decoration:none;font:800 clamp(22px,2.6vw,36px)/1.15 "Hanken Grotesk";letter-spacing:-.03em}.body ul.ls span{font:400 13px var(--mono);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{font:800 22px "Hanken Grotesk";border:2px solid;border-radius:999px;padding:10px 20px}
+.mail{font:900 clamp(32px,6vw,96px)/1 "Hanken Grotesk";letter-spacing:-.05em;text-decoration:none;border-bottom:4px solid;grid-column:1/-1;justify-self:start}
+footer{padding:0 2.4vw 22px;font:400 12px var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;opacity:.7}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(170px,24vh);grid-template-areas:"a a" "b c" "d e" "f f" "g h"}.tile.big b{font-size:clamp(40px,12vw,64px)}.tile.big .m{width:26%}.body{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-auto-rows:minmax(150px,22vh)}.tile b{font-size:28px}.tile .m{width:34%}.sh-top nav button span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><span>Portfolio guidelines · v11</span></header>
+<main class="grid" id="grid"></main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Open any tile. Esc closes, arrow buttons move between them.</span></footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden>
+<div class="sh-top"><span id="sh-k"></span><nav><button id="prev" aria-label="Previous tile">← <span>Prev</span></button><button id="next" aria-label="Next tile"><span>Next</span> →</button><button id="close">Close ✕</button></nav></div>
+<div class="in body" id="sh-b"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const M={
+circle:'<circle cx="50" cy="50" r="50"/>',
+half:'<path d="M0 50a50 50 0 0 1 100 0z"/><path d="M0 56h100v44H0z"/>',
+quad:'<path d="M0 0h46v46H0zM54 54h46v46H54z"/><circle cx="77" cy="23" r="23"/><circle cx="23" cy="77" r="23"/>',
+star:'<path d="M50 0l12 38 38 12-38 12-12 38-12-38L0 50l38-12z"/>',
+arch:'<path d="M0 100V50a50 50 0 0 1 100 0v50H72V50a22 22 0 0 0-44 0v50z"/>',
+bars:'<path d="M0 0h18v100H0zM27 20h18v80H27zM54 40h18v60H54zM82 60h18v40H82z"/>',
+ring:'<path d="M50 0a50 50 0 1 1 0 100A50 50 0 0 1 50 0zm0 26a24 24 0 1 0 0 48 24 24 0 0 0 0-48z"/>',
+leaf:'<path d="M0 100C0 40 40 0 100 0c0 60-40 100-100 100z"/>'};
+const svg=(m)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${M[m]}</svg>`;
+const T=[
+{a:'a',big:1,k:'01 — About',n:'Juno Arai',b:'#17172b',f:'#f4e04d',m:'circle',
+ body:`<h2 id="sh-t">Juno Arai</h2><p class="lead">Designer-engineer in Lisbon. Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p><dl><dt>Based</dt><dd>Lisbon, Portugal</dd><dt>Since</dt><dd>2015</dd><dt>Practice</dt><dd>Design systems, product engineering</dd><dt>Status</dt><dd>One slot open for 2027</dd></dl>`},
+{a:'b',k:'02 — Work',n:'Tideline',b:'#ff5b3a',f:'#17172b',m:'half',
+ body:`<h2 id="sh-t">Tideline</h2><p class="lead">Wayfinding and design system for a regional transit app, from tokens to React Native.</p><dl><dt>Role</dt><dd>Design system lead, engineer</dd><dt>Stack</dt><dd>Tokens, React Native</dd><dt>Scale</dt><dd>2.3M riders</dd></dl><div class="big-m">${svg('half')}</div>`},
+{a:'c',k:'03 — Work',n:'Loomwork',b:'#c9b6ff',f:'#17172b',m:'quad',
+ body:`<h2 id="sh-t">Loomwork</h2><p class="lead">A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.</p><dl><dt>Role</dt><dd>Designer and engineer</dd><dt>Stack</dt><dd>WebGL, TypeScript</dd><dt>Status</dt><dd>Open beta</dd></dl><div class="big-m">${svg('quad')}</div>`},
+{a:'d',k:'04 — Work',n:'Fieldnote',b:'#9de6c4',f:'#17172b',m:'leaf',
+ body:`<h2 id="sh-t">Fieldnote</h2><p class="lead">Offline-first notebook for field researchers. Two devices, no signal, no conflicts.</p><dl><dt>Role</dt><dd>Product design, iOS</dd><dt>Stack</dt><dd>Swift, CRDTs</dd><dt>Status</dt><dd>In use by three labs</dd></dl><div class="big-m">${svg('leaf')}</div>`},
+{a:'e',k:'05 — Work',n:'Murmur',b:'#2b4bff',f:'#f3efe6',m:'bars',
+ body:`<h2 id="sh-t">Murmur</h2><p class="lead">A voice interface for kitchens, prototyped on-device for wet hands and no network.</p><dl><dt>Role</dt><dd>Prototype lead</dd><dt>Stack</dt><dd>On-device speech, Swift</dd><dt>Status</dt><dd>Prototype</dd></dl><div class="big-m">${svg('bars')}</div>`},
+{a:'f',k:'06 — Writing',n:'Writing',b:'#f4e04d',f:'#17172b',m:'star',
+ body:`<h2 id="sh-t">Writing</h2><ul class="ls"><li><a href="#">Tokens are an API, so version them<span>Nov 2026 · 9 min</span></a></li><li><a href="#">What a transit app taught me about empty states<span>Sep 2026 · 6 min</span></a></li><li><a href="#">Offline-first without the word "sync"<span>Jun 2026 · 12 min</span></a></li><li><a href="#">Designing for wet hands and no network<span>Mar 2026 · 7 min</span></a></li></ul>`},
+{a:'g',k:'07 — Toolkit',n:'Toolkit',b:'#ff9ec7',f:'#17172b',m:'ring',
+ body:`<h2 id="sh-t">Toolkit</h2><p class="lead">The materials behind the work. Each one is used daily, not listed for show.</p><div class="chips"><span>Design systems</span><span>TypeScript</span><span>Swift</span><span>React Native</span><span>WebGL</span><span>Accessibility</span><span>Offline-first sync</span></div>`},
+{a:'h',k:'08 — Contact',n:'Say hello',b:'#17172b',f:'#9de6c4',m:'arch',
+ body:`<h2 id="sh-t">Say hello</h2><a class="mail" href="mailto:hello@juno.example">hello@juno.example</a><p class="lead">Replies within two working days. Lisbon time, UTC+0.</p>`}];
+$('#grid').innerHTML=T.map((t,i)=>`<button class="tile${t.big?' big':''}" data-i="${i}" style="grid-area:${t.a};--b:${t.b};--f:${t.f}" aria-haspopup="dialog"><span class="k">${t.k}</span><span class="m">${svg(t.m)}</span><span><b>${t.n}</b><br><span class="ar">Open →</span></span></button>`).join('');
+const tiles=[...document.querySelectorAll('.tile')],sh=$('#sheet');let cur=-1;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rectClip=r=>`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 18px)`;
+function fill(i){cur=i;const t=T[i];sh.style.setProperty('--b',t.b);sh.style.setProperty('--f',t.f);$('#sh-k').textContent=t.k;$('#sh-b').innerHTML=t.body;sh.scrollTop=0}
+function open(i){fill(i);const r=tiles[i].getBoundingClientRect();sh.style.transition='none';sh.style.clipPath=rectClip(r);sh.hidden=false;sh.offsetWidth;sh.style.transition='';sh.style.clipPath='inset(0 0 0 0 round 0px)';sh.classList.add('on');document.body.classList.add('lock');$('#close').focus()}
+function close(){if(sh.hidden)return;const t=tiles[cur],r=t.getBoundingClientRect();sh.classList.remove('on');sh.style.clipPath=rectClip(r);const done=()=>{sh.hidden=true;document.body.classList.remove('lock');t.focus()};reduce?done():setTimeout(done,760)}
+tiles.forEach((t,i)=>t.onclick=()=>open(i));
+$('#close').onclick=close;$('#next').onclick=()=>fill((cur+1)%T.length);$('#prev').onclick=()=>fill((cur-1+T.length)%T.length);
+addEventListener('keydown',e=>{if(sh.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...sh.querySelectorAll('button,a[href]')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+</script>
+</body></html>

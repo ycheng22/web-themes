@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Pole Position</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,500;0,700;1,800&family=Caveat:wght@700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#0b0b0c;--ink:#f4f4f0;--mut:#8b8b86;--lime:#d4ff00;--line:#26262a;--liv:#d4ff00;--liv2:#ff6a00}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bk);color:var(--ink);font:500 18px/1.45 "Barlow Condensed",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--lime);outline-offset:3px}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+/* HUD */
+.hud{position:fixed;z-index:40;right:20px;top:20px;width:220px;background:rgba(11,11,12,.82);border:1px solid var(--line);backdrop-filter:blur(8px);padding:12px 14px;font:500 12px/1.5 "JetBrains Mono",monospace;color:var(--mut)}
+.hud .r{display:flex;justify-content:space-between}.hud b{color:var(--ink);font-weight:700}
+.hud .spd{font:400 46px/1 Anton,Impact,sans-serif;color:var(--lime);margin:6px 0 2px;letter-spacing:.01em}.hud .spd small{font:500 12px "JetBrains Mono",monospace;color:var(--mut);margin-left:4px}
+.hud svg{width:100%;height:110px;margin-top:6px}
+.sec{display:flex;gap:4px;margin-top:6px}.sec i{flex:1;height:5px;background:var(--line)}.sec i.on{background:var(--lime)}.sec i.pb{background:#b04dff}
+nav{position:fixed;z-index:40;left:20px;top:20px;display:flex;gap:4px;font:700 14px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em}
+nav a{text-decoration:none;padding:6px 10px;border:1px solid var(--line);background:rgba(11,11,12,.8)}nav a:hover{background:var(--lime);color:#000;border-color:var(--lime)}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding:90px 4vw 40px;gap:2vw;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 80px,rgba(212,255,0,.035) 80px 82px);pointer-events:none}
+h1{font:400 clamp(72px,13vw,210px)/.84 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:-.005em}
+h1 span{display:block}h1 .o{-webkit-text-stroke:2px var(--ink);color:transparent}h1 .l{color:var(--lime)}
+.sig{font:700 clamp(34px,4vw,56px)/1 Caveat,cursive;color:var(--lime);transform:rotate(-6deg);display:inline-block;margin:10px 0 0 8px}
+.hero p{max-width:34ch;color:#c9c9c3;font-size:21px;margin:18px 0 0}
+.helm{position:relative;display:grid;place-items:center}
+.helm svg{width:min(100%,460px);filter:drop-shadow(0 30px 50px rgba(212,255,0,.18));cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1)}.helm svg:hover{transform:rotate(-4deg) scale(1.03)}
+.helm small{position:absolute;bottom:-6px;font:500 12px "JetBrains Mono",monospace;color:var(--mut)}
+/* sections */
+section{padding:110px 4vw;border-top:1px solid var(--line);position:relative}
+.kk{font:500 13px "JetBrains Mono",monospace;color:var(--lime);letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
+h2{font:400 clamp(52px,8vw,120px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 40px}
+.res{width:100%;border-collapse:collapse;font-size:22px}
+.res th{font:500 12px "JetBrains Mono",monospace;color:var(--mut);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em}
+.res td{padding:18px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.res tr{transition:background .2s}.res tbody tr:hover{background:#151517}
+.res .p{font:400 44px/1 Anton,sans-serif;width:80px}.res tbody tr:first-child .p{color:var(--lime)}
+.res b{font:800 italic 30px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;display:block}.res span{color:var(--mut);font-size:18px}
+.res .t{font:500 16px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}.res .t em{display:block;font-style:normal;color:#b04dff;font-size:12px}
+.tele{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.tele div{background:var(--bk);padding:26px}.tele b{display:block;font:800 italic 28px "Barlow Condensed";text-transform:uppercase}.tele span{color:var(--mut)}
+.bar{height:8px;background:var(--line);margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tele div.in .bar i{width:var(--w)}
+.radio{display:grid;gap:10px;max-width:900px}
+.radio a{display:flex;gap:16px;align-items:baseline;text-decoration:none;padding:16px 18px;border:1px solid var(--line);font-size:24px;transition:border-color .2s,transform .2s}
+.radio a:hover{border-color:var(--lime);transform:translateX(8px)}.radio time{font:500 13px "JetBrains Mono",monospace;color:var(--lime);min-width:90px}.radio span{margin-left:auto;color:var(--mut);font-size:16px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}.ab p{font-size:24px;color:#d8d8d2;margin:0}
+.ab .num{font:400 clamp(90px,14vw,200px)/.8 Anton,sans-serif;color:var(--lime)}
+.fin{text-align:center;padding:140px 4vw}
+.fin h2{margin:0 auto 26px}.go{display:inline-block;background:var(--lime);color:#000;font:800 italic clamp(19px,5.4vw,26px) "Barlow Condensed",system-ui,sans-serif;text-transform:uppercase;padding:16px clamp(20px,5vw,36px);max-width:100%;overflow-wrap:anywhere;text-decoration:none;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);transition:transform .2s}.go:hover{transform:scale(1.05)}
+.flag{height:28px;background:conic-gradient(#fff 25%,#000 0 50%,#fff 0 75%,#000 0) 0 0/28px 28px;opacity:.9}
+footer{padding:20px 4vw;color:var(--mut);font:500 12px "JetBrains Mono",monospace;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:120px}.helm{order:-1}.helm svg{width:min(70vw,320px)}.hud{top:auto;bottom:10px;right:10px;left:10px;width:auto;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.hud>*:not(.r):not(.spd){display:none}.hud .r{gap:8px}.hud svg{display:none}.hud .spd{font-size:24px;margin:0}.hero{padding-bottom:70px}nav{left:12px;top:12px;flex-wrap:wrap}nav a{padding:4px 8px}.tele{grid-template-columns:1fr}.ab{grid-template-columns:1fr}.res th:nth-child(3),.res td:nth-child(3){display:none}.res .p{font-size:30px;width:44px}.radio span{display:none}.radio a{flex-wrap:wrap;gap:4px 14px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Sectors"><a href="#top">Grid</a><a href="#work">S1 Work</a><a href="#skills">S2 Setup</a><a href="#writing">S3 Radio</a><a href="#contact">Finish</a></nav>
+<aside class="hud mono" aria-label="Lap telemetry"><div class="r"><span>LAP</span><b id="lt">0:00.000</b></div><div class="spd"><span id="sp">0</span><small>km/h</small></div><div class="r"><span>SECTOR</span><b id="sn">GRID</b></div><div class="sec" aria-hidden="true"><i id="s1"></i><i id="s2"></i><i id="s3"></i></div>
+<svg viewBox="0 0 200 110" aria-hidden="true"><path id="trk" d="M20 80 C20 30 60 18 95 30 S150 60 175 30 C195 10 195 90 160 92 L60 96 C35 97 20 92 20 80Z" fill="none" stroke="#3a3a3f" stroke-width="7" stroke-linejoin="round"/><path d="M20 80 C20 30 60 18 95 30 S150 60 175 30 C195 10 195 90 160 92 L60 96 C35 97 20 92 20 80Z" fill="none" stroke="#f4f4f0" stroke-width="1" stroke-dasharray="3 4"/><circle id="car" r="5" fill="#d4ff00"/></svg></aside>
+
+<header class="hero" id="top"><div>
+<p class="kk">Season 11 · Designer-engineer</p>
+<h1><span>Design</span><span class="o">at full</span><span class="l">speed.</span></h1>
+<span class="sig" aria-hidden="true">Juno</span>
+<p>Juno Arai designs and ships product interfaces end to end. Scroll to start the lap: every section is a sector.</p></div>
+<div class="helm"><svg id="helm" viewBox="0 0 400 360" role="img" aria-label="Helmet with livery; click to change the livery" tabindex="0">
+<path d="M60 230C40 120 120 40 220 40c90 0 150 70 150 150 0 40-10 70-30 90H120c-30 0-55-20-60-50z" fill="#f4f4f0"/>
+<path id="lv1" d="M64 200c20-90 100-140 190-130 50 6 90 30 110 70-60-30-140-36-210-6-40 18-70 44-90 66z" fill="var(--liv)"/>
+<path id="lv2" d="M120 280c40-40 120-70 220-60-8 26-20 48-38 60z" fill="var(--liv2)"/>
+<path d="M150 150c40-20 120-26 190 0 14 6 20 20 18 34-4 26-26 40-52 40H190c-30 0-50-14-56-36-2-16 4-30 16-38z" fill="#111"/>
+<path d="M170 160c40-12 100-14 150 2" stroke="#d4ff00" stroke-width="4" fill="none" opacity=".5"/>
+<text x="96" y="262" font-family="Anton,sans-serif" font-size="44" fill="#111">04</text>
+<circle cx="330" cy="250" r="10" fill="#111"/></svg><small>click the helmet to change the livery</small></div>
+</header>
+
+<section id="work" data-s="1"><p class="kk">Sector 1 · Results</p><h2>Race results</h2>
+<table class="res"><thead><tr><th>Pos</th><th>Project</th><th>Category</th><th style="text-align:right">Time</th></tr></thead><tbody id="rs"></tbody></table></section>
+
+<section id="skills" data-s="2"><p class="kk">Sector 2 · Car setup</p><h2>Setup sheet</h2><div class="tele" id="tele"></div></section>
+
+<section id="writing" data-s="3"><p class="kk">Sector 3 · Team radio</p><h2>Team radio</h2>
+<div class="radio"><a href="#writing"><time>NOV 26</time>"Tokens are an API, so version them."<span>9 min</span></a><a href="#writing"><time>SEP 26</time>"Empty states: the most-seen screen."<span>6 min</span></a><a href="#writing"><time>JUN 26</time>"Offline-first without the word sync."<span>12 min</span></a><a href="#writing"><time>MAR 26</time>"Designing for wet hands and no network."<span>7 min</span></a></div></section>
+
+<section id="about" data-s="3"><div class="ab"><div class="num">11</div><p>Eleven seasons between the design file and the shipped build. Small teams, hard constraints and no handoff meetings. Based in Lisbon, racing worldwide.</p></div></section>
+
+<div class="flag" aria-hidden="true"></div>
+<section class="fin" id="contact"><p class="kk">Chequered flag</p><h2>Book the next race</h2><a class="go" href="mailto:hello@juno.example">hello@juno.example</a></section>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span id="best">Best lap: —</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P=[["Tideline","Wayfinding and design system for a regional transit app, from tokens to React Native.","Design system","1:21.044","fastest lap"],["Loomwork","A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.","Graphics","+0.412",""],["Fieldnote","Offline-first notebook for field researchers. Two devices, no signal, no conflicts.","Product","+1.087",""],["Murmur","A voice interface for kitchens, prototyped on-device for wet hands and no network.","Voice","+2.330",""]];
+$('#rs').innerHTML=P.map(([n,d,c,t,f],i)=>`<tr><td class="p">P${i+1}</td><td><b>${n}</b><span>${d}</span></td><td>${c}</td><td class="t">${t}${f?`<em>${f}</em>`:''}</td></tr>`).join('');
+const T=[["Design systems","Tokens, theming, docs",96],["Product engineering","TypeScript, Swift, React Native",92],["Interaction","Prototypes that run",88],["WebGL & motion","Shaders, springs",80],["Accessibility","WCAG 2.2 AA",94],["Offline-first","CRDTs, local-first sync",84]];
+$('#tele').innerHTML=T.map(([a,b,w])=>`<div><b>${a}</b><span>${b}</span><div class="bar" role="meter" aria-valuenow="${w}" aria-valuemin="0" aria-valuemax="100" aria-label="${a}"><i style="--w:${w}%"></i></div></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.3});$$('.tele>div').forEach(d=>io.observe(d));
+// livery
+const LV=[["#d4ff00","#ff6a00"],["#00e0ff","#ff2bd6"],["#ff3b30","#ffd60a"],["#f4f4f0","#1a6bff"]];let li=0;
+function liv(){li=(li+1)%LV.length;document.documentElement.style.setProperty('--liv',LV[li][0]);document.documentElement.style.setProperty('--liv2',LV[li][1])}
+$('#helm').onclick=liv;$('#helm').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();liv()}};
+// lap telemetry
+const trk=$('#trk'),L=trk.getTotalLength(),car=$('#car');let t0=null,lastY=scrollY,lastT=performance.now(),v=0,best=null,lapDone=false;
+const fmt=ms=>{const m=Math.floor(ms/60000),s=(ms%60000)/1000;return m+':'+s.toFixed(3).padStart(6,'0')};
+function frame(now){const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.min(1,scrollY/max):0;
+const pt=trk.getPointAtLength(p*L);car.setAttribute('cx',pt.x);car.setAttribute('cy',pt.y);
+const dt=now-lastT;if(dt>0){const inst=Math.abs(scrollY-lastY)/dt*1000;v+=(Math.min(340,inst*.35)-v)*.08}lastY=scrollY;lastT=now;$('#sp').textContent=Math.round(v);
+if(scrollY>40&&t0===null){t0=now;lapDone=false}
+if(t0!==null&&!lapDone)$('#lt').textContent=fmt(now-t0);
+if(p>.995&&t0!==null&&!lapDone){lapDone=true;const lap=now-t0;if(best===null||lap<best){best=lap;$('#best').textContent='Best lap: '+fmt(best)+' (personal best)'}}
+if(p<.01&&lapDone){t0=null;$('#lt').textContent='0:00.000'}
+let s=0;$$('section[data-s]').forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.5)s=+x.dataset.s});
+$('#sn').textContent=s?'S'+s:(p>.97?'FINISH':'GRID');['s1','s2','s3'].forEach((id,i)=>{const e=$('#'+id);e.className=i<s?(i<s-1?'pb':'on'):''});
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body></html>
