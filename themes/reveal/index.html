@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Reveal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--mut:#6e6e73;--bg:#fff;--g:#f5f5f7;--blue:#0071e3;--line:#d2d2d7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.47 Inter,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.d{font-family:"Inter Tight",-apple-system,"SF Pro Display",system-ui,sans-serif}
+a{color:inherit}:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.gn{position:sticky;top:0;z-index:50;height:48px;background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08);font-size:12px}
+.gn div{max-width:1024px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.gn a{text-decoration:none;opacity:.8}.gn a:hover{opacity:1}.gn .lg{font-weight:600;font-size:15px;opacity:1}
+.sn{position:sticky;top:48px;z-index:49;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.sn div{max-width:1024px;margin:0 auto;padding:0 22px;height:52px;display:flex;align-items:center;gap:20px}
+.sn b{font:600 21px "Inter Tight",sans-serif;margin-right:auto}.sn a{font-size:12px;color:var(--mut);text-decoration:none}.sn a:hover{color:var(--ink)}
+.pillb{background:var(--blue);color:#fff!important;border-radius:980px;padding:5px 12px;font-size:12px}.pillb:hover{background:#0077ed}
+.hero{text-align:center;padding:90px 22px 0;overflow:hidden}
+.eyebrow{font:600 21px "Inter Tight",sans-serif;color:#bf4800;margin:0 0 6px}
+h1{font-size:clamp(48px,10vw,112px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:0 auto 10px;max-width:11ch}
+.tag{font:500 clamp(21px,2.6vw,28px)/1.2 "Inter Tight",sans-serif;margin:0 auto 22px;max-width:28ch}
+.links{display:flex;gap:26px;justify-content:center;font-size:21px;margin-bottom:60px}.links a{color:var(--blue);text-decoration:none}.links a:hover{text-decoration:underline}.links a::after{content:" ›"}
+.phone-w{height:min(54vw,520px);position:relative;display:flex;justify-content:center}
+.phone{width:min(86vw,290px);aspect-ratio:290/590;border-radius:44px;background:#111;padding:9px;box-shadow:0 0 0 2px #333 inset,0 40px 80px -20px rgba(0,0,0,.45);transform:translateY(10px);position:relative}
+.phone .sc{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:#f4f4f6}
+.phone::before{content:"";position:absolute;top:18px;left:50%;width:84px;height:24px;margin-left:-42px;background:#000;border-radius:14px;z-index:5}
+/* sticky story */
+.story{position:relative;height:420vh;background:#000;color:#f5f5f7}
+.sticky{position:sticky;top:100px;height:calc(100vh - 100px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;max-width:1024px;margin:0 auto;padding:0 22px}
+.txt{position:relative;height:300px}
+.txt div{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;display:flex;flex-direction:column;justify-content:center}
+.txt div.on{opacity:1;transform:none}
+.txt small{font:600 17px "Inter Tight";color:#2997ff;margin-bottom:10px;display:block}
+.txt h2{font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.04em;margin:0 0 14px;font-weight:700}
+.txt p{color:#a1a1a6;font-size:21px;line-height:1.38;margin:0;max-width:22ch}
+.stage{display:flex;justify-content:center}
+.stage .phone{transform:none;width:min(70vw,280px)}
+.layer{position:absolute;inset:0;padding:48px 14px 14px;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);opacity:0;transform:scale(.94)}
+.layer.on{opacity:1;transform:none}
+.tk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tk i{aspect-ratio:1;border-radius:12px}
+.tk-l{margin:14px 4px 6px;font:600 12px "Inter Tight";letter-spacing:.06em;color:#86868b;text-transform:uppercase}
+.sp i{display:block;height:10px;background:#d2d2d7;border-radius:5px;margin:7px 4px}
+.cp{display:grid;gap:10px}.cp div{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:13px}.cp b{display:block;font-size:15px;margin-bottom:2px}
+.cp .btn{background:#0071e3;color:#fff;text-align:center;font-weight:600;padding:12px;border-radius:14px}
+.cp .chip{display:inline-block;background:#e8e8ed;border-radius:99px;padding:4px 10px;font-size:12px;margin:2px 2px 0 0}
+.scr{background:linear-gradient(180deg,#e8f1ff,#f4f4f6);display:flex;flex-direction:column;gap:10px}
+.scr .map{flex:1;border-radius:18px;background:#cfe3ff;position:relative;overflow:hidden}
+.scr .map::before{content:"";position:absolute;left:12%;top:70%;width:78%;height:8px;border-radius:5px;background:#0071e3;transform:rotate(-24deg);transform-origin:left}
+.scr .map::after{content:"";position:absolute;left:78%;top:20%;width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid #0071e3}
+.scr .sheet{background:#fff;border-radius:20px 20px 14px 14px;padding:14px;box-shadow:0 -4px 20px rgba(0,0,0,.08)}.sheet b{font-size:16px}.sheet span{color:#6e6e73;font-size:13px;display:block}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#222}.prog i{display:block;height:100%;width:0;background:#2997ff}
+/* tiles */
+.tiles{background:var(--g);padding:12px 12px 12px}
+.tr{display:grid;gap:12px;max-width:1280px;margin:0 auto 12px}.tr.two{grid-template-columns:1fr 1fr}
+.tile{border-radius:28px;background:#fff;padding:48px 36px 0;text-align:center;overflow:hidden;min-height:540px;display:flex;flex-direction:column;align-items:center;position:relative}
+.tile.dk{background:#000;color:#f5f5f7}.tile.ac{background:#fbfbfd}
+.tile h3{font-size:clamp(30px,3.6vw,44px);line-height:1.07;letter-spacing:-.035em;margin:0 0 8px;font-weight:700}.tile p{font-size:19px;margin:0 0 14px;max-width:30ch;color:var(--mut)}.tile.dk p{color:#a1a1a6}
+.tile .links{font-size:19px;margin:0 0 30px;gap:20px}.tile.dk .links a{color:#2997ff}
+.vis{margin-top:auto;width:100%;display:flex;justify-content:center;align-items:flex-end}
+.v1{width:78%;height:230px;border-radius:20px 20px 0 0;background:linear-gradient(135deg,#a18cd1,#fbc2eb);position:relative;overflow:hidden}
+.v1 i{position:absolute;border-radius:50%;background:rgba(255,255,255,.5)}
+.v2{display:flex;gap:10px;align-items:flex-end;height:230px}.v2 i{width:44px;border-radius:12px 12px 0 0;background:linear-gradient(#2997ff,#5e5ce6)}
+.v3{width:78%;height:230px;border-radius:20px 20px 0 0;background:#fff;color:#1d1d1f;padding:20px;text-align:left;font-size:14px}.v3 u{display:block;height:9px;border-radius:5px;background:#e8e8ed;margin:10px 0;text-decoration:none}
+.v4{width:260px;height:230px;display:flex;align-items:flex-end;justify-content:center;gap:5px}.v4 i{width:8px;border-radius:5px 5px 0 0;background:#ff375f;animation:wv 1.4s ease-in-out infinite alternate;height:30%}
+@keyframes wv{to{height:var(--h)}}
+.skills{padding:120px 22px;text-align:center;background:#fff}.skills h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;line-height:1.05;margin:0 auto 50px;max-width:16ch}
+.sg{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:30px 20px}.sg div b{display:block;font:700 44px/1 "Inter Tight";letter-spacing:-.04em;margin-bottom:8px;background:linear-gradient(135deg,#0071e3,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent}.sg span{font-size:15px;color:var(--mut)}
+.wr{background:var(--g);padding:110px 22px}.wr .in{max-width:780px;margin:0 auto}.wr h2{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.04em;margin:0 0 30px;line-height:1.05}
+.wr a{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-top:1px solid var(--line);text-decoration:none;align-items:baseline}.wr a:last-child{border-bottom:1px solid var(--line)}.wr b{font:600 24px/1.2 "Inter Tight";letter-spacing:-.02em}.wr span{color:var(--mut);font-size:14px;white-space:nowrap}.wr a:hover b{color:var(--blue)}
+.ab{padding:120px 22px;text-align:center}.ab p.big{font:600 clamp(28px,4.4vw,52px)/1.12 "Inter Tight";letter-spacing:-.035em;max-width:22ch;margin:0 auto}.ab p.big em{font-style:normal;color:#86868b}
+.ct{background:#000;color:#f5f5f7;text-align:center;padding:120px 22px}.ct h2{font-size:clamp(40px,7vw,88px);letter-spacing:-.045em;line-height:1;margin:0 0 18px}.ct p{color:#a1a1a6;font-size:21px;margin:0 auto 30px;max-width:26ch}
+.ct .bb{display:inline-block;background:var(--blue);color:#fff;padding:12px 24px;border-radius:980px;text-decoration:none;font-size:17px}.ct .bb:hover{background:#0077ed}
+footer{background:var(--g);padding:20px 22px 34px;font-size:12px;color:var(--mut)}footer div{max-width:1024px;margin:0 auto;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.sticky{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;padding-top:20px;gap:10px}.txt{height:200px}.txt p{font-size:18px;max-width:30ch}.tr.two{grid-template-columns:1fr}.sg{grid-template-columns:1fr 1fr}.story{height:380vh}.tile{min-height:480px}.sn a:not(.pillb){display:none}.stage .phone{width:min(46vw,210px)}.sticky{top:100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="gn"><div><a class="lg" href="#top">Juno</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
+<div class="sn"><div><b>Portfolio</b><a href="#story">Overview</a><a href="#work">Projects</a><a href="#writing">Writing</a><a class="pillb" href="#contact">Hire</a></div></div>
+
+<header class="hero" id="top">
+<p class="eyebrow">Juno Arai</p>
+<h1>Design. Engineered.</h1>
+<p class="tag">One person, from the first token to the last pixel, for products people use every day.</p>
+<div class="links"><a href="#story">Watch the film</a><a href="#work">See the work</a></div>
+<div class="phone-w"><div class="phone"><div class="sc"><div class="layer scr on"><div class="map"></div><div class="sheet"><b>Line 14 · Riverside</b><span>Next train in 3 min</span></div></div></div></div></div>
+</header>
+
+<section class="story" id="story"><div class="sticky">
+<div class="txt" id="txt">
+<div class="on"><small>Tokens</small><h2>Start with the system.</h2><p>Colour, type and space, defined once and trusted everywhere.</p></div>
+<div><small>Components</small><h2>Then every part, ready.</h2><p>Buttons, cards and chips that behave the same in design and in code.</p></div>
+<div><small>Screens</small><h2>Ship it.</h2><p>A real app, on a real phone, for 2.3 million riders.</p></div></div>
+<div class="stage"><div class="phone"><div class="sc">
+<div class="layer on" id="L0"><div class="tk-l">Colour</div><div class="tk"><i style="background:#0071e3"></i><i style="background:#5e5ce6"></i><i style="background:#ff375f"></i><i style="background:#ff9f0a"></i><i style="background:#30d158"></i><i style="background:#64d2ff"></i><i style="background:#1d1d1f"></i><i style="background:#d2d2d7"></i></div><div class="tk-l">Space</div><div class="sp"><i style="width:20%"></i><i style="width:40%"></i><i style="width:70%"></i></div></div>
+<div class="layer cp" id="L1"><div><b>Route card</b>Line 14 · Riverside<br><span class="chip">6 min</span><span class="chip">On time</span></div><div class="btn">Track</div><div><b>Alert</b>Planned works on weekends.</div></div>
+<div class="layer scr" id="L2"><div class="map"></div><div class="sheet"><b>Line 14 · Riverside</b><span>Next train in 3 min</span></div></div>
+</div></div></div></div><div class="prog"><i id="pg"></i></div></section>
+
+<section class="tiles" id="work">
+<div class="tr two"><article class="tile rv"><h3>Tideline</h3><p>Wayfinding and a design system for a regional transit app.</p><div class="links"><a href="#contact">Learn more</a></div><div class="vis"><div class="v1"><i style="width:120px;height:120px;left:12%;top:40px"></i><i style="width:80px;height:80px;left:48%;top:100px"></i><i style="width:50px;height:50px;left:72%;top:30px"></i></div></div></article>
+<article class="tile dk rv"><h3>Loomwork</h3><p>A node-based shader editor. Wire noise, time and colour without GLSL.</p><div class="links"><a href="#contact">Learn more</a></div><div class="vis"><div class="v2" aria-hidden="true"><i style="height:60px"></i><i style="height:120px"></i><i style="height:90px"></i><i style="height:170px"></i><i style="height:130px"></i><i style="height:200px"></i></div></div></article></div>
+<div class="tr two"><article class="tile ac rv"><h3>Fieldnote</h3><p>Offline-first notebook for field researchers. No signal, no conflicts.</p><div class="links"><a href="#contact">Learn more</a></div><div class="vis"><div class="v3"><b>Site 14 · Soil sample</b><u style="width:90%"></u><u style="width:76%"></u><u style="width:84%"></u><u style="width:40%"></u></div></div></article>
+<article class="tile dk rv"><h3>Murmur</h3><p>A voice interface for kitchens, on-device, for wet hands and no network.</p><div class="links"><a href="#contact">Learn more</a></div><div class="vis"><div class="v4" id="wave" aria-hidden="true"></div></div></article></div></section>
+
+<section class="skills" id="skills"><h2 class="rv">The numbers behind the pixels.</h2>
+<div class="sg"><div class="rv"><b data-n="11">0</b><span>years shipping interfaces</span></div><div class="rv"><b data-n="4">0</b><span>design systems built</span></div><div class="rv"><b data-n="23" data-s="M" data-d="1">0</b><span>riders on Tideline</span></div><div class="rv"><b data-n="0">0</b><span>handoff meetings</span></div></div></section>
+
+<section class="wr" id="writing"><div class="in"><h2 class="rv">Latest writing.</h2>
+<a class="rv" href="#writing"><b>Tokens are an API, so version them</b><span>Nov 2026</span></a><a class="rv" href="#writing"><b>What a transit app taught me about empty states</b><span>Sep 2026</span></a><a class="rv" href="#writing"><b>Offline-first without the word "sync"</b><span>Jun 2026</span></a><a class="rv" href="#writing"><b>Designing for wet hands and no network</b><span>Mar 2026</span></a></div></section>
+
+<section class="ab" id="about"><p class="big rv">I work in the gap between the design file and the shipped build. <em>Small teams. Hard constraints. Products that still work with one bar of signal.</em></p></section>
+
+<section class="ct" id="contact"><h2 class="rv">Let's make something.</h2><p>One new project this quarter. Replies within two days.</p><a class="bb" href="mailto:hello@juno.example">hello@juno.example</a></section>
+<footer><div><span>© 2026 Juno Arai. Placeholder content.</span><span>Lisbon</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+// sticky story
+const story=$('#story'),txt=[...document.querySelectorAll('#txt>div')],layers=[$('#L0'),$('#L1'),$('#L2')],pg=$('#pg');
+function upd(){const r=story.getBoundingClientRect(),h=story.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/h));pg.style.width=p*100+'%';
+const i=p<.34?0:p<.67?1:2;txt.forEach((t,k)=>t.classList.toggle('on',k===i));layers.forEach((l,k)=>l.classList.toggle('on',k===i))}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+// hero phone: shrinks into place on scroll
+const ph=document.querySelector('.hero .phone');
+function hs(){const y=Math.min(scrollY,500);ph.style.transform=`translateY(${10-y*.08}px) scale(${1+y*.0003})`}addEventListener('scroll',hs,{passive:true});
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const b=e.target.querySelector('b[data-n]');if(b)count(b);io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+function count(b){const n=+b.dataset.n,s=b.dataset.s||'',d=+b.dataset.d||0;if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.textContent=(d?(n/10).toFixed(1):n)+s;return}
+const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),v=n*(1-Math.pow(1-k,3));b.textContent=(d?(v/10).toFixed(1):Math.round(v))+s;if(k<1)requestAnimationFrame(f)})(t0)}
+// waveform
+const w=$('#wave');for(let i=0;i<24;i++){const e=document.createElement('i');e.style.setProperty('--h',(30+Math.random()*70)+'%');e.style.animationDelay=(-Math.random()*1.4)+'s';e.style.animationDuration=(.7+Math.random()*.9)+'s';w.append(e)}
+</script>
+</body></html>

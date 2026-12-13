@@ -5,7 +5,7 @@ Homepage design directions for technologists, bloggers, designers, researchers a
 Open `index.html` for a gallery of every theme. If GitHub Pages is enabled for this repository, the gallery is also the site's home page.
 
 ```
-themes/                    30 themes: designer-engineer, animation-inspired, architecture-inspired and software/AI developer
+themes/                    40 themes: designer-engineer, animation-inspired, architecture-inspired, software/AI developer and popular-site
 existing/                  twelve earlier directions exported from the openloop design system
 existing/tokens.css        shared colour, spacing, radius and font tokens for existing/
 openloop-design-system/    the design system source: tokens.json, component previews, notes
@@ -401,6 +401,99 @@ All eight use the same placeholder engineer, Ezra Lin, and the same projects (Re
 - **Type:** Libre Franklin and Overpass Mono.
 - **Caveat:** on phones the sheet scrolls sideways, as a real one would.
 - **Best for:** data, analytics and fintech engineers.
+
+## Popular-site themes
+
+Ten directions that borrow the design language of widely admired websites: layout, type feel, colour logic and the signature interaction. They are picked for design reputation and recognition, not from review data. No logos, brand names, copy or assets from the source sites are used, and the names below only say where the idea came from.
+
+All ten use the same placeholder designer-engineer, Juno Arai, and the same four projects as the designer and engineer set (Tideline, Loomwork, Fieldnote, Murmur). Only the design changes.
+
+### Gradient Rail (`themes/gradient-rail`) · Stripe
+![Gradient Rail](assets/thumbs/gradient-rail.jpg)
+- **Look:** Gradient mesh behind a white page, skewed section bands and layered cards.
+- **Interaction:** Fintech clarity. A drifting mesh gradient, layered cards and a live token playground: change the accent colour and corner radius and watch the code and the preview update.
+- **Type:** Figtree and Source Code Pro.
+- **Best for:** Product and fintech designers who want a polished, optimistic look.
+- **Caveat:** The hero panel is the strongest hook; the rest is deliberately calm.
+
+### Cmd-K (`themes/cmd-k`) · Linear
+![Cmd-K](assets/thumbs/cmd-k.jpg)
+- **Look:** Near-black with a violet glow, bordered panels and cursor-following card highlights.
+- **Interaction:** Dark, precise and keyboard-first. A working command palette (Ctrl or Cmd + K) jumps between sections, opens projects, copies the email and toggles the theme.
+- **Type:** Inter and JetBrains Mono.
+- **Best for:** Engineers and tool builders.
+- **Caveat:** Fast and credible, but dark UI is a heavier read for long text.
+
+### Reveal (`themes/reveal`) · Apple
+![Reveal](assets/thumbs/reveal.jpg)
+- **Look:** White and black sections, giant tight headlines, a pinned phone and rounded bento tiles.
+- **Interaction:** Huge type and whitespace. A pinned phone changes from tokens to components to screens as you scroll, then bento tiles and counting numbers.
+- **Type:** Inter Tight and Inter.
+- **Best for:** Mobile and product designers with one strong project.
+- **Caveat:** Needs good imagery to match the confidence of the layout; on phones the pinned story is shorter.
+
+### Blocks (`themes/blocks`) · Notion
+![Blocks](assets/thumbs/blocks.jpg)
+- **Look:** Warm paper, a cover, an emoji icon, a properties table, callouts, toggles and a database table.
+- **Interaction:** Warm paper and a block editor. Drag or keyboard-reorder blocks, add new ones with + or a `/` menu, tick the to-dos and open toggles.
+- **Type:** Inter and Newsreader.
+- **Best for:** Writers, researchers and anyone who thinks in documents.
+- **Caveat:** Quietest of the ten; edits live only in the tab.
+
+### Stays (`themes/stays`) · Airbnb
+![Stays](assets/thumbs/stays.jpg)
+- **Look:** White, coral accent, large rounded cards and a floating search pill.
+- **Interaction:** Photo-led listing cards with image carousels and hearts. The search pill and category strip really filter the projects; a sticky booking card sends the enquiry.
+- **Type:** Plus Jakarta Sans.
+- **Best for:** Freelancers and studios who sell projects like a catalogue.
+- **Caveat:** The metaphor (stays, hosts, bookings) is playful and may not suit a serious brief.
+
+### Now Playing (`themes/now-playing`) · Spotify
+![Now Playing](assets/thumbs/now-playing.jpg)
+- **Look:** A dark three-pane layout with generated cover art, a library list and a bottom player bar.
+- **Interaction:** A music-player layout. Projects are albums: click one to play it in the persistent bottom bar, with working play, skip, shuffle, repeat and a seekable progress bar.
+- **Type:** Figtree.
+- **Best for:** Creators with work that is easy to browse as a collection.
+- **Caveat:** Space-hungry: the sidebar hides on phones.
+
+### Broadsheet (`themes/broadsheet`) · The New York Times
+![Broadsheet](assets/thumbs/broadsheet.jpg)
+- **Look:** Cream paper, a blackletter masthead, column rules and serif headlines.
+- **Interaction:** A dense serif front page with a ticker, lead story, column rules, opinion row and most-read list. Text size and a night edition are built in.
+- **Type:** UnifrakturCook, Playfair Display, Source Serif 4 and Libre Franklin.
+- **Best for:** Writers, journalists and researchers.
+- **Caveat:** Dense by design; the three-column front page collapses to one column on phones.
+
+### Geist Grid (`themes/geist-grid`) · Vercel
+![Geist Grid](assets/thumbs/geist-grid.jpg)
+- **Look:** White or black with hairline grid lines, crosshair corners and a mono accent. It follows the system colour scheme.
+- **Interaction:** Monochrome with hairline grid lines and crosshairs. "Deploy portfolio" streams a build log, and projects appear as a deployments table.
+- **Type:** Geist and Geist Mono.
+- **Best for:** Developers and infrastructure engineers.
+- **Caveat:** Minimal copy and few images, so the content has to carry it.
+
+### Multiplayer (`themes/multiplayer`) · Figma
+![Multiplayer](assets/thumbs/multiplayer.jpg)
+- **Look:** A light dotted canvas with lime, purple, pink and yellow blocks and a floating toolbar.
+- **Interaction:** A bright design canvas. Simulated named cursors roam, stickers and project frames are draggable, the headline selects with handles, and a comment tool drops pins.
+- **Type:** Inter and Space Mono.
+- **Best for:** Product designers and design-system people.
+- **Caveat:** Dragging works best with a pointer; on phones the stickers stay put.
+
+### Streak (`themes/streak`) · Duolingo
+![Streak](assets/thumbs/streak.jpg)
+- **Look:** White, saturated green, blue and orange, and buttons with a thick bottom edge.
+- **Interaction:** Chunky 3D buttons and a lesson path. Each project is a lesson with a one-question quiz that earns XP and extends the streak; finishing all four unlocks the email.
+- **Type:** Nunito.
+- **Best for:** Education, consumer and gamified products.
+- **Caveat:** A gamified page is a bold choice for senior or enterprise clients.
+
+### Picking one
+- **Cmd-K or Geist Grid** for engineers and tool builders.
+- **Reveal or Gradient Rail** for product design with one or two flagship projects.
+- **Blocks or Broadsheet** if writing is the main thing.
+- **Multiplayer or Stays** for studios and freelancers who want a lively, human page.
+- **Now Playing or Streak** for creative and consumer work where play is the point.
 
 ## openloop design system (`existing/`)
 

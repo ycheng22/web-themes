@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Geist Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--mut:#666;--dim:#8f8f8f;--line:#eaeaea;--line2:#d4d4d4;--card:#fafafa;--ok:#0070f3;--g:#0a7a3a;--r:#e5484d;--y:#f5a623;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+body.dk{--bg:#000;--fg:#ededed;--mut:#a1a1a1;--dim:#6b6b6b;--line:#242424;--line2:#3a3a3a;--card:#0a0a0a;--ok:#3291ff;--g:#46d37a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}body{overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+a{color:inherit}:focus-visible{outline:2px solid var(--ok);outline-offset:2px;border-radius:6px}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.fr{max-width:1100px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);position:relative}
+.fr>section,.fr>header,.fr>footer{border-bottom:1px solid var(--line);position:relative}
+.x::before,.x::after{content:"+";position:absolute;font:400 16px/1 var(--mono);color:var(--dim);z-index:2;top:-8px;background:var(--bg);width:16px;text-align:center}.x::before{left:-8px}.x::after{right:-8px}
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav>div{max-width:1100px;margin:0 auto;height:56px;padding:0 24px;display:flex;align-items:center;gap:26px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.lg{font-weight:700;display:flex;gap:10px;align-items:center;text-decoration:none}.lg svg{width:18px;height:18px;fill:currentColor}
+nav a.n{color:var(--mut);text-decoration:none;font-size:14px}nav a.n:hover{color:var(--fg)}nav .sp{margin-left:auto;display:flex;gap:10px;align-items:center}
+.bt{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:6px;font-weight:500;font-size:14px;text-decoration:none;border:1px solid var(--line2);background:var(--bg);transition:background .15s,border-color .15s}.bt:hover{background:var(--card);border-color:var(--fg)}
+.bt.p{background:var(--fg);color:var(--bg);border-color:var(--fg)}.bt.p:hover{opacity:.85;background:var(--fg)}.bt.s{height:32px;padding:0 12px;font-size:13px}
+.hero{padding:96px 40px 72px;text-align:center;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-position:center top}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,var(--bg) 25%,transparent 75%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line2);border-radius:999px;padding:4px 12px;font:400 13px var(--mono);color:var(--mut);background:var(--bg);margin-bottom:28px}.badge i{width:7px;height:7px;border-radius:50%;background:var(--g)}
+h1{font-size:clamp(44px,8vw,88px);line-height:1;letter-spacing:-.06em;font-weight:700;margin:0 auto 22px;max-width:12ch}
+.lead{max-width:44ch;margin:0 auto 32px;color:var(--mut);font-size:19px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.term{margin:56px auto 0;max-width:760px;text-align:left;background:var(--bg);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 40px -16px rgba(0,0,0,.18);overflow:hidden}
+.term .h{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font:400 12px var(--mono);color:var(--mut)}.term .h i{width:10px;height:10px;border-radius:50%;background:var(--line2)}.term .h span{margin-left:auto}
+.term pre{margin:0;padding:18px 20px;font:400 13.5px/1.8 var(--mono);min-height:230px;white-space:pre-wrap;color:var(--mut)}
+.term pre b{color:var(--fg);font-weight:500}.term .ok{color:var(--g)}.term .ac{color:var(--ok)}.term .cur{display:inline-block;width:8px;height:15px;background:var(--fg);vertical-align:-2px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.term .rd[hidden]{display:none}.term .rd{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 14px;background:var(--card);font-size:14px}.term .rd a{margin-left:auto}
+.sh{padding:72px 40px 40px}.sh .e{font:400 13px var(--mono);color:var(--ok);margin:0 0 12px;text-transform:uppercase;letter-spacing:.05em}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:0 0 12px}.sh p.l{color:var(--mut);max-width:50ch;margin:0;font-size:18px}
+.dep{margin:0 40px 72px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dh{display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr;gap:12px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);font:400 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.dr{display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);align-items:center;width:100%;text-align:left;transition:background .15s}.dr:last-of-type{border:0}.dr:hover{background:var(--card)}
+.dr b{display:block;font-weight:600;font-size:16px}.dr small{color:var(--mut);font-size:13px;display:block}.dr .br{font:400 13px var(--mono);color:var(--mut)}
+.stt{display:inline-flex;align-items:center;gap:8px;font-size:14px}.stt i{width:9px;height:9px;border-radius:50%;background:var(--g)}.stt.b i{background:var(--y)}.stt.p i{background:var(--ok)}
+.dd{display:none;padding:0 20px 20px;background:var(--card);border-bottom:1px solid var(--line);color:var(--mut);font-size:15px}.dd.on{display:block}.dd code{font:400 13px var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+.fw{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.fw div{padding:30px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s}.fw div:nth-child(4n){border-right:0}.fw div:nth-last-child(-n+4){border-bottom:0}.fw div:hover{background:var(--card)}
+.fw svg{width:28px;height:28px;stroke:var(--fg);fill:none;stroke-width:1.5;margin-bottom:24px}.fw b{display:block;font-weight:600}.fw span{color:var(--mut);font-size:14px}
+.cl{margin:0 40px 72px}.cl a{display:grid;grid-template-columns:130px 1fr 80px;gap:16px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;align-items:baseline}.cl a:last-child{border-bottom:1px solid var(--line)}.cl time{font:400 13px var(--mono);color:var(--dim)}.cl b{font-weight:600;font-size:18px;letter-spacing:-.015em}.cl span{font:400 13px var(--mono);color:var(--dim);text-align:right}.cl a:hover b{text-decoration:underline;text-underline-offset:4px}
+.ab{display:grid;grid-template-columns:1fr 1fr}.ab>div{padding:72px 40px}.ab>div+div{border-left:1px solid var(--line);background:var(--card)}.ab p{color:var(--mut);font-size:18px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}.st div{background:var(--bg);padding:22px}.st b{display:block;font-size:34px;letter-spacing:-.05em;line-height:1}.st span{font:400 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.fin{text-align:center;padding:96px 40px}.fin h2{margin:0 auto 14px;max-width:14ch}.fin p{color:var(--mut);max-width:40ch;margin:0 auto 28px}
+footer{padding:24px 40px;font:400 13px var(--mono);color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.fr{overflow-x:clip}.hero,.sh,.ab>div,.fin,footer{padding-left:20px;padding-right:20px}.dep,.cl{margin-left:20px;margin-right:20px}.dh{display:none}.dr{grid-template-columns:1fr auto;row-gap:6px}.dr .br,.dr .tm{display:none}.fw{grid-template-columns:1fr 1fr}.fw div:nth-child(4n){border-right:1px solid var(--line)}.fw div:nth-child(2n){border-right:0}.fw div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}.fw div:nth-last-child(-n+2){border-bottom:0}.ab{grid-template-columns:1fr}.ab>div+div{border-left:0;border-top:1px solid var(--line)}.cl a{grid-template-columns:1fr;gap:2px}.cl span{display:none}nav a.n{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div><a class="lg" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/></svg>Juno Arai</a><a class="n" href="#work">Work</a><a class="n" href="#skills">Stack</a><a class="n" href="#writing">Changelog</a><a class="n" href="#about">About</a>
+<div class="sp"><button class="bt s" id="th" aria-label="Toggle theme" aria-pressed="false">◐ Theme</button><a class="bt p s" href="#contact">Contact</a></div></div></nav>
+
+<div class="fr" id="top">
+<header class="hero x"><span class="badge"><i></i>Available · 1 slot this quarter</span>
+<h1>Design. Build. Ship.</h1>
+<p class="lead">Juno Arai is a designer-engineer. Systems, interfaces and the code behind them, deployed on every push.</p>
+<div class="cta"><button class="bt p" id="dp">▲ Deploy portfolio</button><a class="bt" href="#work">View work</a></div>
+<div class="term" aria-label="Deployment log"><div class="h"><i></i><i></i><i></i><span>juno-portfolio · main</span></div><pre id="log" aria-live="polite"><b>$</b> <span class="mt">Press “Deploy portfolio” to run a build.</span><span class="cur"></span></pre><div class="rd" id="rd" hidden><span class="stt"><i></i>Ready</span><span style="color:var(--mut)" id="rt"></span><a class="bt s" href="#work">Visit →</a></div></div>
+</header>
+
+<section id="work" class="x"><div class="sh"><p class="e">Deployments</p><h2>Production work.</h2><p class="l">Four projects, each live on its own branch. Select a row.</p></div>
+<div class="dep" id="dep"><div class="dh"><span>Project</span><span>Status</span><span>Branch</span><span>Updated</span></div></div></section>
+
+<section id="skills" class="x"><div class="sh"><p class="e">Stack</p><h2>Frameworks &amp; tooling.</h2><p class="l">The same toolchain from first token to final deploy.</p></div>
+<div class="fw" id="fw"></div></section>
+
+<section id="writing" class="x"><div class="sh"><p class="e">Changelog</p><h2>What's new.</h2></div>
+<div class="cl"><a href="#writing"><time>NOV 2026</time><b>Tokens are an API, so version them</b><span>9 min</span></a><a href="#writing"><time>SEP 2026</time><b>What a transit app taught me about empty states</b><span>6 min</span></a><a href="#writing"><time>JUN 2026</time><b>Offline-first without the word "sync"</b><span>12 min</span></a><a href="#writing"><time>MAR 2026</time><b>Designing for wet hands and no network</b><span>7 min</span></a></div></section>
+
+<section id="about" class="ab x"><div><p class="e" style="font:400 13px var(--mono);color:var(--ok);text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px">About</p><h2>Eleven years between the file and the build.</h2><p>I like small teams, hard constraints and products that still work with one bar of signal. No handoff meetings, ever.</p></div>
+<div><div class="st"><div><b>11</b><span>years</span></div><div><b>4</b><span>systems</span></div><div><b>2.3M</b><span>riders</span></div><div><b>99.9%</b><span>uptime</span></div></div></div></section>
+
+<section id="contact" class="fin x"><h2>Start deploying.</h2><p>Tell me what you're building. I reply within two working days.</p><a class="bt p" href="mailto:hello@juno.example">hello@juno.example</a></section>
+<footer><span>© 2026 Juno Arai</span><span>Placeholder content · built with 0 dependencies</span></footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#th').onclick=e=>{const d=document.body.classList.toggle('dk');e.currentTarget.setAttribute('aria-pressed',d)};
+if(matchMedia('(prefers-color-scheme:dark)').matches){document.body.classList.add('dk');$('#th').setAttribute('aria-pressed',true)}
+const D=[["Tideline","Wayfinding and design system for a regional transit app.","Production","main","2d ago"],["Loomwork","A node-based shader editor in the browser.","Production","main","1w ago","p"],["Fieldnote","Offline-first notebook for field researchers.","Building","feat/crdt","3h ago","b"],["Murmur","A voice interface for kitchens, on-device.","Preview","proto/voice","5d ago","p"]];
+const dep=$('#dep');D.forEach(([n,d,s,b,t,k])=>{const r=document.createElement('button');r.className='dr';r.setAttribute('aria-expanded','false');
+r.innerHTML=`<span><b>${n}</b><small>${d}</small></span><span class="stt ${k||''}"><i></i>${s}</span><span class="br">⎇ ${b}</span><span class="br tm">${t}</span>`;
+const x=document.createElement('div');x.className='dd';x.innerHTML=`${d} Domain <code>${n.toLowerCase()}.juno.example</code> · Framework <code>${n==='Murmur'?'Swift':n==='Fieldnote'?'Swift + CRDT':'TypeScript'}</code> · Region <code>lis1</code>`;
+r.onclick=()=>{const o=x.classList.toggle('on');r.setAttribute('aria-expanded',o)};dep.append(r,x)});
+const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const F=[["Design systems","Tokens, theming, docs",'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><circle cx="17" cy="17" r="4"/>'],["TypeScript","React, Node, Expo",'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>'],["Swift","iOS and CRDT sync",'<path d="M4 18c8 3 14-2 16-12-4 5-8 7-13 7"/>'],["WebGL","Shaders and graphs",'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/>'],["Motion","Springs, not easings",'<path d="M3 17c4 0 3-10 9-10s5 10 9 10"/>'],["Accessibility","WCAG 2.2 AA",'<circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v5M9 21l3-7 3 7"/>'],["Voice","On-device ML",'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'],["Research","Field interviews",'<circle cx="10" cy="10" r="6"/><path d="M20 20l-5.500-5.500"/>']];
+$('#fw').innerHTML=F.map(([t,s,p])=>`<div>${ic(p)}<b>${t}</b><span>${s}</span></div>`).join('');
+// deploy
+let busy=false;const log=$('#log'),steps=[["Cloning","github.com/juno/portfolio (main)",500],["Installing","0 dependencies in 0.0s",600],["Compiling","tokens → components → screens",900],["Linting","a11y · contrast · focus order · 0 issues",700],["Optimising","images, fonts, one HTML file",600],["Deploying","lis1 · 3 regions",800],["Assigning","juno.example",500]];
+$('#dp').onclick=async()=>{if(busy)return;busy=true;$('#rd').hidden=true;const t0=performance.now();log.innerHTML='<b>$</b> deploy --prod<br>';const fast=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(const[a,b,ms]of steps){log.innerHTML+=`<span class="ac">▲</span> <b>${a}</b> ${b} `;await new Promise(r=>setTimeout(r,fast?0:ms));log.innerHTML+='<span class="ok">✓</span><br>'}
+const s=((performance.now()-t0)/1000).toFixed(1);log.innerHTML+=`<br><span class="ok">Ready</span> in ${s}s · <b>https://juno.example</b><span class="cur"></span>`;$('#rt').textContent='Deployed to production just now';$('#rd').hidden=false;busy=false}
+</script>
+</body></html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Blocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#37352f;--mut:#787774;--line:#e9e9e7;--hov:#f1f1ef;--side:#fbfbfa;--cal:#f7f6f3;--blue:#2383e2}
+body.dark{--bg:#191919;--ink:#e6e6e4;--mut:#9b9a97;--line:#2f2f2f;--hov:#2a2a2a;--side:#202020;--cal:#252525}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,ui-sans-serif,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;display:flex;transition:background .2s}
+a{color:inherit}:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-radius:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+aside{width:240px;flex:none;background:var(--side);border-right:1px solid var(--line);height:100vh;position:sticky;top:0;overflow:auto;padding:10px 8px;font-size:14px}
+aside .ws{display:flex;align-items:center;gap:8px;padding:6px 8px;font-weight:500}aside .ws i{width:20px;height:20px;border-radius:4px;background:#37352f;color:#fff;font:600 12px/20px Inter,system-ui,sans-serif;text-align:center;font-style:normal}
+aside .h{color:var(--mut);font-size:12px;font-weight:500;padding:14px 8px 4px}
+aside a{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:5px;text-decoration:none;color:var(--mut)}aside a:hover{background:var(--hov)}aside a.on{background:var(--hov);color:var(--ink);font-weight:500}
+aside a.sub{padding-left:28px}.tg{width:14px;color:var(--mut);font-size:10px;text-align:center}
+.mode{margin:14px 8px 0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;width:calc(100% - 16px);text-align:left;color:var(--mut);font-size:13px}.mode:hover{background:var(--hov)}
+main{flex:1;min-width:0;height:100vh;overflow:auto;scroll-behavior:smooth}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;align-items:center;gap:6px;padding:8px 14px;font-size:14px;color:var(--mut);border-bottom:1px solid transparent}.top b{color:var(--ink);font-weight:500}.top .r{margin-left:auto;display:flex;gap:14px}
+.cover{height:220px;background:linear-gradient(120deg,#f6d5b4 0%,#f4b9a9 35%,#c9b8e8 70%,#a9cdf0 100%);position:relative;overflow:hidden}
+.cover::before,.cover::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.25)}.cover::before{width:340px;height:340px;right:-60px;top:-140px}.cover::after{width:200px;height:200px;left:12%;bottom:-120px}
+.page{max-width:820px;margin:0 auto;padding:0 clamp(18px,6vw,60px) 120px;position:relative}
+.ico{font-size:72px;line-height:1;margin:-38px 0 8px;display:block;width:78px}
+h1{font:700 clamp(34px,5vw,42px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px;outline:0}
+.props{display:grid;grid-template-columns:130px 1fr;gap:2px 0;font-size:14px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.props dt{color:var(--mut);padding:5px 0}.props dd{margin:0;padding:5px 8px;border-radius:4px}.props dd:hover{background:var(--hov)}
+.tag{display:inline-block;padding:0 7px;border-radius:4px;font-size:13px;margin-right:4px;line-height:1.5}
+.tg1{background:#d3e5ef}.tg2{background:#dbeddb}.tg3{background:#fdecc8}.tg4{background:#e8deee}.tg5{background:#ffe2dd}
+body.dark .tag{color:#222}
+/* blocks */
+.blk{position:relative;padding:3px 2px;border-radius:4px;margin:1px 0}
+.blk .hd{position:absolute;left:-52px;top:3px;display:flex;opacity:0;transition:opacity .1s}
+.blk:hover .hd,.blk:focus-within .hd{opacity:1}
+.hd button{width:22px;height:24px;border-radius:4px;color:#b4b4b0;font-size:15px;line-height:1}.hd button:hover{background:var(--hov);color:var(--mut)}.hd .dg{cursor:grab;letter-spacing:-2px}
+.blk.dragging{opacity:.35}.blk.over{box-shadow:0 3px 0 -1px var(--blue)}
+.blk[contenteditable],.ed{outline:0}
+h2.b{font:600 26px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.015em;margin:26px 0 4px}h3.b{font:600 19px/1.3 Inter,system-ui,sans-serif;margin:14px 0 2px}
+p.b{margin:0}
+.co{display:flex;gap:12px;background:var(--cal);border-radius:6px;padding:16px 16px 16px 14px;margin:8px 0}
+.co>span:first-child{font-size:20px;line-height:1.4}
+.qt{border-left:3px solid currentColor;padding:2px 14px;margin:8px 0;font:italic 400 19px/1.55 Newsreader,Georgia,serif}
+hr.b{border:0;border-top:1px solid var(--line);margin:14px 0}
+.todo{display:flex;gap:9px;align-items:flex-start}.todo input{margin-top:5px;width:16px;height:16px;accent-color:var(--blue)}.todo input:checked+span{color:var(--mut);text-decoration:line-through}
+details.b{margin:2px 0}details.b>summary{list-style:none;cursor:pointer;padding:3px 2px;border-radius:4px;display:flex;gap:6px;align-items:baseline;font-weight:500}details.b>summary::-webkit-details-marker{display:none}details.b>summary:hover{background:var(--hov)}
+details.b>summary::before{content:"▶";font-size:10px;color:var(--mut);transition:transform .15s;width:16px;text-align:center;flex:none}details.b[open]>summary::before{transform:rotate(90deg)}
+details.b>div{padding:2px 0 8px 22px;color:var(--ink)}details.b .meta{color:var(--mut);font-size:14px}
+.db{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}.db th{font-weight:400;color:var(--mut);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}.db td{padding:8px 10px;border-bottom:1px solid var(--line)}.db tr:hover td{background:var(--hov)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.gal div{border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:14px}.gal i{display:block;height:72px}.gal b{display:block;padding:8px 10px 0;font-weight:500}.gal span{display:block;padding:0 10px 10px;color:var(--mut);font-size:13px}
+.ph{color:#b4b4b0;pointer-events:none;position:absolute}
+.ni{min-height:28px;position:relative}.ni:empty::before{content:attr(data-ph);color:#b4b4b0;pointer-events:none}
+.sm{position:fixed;z-index:60;width:290px;max-height:330px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:6px;display:none;font-size:14px}
+.sm.on{display:block}.sm .l{color:var(--mut);font-size:12px;padding:6px 8px 4px}
+.sm button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:5px 8px;border-radius:5px}
+.sm button[aria-selected=true]{background:var(--hov)}.sm .bx{width:36px;height:36px;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;font-weight:600;flex:none;background:var(--bg)}.sm small{display:block;color:var(--mut);font-size:12px}
+.fb{margin-top:46px;color:var(--mut);font-size:13px}
+@media(max-width:860px){aside{display:none}.blk .hd{left:-6px;top:-18px;background:var(--bg)}.gal{grid-template-columns:1fr}.props{grid-template-columns:100px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}main{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<aside aria-label="Pages"><div class="ws"><i>J</i>Juno's workspace</div>
+<div class="h">Favorites</div><a href="#top" class="on" data-s="top">📄 Home</a><a href="#work" data-s="work"><span class="tg">▸</span>Projects</a><a href="#work" class="sub">Tideline</a><a href="#work" class="sub">Loomwork</a><a href="#work" class="sub">Fieldnote</a><a href="#work" class="sub">Murmur</a>
+<div class="h">Private</div><a href="#skills" data-s="skills">🧰 Skills</a><a href="#writing" data-s="writing">✍️ Writing</a><a href="#about" data-s="about">🙂 About me</a><a href="#contact" data-s="contact">📬 Contact</a>
+<button class="mode" id="mode">☾ Toggle dark mode</button></aside>
+<main id="main"><div class="top"><span>Juno's workspace</span><span>/</span><b id="crumb">Home</b><div class="r"><span>Edited just now</span><span>Share</span></div></div>
+<div class="cover" aria-hidden="true"></div>
+<div class="page" id="top"><span class="ico" aria-hidden="true">🧭</span>
+<h1 contenteditable="true" spellcheck="false" aria-label="Page title (editable)">Juno Arai</h1>
+<dl class="props"><dt>Role</dt><dd>Designer-engineer</dd><dt>Status</dt><dd><span class="tag tg2">Open to one project</span></dd><dt>Focus</dt><dd><span class="tag tg1">Design systems</span><span class="tag tg4">Mobile</span><span class="tag tg3">Graphics</span></dd><dt>Location</dt><dd>Lisbon · UTC+0</dd><dt>Email</dt><dd><a href="mailto:hello@juno.example">hello@juno.example</a></dd></dl>
+
+<div id="blocks">
+<div class="blk co"><span>💡</span><span>This page is built from blocks. Hover to find the handles: drag <b>⋮⋮</b> to reorder, click <b>+</b> to add one. Or click the empty line at the end and type <code>/</code>.</span></div>
+<h2 class="b blk" id="work">Projects</h2>
+<p class="b blk">Four products I designed and built end to end. Click a toggle.</p>
+<details class="b blk" open><summary>Tideline <span class="meta">· Design system · React Native</span></summary><div>Wayfinding and design system for a regional transit app, from tokens to React Native. <span class="tag tg1">Shipped</span></div></details>
+<details class="b blk"><summary>Loomwork <span class="meta">· WebGL · Node editor</span></summary><div>A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL. <span class="tag tg4">Beta</span></div></details>
+<details class="b blk"><summary>Fieldnote <span class="meta">· Swift · CRDT</span></summary><div>Offline-first notebook for field researchers. Two devices, no signal, no conflicts. <span class="tag tg3">In progress</span></div></details>
+<details class="b blk"><summary>Murmur <span class="meta">· Voice · On-device ML</span></summary><div>A voice interface for kitchens, prototyped on-device for wet hands and no network. <span class="tag tg5">Prototype</span></div></details>
+
+<h2 class="b blk" id="skills">Skills</h2>
+<div class="blk"><div class="gal"><div><i style="background:#d3e5ef"></i><b>Design systems</b><span>Tokens, theming, docs</span></div><div><i style="background:#dbeddb"></i><b>Product engineering</b><span>TypeScript, Swift, React Native</span></div><div><i style="background:#fdecc8"></i><b>Graphics &amp; motion</b><span>WebGL, shaders, springs</span></div><div><i style="background:#e8deee"></i><b>Accessibility</b><span>WCAG 2.2 AA</span></div><div><i style="background:#ffe2dd"></i><b>Offline-first</b><span>CRDTs, local-first sync</span></div><div><i style="background:#e3e2e0"></i><b>Research</b><span>Field interviews</span></div></div></div>
+
+<h2 class="b blk" id="writing">Writing</h2>
+<div class="blk"><table class="db"><thead><tr><th>Title</th><th>Date</th><th>Tag</th><th>Read</th></tr></thead><tbody>
+<tr><td>Tokens are an API, so version them</td><td>Nov 2026</td><td><span class="tag tg1">Systems</span></td><td>9 min</td></tr>
+<tr><td>What a transit app taught me about empty states</td><td>Sep 2026</td><td><span class="tag tg2">Product</span></td><td>6 min</td></tr>
+<tr><td>Offline-first without the word "sync"</td><td>Jun 2026</td><td><span class="tag tg4">Engineering</span></td><td>12 min</td></tr>
+<tr><td>Designing for wet hands and no network</td><td>Mar 2026</td><td><span class="tag tg5">Voice</span></td><td>7 min</td></tr></tbody></table></div>
+
+<h2 class="b blk" id="about">About me</h2>
+<p class="b blk">I've spent eleven years in the gap between the design file and the shipped build. I like small teams, hard constraints and products that still work with one bar of signal.</p>
+<div class="blk qt">The best handoff is no handoff.</div>
+<div class="blk todo"><input type="checkbox" checked aria-label="done"><span>Ship Tideline to 2.3M riders</span></div>
+<div class="blk todo"><input type="checkbox" checked aria-label="done"><span>Open-source the token pipeline</span></div>
+<div class="blk todo"><input type="checkbox" aria-label="to do"><span>Release Fieldnote to the first lab</span></div>
+<div class="blk todo"><input type="checkbox" aria-label="to do"><span>Teach Murmur to hear over a blender</span></div>
+<hr class="b blk">
+<h2 class="b blk" id="contact">Contact</h2>
+<p class="b blk">Tell me what you're making. I reply within two working days: <a href="mailto:hello@juno.example">hello@juno.example</a></p>
+<div class="blk ni ed" id="last" contenteditable="true" spellcheck="false" data-ph="Type '/' for commands…" aria-label="New block"></div>
+</div>
+<p class="fb">All content is placeholder. Reordering and new blocks live in this tab only.</p>
+</div></main>
+<div class="sm" id="sm" role="listbox" aria-label="Insert block"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#mode').onclick=()=>document.body.classList.toggle('dark');
+// handles
+function addHandle(b){if(b.id==='last'||b.querySelector(':scope>.hd'))return;const h=document.createElement('div');h.className='hd';h.innerHTML='<button class="pl" aria-label="Add block below" title="Add block below">+</button><button class="dg" aria-label="Drag to reorder" title="Drag to reorder" draggable="true">⋮⋮</button>';b.prepend(h);
+const dg=h.querySelector('.dg');dg.addEventListener('dragstart',e=>{drag=b;b.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','b');try{e.dataTransfer.setDragImage(b,0,0)}catch(_){}});
+dg.addEventListener('dragend',()=>{b.classList.remove('dragging');$$('.over').forEach(x=>x.classList.remove('over'));drag=null});
+dg.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&b.previousElementSibling&&b.previousElementSibling.classList.contains('blk')){e.preventDefault();b.previousElementSibling.before(b);dg.focus()}else if(e.key==='ArrowDown'&&b.nextElementSibling&&b.nextElementSibling.id!=='last'){e.preventDefault();b.nextElementSibling.after(b);dg.focus()}});
+h.querySelector('.pl').onclick=()=>{anchor=b;openMenu(h.getBoundingClientRect())}}
+let drag=null,anchor=null;
+function wire(){$$('#blocks>.blk').forEach(addHandle)}wire();
+$('#blocks').addEventListener('dragover',e=>{if(!drag)return;e.preventDefault();const t=e.target.closest('#blocks>.blk');$$('.over').forEach(x=>x.classList.remove('over'));if(t&&t!==drag&&t.id!=='last')t.classList.add('over')});
+$('#blocks').addEventListener('drop',e=>{if(!drag)return;e.preventDefault();const t=e.target.closest('#blocks>.blk');if(t&&t!==drag&&t.id!=='last')t.after(drag);$$('.over').forEach(x=>x.classList.remove('over'))});
+// slash menu
+const items=[["Aa","Text","Just start writing","p"],["H1","Heading","Big section heading","h2"],["H2","Subheading","Medium heading","h3"],["☐","To-do","Track a task","todo"],["❝","Quote","Capture a quote","qt"],["💡","Callout","Make writing stand out","co"],["—","Divider","Visually divide blocks","hr"],["▸","Toggle","Hide content inside","tog"]];
+let sel=0,filt=items,mode='slash',menuEl=null;const sm=$('#sm'),last=$('#last');
+function renderMenu(){sm.innerHTML='<div class="l">Basic blocks</div>'+filt.map((it,i)=>`<button role="option" data-i="${i}" aria-selected="${i===sel}"><span class="bx">${it[0]}</span><span>${it[1]}<small>${it[2]}</small></span></button>`).join('')||'<div class="l">No results</div>'}
+function openMenu(r,forSlash){sel=0;filt=items;renderMenu();sm.classList.add('on');const x=Math.min(r.left,innerWidth-300),y=r.bottom+6>innerHeight-340?r.top-336:r.bottom+6;sm.style.left=Math.max(8,x)+'px';sm.style.top=Math.max(8,y)+'px';mode=forSlash?'slash':'plus'}
+function closeMenu(){sm.classList.remove('on');anchor=null}
+function make(type,text){const d=document.createElement('div');d.className='blk';const t=text||'';
+if(type==='h2'){d.outerHTML;const h=document.createElement('h2');h.className='b blk';h.contentEditable=true;h.textContent=t||'Heading';return h}
+if(type==='h3'){const h=document.createElement('h3');h.className='b blk';h.contentEditable=true;h.textContent=t||'Subheading';return h}
+if(type==='p'){const p=document.createElement('p');p.className='b blk';p.contentEditable=true;p.textContent=t||'Write something';return p}
+if(type==='todo'){d.classList.add('todo');d.innerHTML='<input type="checkbox" aria-label="to do"><span contenteditable="true"></span>';d.querySelector('span').textContent=t||'To-do';return d}
+if(type==='qt'){d.classList.add('qt');d.contentEditable=true;d.textContent=t||'A quote worth keeping';return d}
+if(type==='co'){d.classList.add('co');d.innerHTML='<span>💡</span><span contenteditable="true"></span>';d.lastChild.textContent=t||'A callout';return d}
+if(type==='hr'){const h=document.createElement('hr');h.className='b blk';return h}
+if(type==='tog'){const g=document.createElement('details');g.className='b blk';g.open=true;g.innerHTML='<summary contenteditable="true"></summary><div contenteditable="true">Hidden details go here.</div>';g.querySelector('summary').textContent=t||'Toggle';return g}}
+function insert(i){const it=filt[i];if(!it)return;const el=make(it[3],mode==='slash'?'':'');
+if(mode==='slash'){last.textContent='';last.before(el)}else if(anchor){anchor.after(el)}else last.before(el);
+addHandle(el);closeMenu();const f=el.matches('[contenteditable]')?el:el.querySelector('[contenteditable]');if(f){f.focus();const r=document.createRange();r.selectNodeContents(f);getSelection().removeAllRanges();getSelection().addRange(r)}}
+last.addEventListener('input',()=>{const v=last.textContent;if(v.startsWith('/')){const q=v.slice(1).toLowerCase();if(!sm.classList.contains('on')||mode!=='slash'){openMenu(last.getBoundingClientRect(),true)}const nz=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');filt=items.filter(x=>nz(x[1]).includes(nz(q))||nz(x[2]).includes(nz(q)));sel=0;renderMenu()}else if(sm.classList.contains('on')&&mode==='slash')closeMenu()});
+last.addEventListener('keydown',e=>{const on=sm.classList.contains('on')&&mode==='slash';
+if(on){if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,filt.length-1);renderMenu()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);renderMenu()}else if(e.key==='Enter'){e.preventDefault();insert(sel)}else if(e.key==='Escape'){closeMenu()}return}
+if(e.key==='Enter'){e.preventDefault();const t=last.textContent.trim();if(t){const p=make('p',t);last.before(p);addHandle(p);last.textContent=''}}});
+sm.addEventListener('mousedown',e=>{e.preventDefault();const b=e.target.closest('[data-i]');if(b)insert(+b.dataset.i)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('mousedown',e=>{if(!sm.contains(e.target)&&!e.target.closest('.pl')&&e.target!==last)closeMenu()});
+// sidebar highlight
+const secs=['top','work','skills','writing','about','contact'],names={top:'Home',work:'Projects',skills:'Skills',writing:'Writing',about:'About me',contact:'Contact'};
+const m=$('#main');function spy(){let cur='top';secs.forEach(s=>{const e=document.getElementById(s);if(e&&e.getBoundingClientRect().top<innerHeight*.35)cur=s});$$('aside a[data-s]').forEach(a=>a.classList.toggle('on',a.dataset.s===cur));$('#crumb').textContent=names[cur]}
+m.addEventListener('scroll',spy,{passive:true});spy();
+$$('aside a').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const t=document.getElementById(id);if(t){e.preventDefault();m.scrollTo({top:id==='top'?0:t.offsetTop+t.offsetParent.offsetTop-60})}}));
+</script>
+</body></html>

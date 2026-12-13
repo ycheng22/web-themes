@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Arai Review · Broadsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;500;600;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--mut:#5a5a5a;--rule:#121212;--hair:#d9d6cf;--bg:#fbfaf6;--red:#a4161a;--fs:1}
+body.dk{--ink:#ece9e1;--mut:#a6a39a;--rule:#ece9e1;--hair:#3a3935;--bg:#17160f;--red:#ff6b62}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 calc(17px*var(--fs))/1.55 "Source Serif 4",Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:2px solid var(--red);outline-offset:2px}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sans{font-family:"Libre Franklin",system-ui,sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.bn{background:var(--ink);color:var(--bg);font:600 12px/1 "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;overflow:hidden;white-space:nowrap}
+.bn .tk{display:inline-block;padding:9px 0;animation:tick 40s linear infinite}.bn span{margin:0 28px}.bn b{color:#ff6b62;margin-right:6px}@keyframes tick{to{transform:translateX(-50%)}}
+.util{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font:500 12.5px "Libre Franklin",sans-serif;color:var(--mut);gap:12px;flex-wrap:wrap}
+.util .l,.util .r{display:flex;gap:16px;align-items:center}.util button{border:1px solid var(--hair);border-radius:3px;padding:3px 9px;font:600 12px "Libre Franklin";color:var(--ink)}.util button:hover{border-color:var(--ink)}
+.mast{text-align:center;padding:6px 0 10px;border-bottom:1px solid var(--rule)}
+.mast h1{font:700 clamp(46px,9vw,92px)/1 UnifrakturCook,"Playfair Display",Georgia,serif;margin:0;letter-spacing:.005em}
+.mast p{margin:6px 0 0;font:italic 500 14px "Playfair Display",Georgia,serif;color:var(--mut)}
+.sec{display:flex;justify-content:center;gap:clamp(14px,3vw,34px);flex-wrap:wrap;padding:9px 0;border-bottom:3px double var(--rule);font:600 12.5px "Libre Franklin",sans-serif;letter-spacing:.07em;text-transform:uppercase;position:sticky;top:0;background:var(--bg);z-index:10}
+.sec a{padding:2px 0;border-bottom:2px solid transparent}.sec a:hover,.sec a.on{text-decoration:none;border-color:var(--red)}
+.pg{display:grid;grid-template-columns:3fr 6fr 3fr;gap:0;padding:22px 0 8px}
+.col{padding:0 22px;border-right:1px solid var(--hair)}.col:first-child{padding-left:0}.col:last-child{border:0;padding-right:0}
+.kk{font:700 11px/1 "Libre Franklin",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+h2.h{font:900 clamp(30px,4.2vw,52px)/1.04 "Playfair Display",Georgia,serif;letter-spacing:-.015em;margin:0 0 12px}
+h3.h{font:700 21px/1.18 "Playfair Display",Georgia,serif;margin:0 0 6px}
+.dek{font:italic 400 19px/1.4 "Source Serif 4",Georgia,serif;color:var(--mut);margin:0 0 12px}
+.by{font:500 12px "Libre Franklin",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 14px}
+.fig{margin:0 0 14px}.fig .im{aspect-ratio:3/2;background:linear-gradient(135deg,#c9c3b3,#8f8a7c);position:relative;overflow:hidden;border:1px solid var(--hair)}
+.fig .im i{position:absolute;background:#121212;opacity:.9}
+.fig figcaption{font:400 12px/1.4 "Libre Franklin",sans-serif;color:var(--mut);padding-top:6px}
+.art{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--hair)}.art:last-child{border:0;margin:0;padding:0}
+.art p{margin:0 0 8px;font-size:calc(16px*var(--fs))}
+.drop::first-letter{font:900 4.2em/.82 "Playfair Display",serif;float:left;padding:5px 8px 0 0}
+.cols2{column-count:2;column-gap:26px;column-rule:1px solid var(--hair);text-align:justify;hyphens:auto}.cols2 p{margin:0 0 10px}
+.mr{counter-reset:m;list-style:none;margin:0;padding:0}.mr li{counter-increment:m;display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair);font:700 17px/1.25 "Playfair Display",Georgia,serif}
+.mr li::before{content:counter(m);font:400 italic 32px/1 "Playfair Display",serif;color:var(--hair);-webkit-text-stroke:0;width:24px;flex:none;color:var(--mut)}
+.mr li small{display:block;font:400 12px "Libre Franklin",sans-serif;color:var(--mut);margin-top:2px}
+.tabs{display:flex;border-bottom:1px solid var(--rule);margin-bottom:6px}.tabs button{flex:1;padding:8px 0;font:700 11px "Libre Franklin";letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.band{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);margin:22px 0 0;padding:6px 0 0}
+.band h2{font:700 12.5px "Libre Franklin",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px;padding:4px 0;display:flex;justify-content:space-between}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.g4>div{padding:0 18px;border-right:1px solid var(--hair);padding-bottom:20px}.g4>div:first-child{padding-left:0}.g4>div:last-child{border:0;padding-right:0}
+.op{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}.op>div{padding:0 22px;border-right:1px solid var(--hair)}.op>div:first-child{padding-left:0}.op>div:last-child{border:0}
+.op .av{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#bfb8a5,#888070);filter:grayscale(1);margin-bottom:10px;float:right;margin-left:10px}
+.op h3{font:italic 700 22px/1.2 "Playfair Display",serif;margin:0 0 6px}
+.sub{background:var(--ink);color:var(--bg);padding:34px;margin:30px 0 0;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.sub h2{font:900 34px/1.1 "Playfair Display",serif;margin:0 0 8px}.sub p{margin:0;opacity:.8}
+.sub form{display:flex;gap:8px}.sub input{flex:1;min-width:0;padding:13px 14px;border:0;font:400 16px "Source Serif 4",serif;background:var(--bg);color:var(--ink)}.sub button{background:var(--red);color:#fff;padding:0 20px;font:700 12px "Libre Franklin";letter-spacing:.08em;text-transform:uppercase}.sub button:hover{filter:brightness(1.1)}
+.sub small{display:block;margin-top:8px;font:400 12px "Libre Franklin";opacity:.7}
+footer{padding:24px 0 40px;border-top:1px solid var(--rule);margin-top:30px;font:400 12.5px "Libre Franklin",sans-serif;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cor{font:italic 400 13.5px "Source Serif 4",serif;color:var(--mut);border-top:1px solid var(--hair);padding-top:8px;margin-top:12px}
+@media(max-width:980px){.pg{grid-template-columns:1fr 1fr}.col{padding:0 18px}.col:nth-child(2){grid-column:1/-1;order:-1;border-right:0;padding:0 0 20px;border-bottom:1px solid var(--hair);margin-bottom:18px}.col:first-child{padding-left:0}.col:last-child{padding-right:0}.g4{grid-template-columns:1fr 1fr}.g4>div:nth-child(2){border-right:0}.sub{grid-template-columns:1fr}.op{grid-template-columns:1fr}.op>div{padding:0 0 14px;border:0;border-bottom:1px solid var(--hair);margin-bottom:14px}}
+@media(max-width:620px){.pg{grid-template-columns:1fr}.col{padding:0!important;border:0;margin-bottom:22px}.cols2{column-count:1}.g4{grid-template-columns:1fr}.g4>div{padding:0 0 14px;border:0;border-bottom:1px solid var(--hair);margin-bottom:14px}.util .r{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bn" aria-label="Breaking news ticker"><div class="tk"><span><b>Latest</b>Tideline reaches 2.3 million riders</span><span><b>Update</b>Fieldnote enters its first lab trial</span><span><b>Open</b>One project slot available this quarter</span><span><b>New</b>Essay: tokens are an API</span><span><b>Latest</b>Tideline reaches 2.3 million riders</span><span><b>Update</b>Fieldnote enters its first lab trial</span><span><b>Open</b>One project slot available this quarter</span><span><b>New</b>Essay: tokens are an API</span></div></div>
+<div class="w">
+<div class="util"><div class="l"><span id="date"></span><span>Lisbon · 17°C, clear</span></div><div class="r"><button id="fsm" aria-label="Smaller text">A−</button><button id="fsp" aria-label="Larger text">A+</button><button id="dk" aria-pressed="false">Night edition</button></div></div>
+<header class="mast"><h1>The Arai Review</h1><p>"All the work that's fit to ship" · Vol. XI · No. 4 · A designer-engineer's quarterly</p></header>
+<nav class="sec" id="nav" aria-label="Sections"><a href="#work" class="on">Work</a><a href="#writing">Opinion</a><a href="#about">About</a><a href="#contact">Subscribe</a></nav>
+
+<main id="work" class="pg">
+<section class="col" aria-label="Skills and more">
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="a">Most read</button><button role="tab" aria-selected="false" data-t="b">Toolkit</button></div>
+<ol class="mr" id="mr"></ol>
+<div class="cor"><b>Corrections:</b> an earlier version of this page described the handoff meeting as "necessary." It is not.</div></section>
+
+<section class="col" id="top" aria-label="Lead story">
+<p class="kk">Lead story · Transit</p>
+<h2 class="h"><a href="#contact">Tideline: How one design system moved 2.3 million riders</a></h2>
+<p class="dek">A regional transit app, rebuilt from tokens to React Native by a single designer-engineer. No handoff meetings were held.</p>
+<p class="by">By Juno Arai · 9 min read</p>
+<figure class="fig"><div class="im" aria-hidden="true"><i style="left:8%;top:62%;width:84%;height:5px"></i><i style="left:20%;top:30%;width:5px;height:38%"></i><i style="left:46%;top:18%;width:5px;height:52%"></i><i style="left:72%;top:36%;width:5px;height:34%"></i><i style="left:17%;top:27%;width:11px;height:11px;border-radius:50%"></i><i style="left:43%;top:15%;width:11px;height:11px;border-radius:50%"></i><i style="left:69%;top:33%;width:11px;height:11px;border-radius:50%"></i></div><figcaption>Line 14, drawn as the design system sees it: three tokens, one route. Illustration: Juno Arai</figcaption></figure>
+<div class="cols2"><p class="drop">LISBON — Wayfinding is a design problem until it is a software problem, and then it is both. Tideline began as a set of tokens for colour, type and space, and ended as the app a regional transit agency now hands to every rider.</p><p>The system was built once and trusted everywhere: a route card in the design file is the same route card in the build. When the agency changed its brand colour in March, the update shipped in an afternoon.</p><p>Eleven years in the gap between the mock and the product, the author says, have taught one lesson: the best handoff is no handoff.</p></div>
+</section>
+
+<section class="col" aria-label="More projects">
+<article class="art"><p class="kk">Graphics</p><h3 class="h"><a href="#contact">Loomwork: Shaders for people who don't write shaders</a></h3><p>A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.</p></article>
+<article class="art"><p class="kk">Research</p><h3 class="h"><a href="#contact">Fieldnote: Two devices, no signal, no conflicts</a></h3><p>An offline-first notebook for field researchers, built on CRDTs and now in its first lab trial.</p></article>
+<article class="art"><p class="kk">Voice</p><h3 class="h"><a href="#contact">Murmur hears you with wet hands</a></h3><p>A voice interface for kitchens, prototyped on-device for wet hands and no network.</p></article>
+</section>
+</main>
+
+<section class="band" id="writing"><h2><span>Opinion</span><span>Writing</span></h2>
+<div class="op"><div><div class="av" aria-hidden="true"></div><p class="kk">Systems</p><h3><a href="#writing">Tokens are an API, so version them</a></h3><p class="by">Nov 2026 · 9 min</p><p>If a colour can break a build, it deserves a changelog.</p></div>
+<div><div class="av" aria-hidden="true"></div><p class="kk">Product</p><h3><a href="#writing">What a transit app taught me about empty states</a></h3><p class="by">Sep 2026 · 6 min</p><p>A blank screen is the most-seen screen. Design it first.</p></div>
+<div><div class="av" aria-hidden="true"></div><p class="kk">Engineering</p><h3><a href="#writing">Offline-first without the word "sync"</a></h3><p class="by">Jun 2026 · 12 min</p><p>Users don't want synchronisation. They want their notes.</p></div></div></section>
+
+<section class="band" id="about"><h2><span>The author</span><span>About</span></h2>
+<div class="g4"><div><h3 class="h">Eleven years</h3><p>In the gap between the design file and the shipped build.</p></div><div><h3 class="h">Small teams</h3><p>Hard constraints, short meetings and no handoffs.</p></div><div><h3 class="h">Lisbon-based</h3><p>Working in UTC+0 with agencies and labs worldwide.</p></div><div><h3 class="h">One slot open</h3><p>Accepting a single new commission this quarter.</p></div></div></section>
+
+<section class="sub" id="contact"><div><h2>Commission the next edition.</h2><p>Tell me what you're building. Replies within two working days.</p></div>
+<div><form id="f"><input type="email" id="em" placeholder="Your email address" required aria-label="Your email address"><button type="submit">Send</button></form><small>hello@juno.example · placeholder content</small></div></section>
+<footer><span>© 2026 The Arai Review · An imaginary newspaper</span><span>All content is placeholder</span></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+const L={a:[["Tideline reaches 2.3 million riders","Transit · 9 min"],["Why we deleted the handoff meeting","Process · 4 min"],["Tokens are an API, so version them","Systems · 9 min"],["Murmur hears you with wet hands","Voice · 5 min"],["Offline-first without the word \"sync\"","Engineering · 12 min"]],
+b:[["Design systems","Tokens, theming, documentation"],["Product engineering","TypeScript, Swift, React Native"],["Graphics and motion","WebGL, shaders, springs"],["Accessibility","WCAG 2.2 AA, from the first sketch"],["Offline-first","CRDTs and local-first sync"]]};
+function mr(k){$('#mr').innerHTML=L[k].map(([t,s])=>`<li><span>${t}<small>${s}</small></span></li>`).join('')}mr('a');
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));mr(b.dataset.t)});
+let fs=1;const sf=d=>{fs=Math.min(1.3,Math.max(.85,fs+d));document.body.style.setProperty('--fs',fs)};$('#fsm').onclick=()=>sf(-.08);$('#fsp').onclick=()=>sf(.08);
+$('#dk').onclick=e=>{const o=document.body.classList.toggle('dk');e.currentTarget.setAttribute('aria-pressed',o);e.currentTarget.textContent=o?'Day edition':'Night edition'};
+const links=$$('#nav a'),ids=['work','writing','about','contact'];
+addEventListener('scroll',()=>{let c=0;ids.forEach((id,i)=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<innerHeight*.4)c=i});links.forEach((a,i)=>a.classList.toggle('on',i===c))},{passive:true});
+$('#f').onsubmit=e=>{e.preventDefault();location.href='mailto:hello@juno.example?subject=Commission&body='+encodeURIComponent('From: '+$('#em').value)};
+</script>
+</body></html>

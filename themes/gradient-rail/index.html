@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Gradient Rail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a2540;--mut:#425466;--soft:#697386;--line:#e3e8ee;--bg:#fff;--wash:#f6f9fc;--acc:#635bff;--r:12px;--mono:"Source Code Pro",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.s{border-color:var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}.logo i{font-style:normal;color:var(--acc)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 12px;padding:0}nav ul a{text-decoration:none;color:var(--mut);font-weight:500;font-size:15px}nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn.p{background:var(--acc);color:#fff;box-shadow:0 1px 2px rgba(10,37,64,.2)}.btn.p:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(99,91,255,.35)}
+.btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.g:hover{background:var(--wash)}
+nav .btn{margin-left:auto;padding:9px 16px}
+/* hero */
+.hero{position:relative;padding:96px 0 120px}
+.mesh{position:absolute;inset:-40px 0 auto 0;height:520px;z-index:-1;overflow:hidden;transform:skewY(-9deg);transform-origin:top left;top:-40px}
+.mesh b{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
+.mesh b:nth-child(1){width:46%;height:420px;left:-5%;top:-20%;background:#ffb88c}
+.mesh b:nth-child(2){width:42%;height:420px;left:26%;top:-10%;background:#ff7eb3;animation-delay:-5s}
+.mesh b:nth-child(3){width:44%;height:440px;left:52%;top:-18%;background:#80e9ff;animation-delay:-9s}
+.mesh b:nth-child(4){width:40%;height:380px;left:70%;top:6%;background:#a28bff;animation-delay:-3s}
+@keyframes drift{to{transform:translate(6%,14%) scale(1.15)}}
+.hero-g{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.kick{font:600 13px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 22px}
+h1 em{font-style:normal;background:linear-gradient(95deg,#635bff,#ff5fa2 55%,#ff9a5a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--mut);max-width:34ch;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+/* playground */
+.pg{background:#0a2540;border-radius:16px;box-shadow:0 40px 80px -20px rgba(50,50,93,.35),0 20px 40px -20px rgba(0,0,0,.3);overflow:hidden;color:#cdd9ec}
+.pg .tabs{display:flex;gap:2px;background:#0d2d4d;padding:8px 10px 0}
+.pg .tab{background:none;border:0;color:#7e93b1;font:500 13px var(--mono);padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer}
+.pg .tab[aria-selected=true]{background:#0a2540;color:#fff}
+pre{margin:0;padding:18px 20px;font:400 13.5px/1.75 var(--mono);overflow-x:auto;white-space:pre;min-height:128px}
+.k{color:#ff8fc7}.s{color:#9be9a8}.n{color:#ffcf82}.c{color:#6a8099}
+.pv{background:#fff;color:var(--ink);padding:22px;display:grid;gap:14px;border-top:1px solid #0d2d4d}
+.pv .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.pv label{display:flex;align-items:center;gap:8px}
+.pv input[type=color]{width:34px;height:26px;border:1px solid var(--line);border-radius:6px;padding:0;background:#fff;cursor:pointer}
+.pv input[type=range]{accent-color:var(--acc);width:120px}
+.demo{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--wash)}
+.demo .dot{width:40px;height:40px;border-radius:calc(var(--r) - 2px);background:var(--acc);flex:none}
+.demo b{display:block;font-size:15px}.demo span{font-size:13px;color:var(--soft)}
+.demo .btn{margin-left:auto;border-radius:var(--r);padding:9px 14px}
+/* sections */
+section{padding:88px 0}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+.sec-l{color:var(--mut);max-width:50ch;margin:0 0 44px;font-size:18px}
+.wash{background:var(--wash);position:relative}
+.wash::before,.wash::after{content:"";position:absolute;left:0;right:0;height:80px;background:inherit;z-index:0}
+.wash::before{top:-40px;transform:skewY(-3deg);transform-origin:left}.wash::after{bottom:-40px;transform:skewY(-3deg);transform-origin:right}
+.wash>.w{position:relative;z-index:1}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{position:relative;background:#fff;border-radius:16px;padding:26px;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(10,37,64,.04);transition:transform .25s,box-shadow .25s;overflow:hidden;isolation:isolate}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 24px 40px -16px rgba(50,50,93,.25)}
+.card .art{height:150px;border-radius:12px;margin:-4px 0 20px;position:relative;overflow:hidden}
+.art i{position:absolute;border-radius:12px;background:#fff;box-shadow:0 10px 24px -8px rgba(10,37,64,.35)}
+.card h3{margin:0 0 6px;font-size:21px;letter-spacing:-.02em}.card p{margin:0 0 14px;color:var(--mut);font-size:16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{font:500 12px/1 var(--mono);padding:6px 9px;border-radius:6px;background:var(--wash);color:var(--mut)}
+.card .more{position:absolute;right:22px;bottom:22px;font-weight:700;color:var(--acc);text-decoration:none}
+.card .more::after{content:" →";display:inline-block;transition:transform .2s}.card:hover .more::after{transform:translateX(4px)}
+.sk{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.sk div{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.sk b{display:block;font-size:17px;margin-bottom:4px}.sk span{color:var(--soft);font-size:14px}
+.wr{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wr li{border-bottom:1px solid var(--line)}
+.wr a{display:grid;grid-template-columns:96px 1fr auto;gap:20px;padding:20px 4px;text-decoration:none;align-items:baseline;transition:padding .2s,background .2s}
+.wr a:hover{padding-left:14px;background:linear-gradient(90deg,rgba(99,91,255,.06),transparent)}
+.wr time{font:400 13px var(--mono);color:var(--soft)}.wr b{font-size:19px;letter-spacing:-.01em}.wr span{color:var(--soft);font-size:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about p{color:var(--mut)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats div{background:#fff;border-radius:14px;padding:22px;box-shadow:0 0 0 1px var(--line)}
+.stats b{display:block;font-size:38px;letter-spacing:-.04em;line-height:1;background:linear-gradient(95deg,#635bff,#ff5fa2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:14px;color:var(--soft)}
+.end{position:relative;color:#fff;background:#0a2540;overflow:hidden;padding:96px 0}
+.end .mesh{opacity:.55;transform:none;top:auto;bottom:-120px;height:360px;inset:auto 0 -120px 0}
+.end h2{color:#fff}.end p{color:#b6c4d8;max-width:46ch}
+.end .w{position:relative;z-index:1}
+.end form{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.end input{flex:1;min-width:220px;border-radius:999px;border:1px solid #2d4a6b;background:rgba(255,255,255,.06);color:#fff;padding:13px 18px;font:500 16px Figtree,sans-serif}
+.end input::placeholder{color:#7e93b1}
+footer{padding:28px 0;color:var(--soft);font-size:14px}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero-g,.about{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.sk{grid-template-columns:1fr 1fr}nav ul{display:none}.wr a{grid-template-columns:1fr;gap:4px}.wr span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="w"><a class="logo" href="#top">juno<i>.</i>arai</a>
+<ul><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#writing">Writing</a></li><li><a href="#about">About</a></li></ul>
+<a class="btn p" href="#contact">Get in touch</a></div></nav>
+
+<header class="hero" id="top"><div class="mesh" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+<div class="w hero-g">
+<div><p class="kick">Design systems · Product engineering</p>
+<h1>Interfaces, <em>designed and shipped</em> by one person.</h1>
+<p class="lead">I'm Juno Arai. I design the tokens, build the components and ship the screens, so nothing is lost between the mock and the product.</p>
+<div class="cta"><a class="btn p" href="#work">See the work →</a><a class="btn g" href="#contact">Start a project</a></div></div>
+
+<div class="pg" aria-label="Interactive design token playground">
+<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="tokens">tokens.json</button><button class="tab" role="tab" aria-selected="false" data-t="comp">Card.tsx</button></div>
+<pre id="code" aria-live="polite"></pre>
+<div class="pv"><div class="row"><label>Accent <input type="color" id="acc" value="#635bff" aria-label="Accent color"></label><label>Radius <input type="range" id="rad" min="0" max="28" value="12" aria-label="Corner radius"></label><span id="rv">12px</span></div>
+<div class="demo"><div class="dot"></div><div><b>Tideline route card</b><span>Line 14 · every 6 min</span></div><a class="btn p" href="#work">Track</a></div></div>
+</div></div></header>
+
+<section id="work" class="wash"><div class="w">
+<p class="kick">Selected work</p><h2>Four products, from token to ticket.</h2><p class="sec-l">Each one started as a system and ended as something people use.</p>
+<div class="cards" id="cards"></div></div></section>
+
+<section id="skills"><div class="w">
+<p class="kick">Toolkit</p><h2>One stack, design to production.</h2><p class="sec-l">The same person owns the file and the pull request.</p>
+<div class="sk"><div><b>Design systems</b><span>Tokens, theming, docs</span></div><div><b>Interaction</b><span>Prototypes that run</span></div><div><b>React &amp; Native</b><span>TypeScript, Expo</span></div><div><b>Motion</b><span>Springs, not easings</span></div><div><b>Accessibility</b><span>WCAG 2.2 AA</span></div><div><b>Rendering</b><span>WebGL, shaders</span></div><div><b>Offline-first</b><span>CRDTs, sync</span></div><div><b>Research</b><span>Field interviews</span></div></div>
+</div></section>
+
+<section id="writing" class="wash"><div class="w"><p class="kick">Writing</p><h2>Notes from the work.</h2><p class="sec-l">Short, specific, and usually about something that broke.</p>
+<ul class="wr"><li><a href="#writing"><time>Nov 2026</time><b>Tokens are an API, so version them</b><span>9 min</span></a></li><li><a href="#writing"><time>Sep 2026</time><b>What a transit app taught me about empty states</b><span>6 min</span></a></li><li><a href="#writing"><time>Jun 2026</time><b>Offline-first without the word "sync"</b><span>12 min</span></a></li><li><a href="#writing"><time>Mar 2026</time><b>Designing for wet hands and no network</b><span>7 min</span></a></li></ul></div></section>
+
+<section id="about"><div class="w about"><div><p class="kick">About</p><h2>Half designer, half engineer, fully both.</h2><p>I've spent eleven years in the gap between the design file and the shipped build. I like small teams, hard constraints and products that still work with one bar of signal.</p><p>Right now I'm helping two transit agencies and one field-research lab.</p></div>
+<div class="stats"><div><b>11 yrs</b><span>shipping interfaces</span></div><div><b>4</b><span>design systems built</span></div><div><b>2.3M</b><span>riders on Tideline</span></div><div><b>0</b><span>handoff meetings</span></div></div></div></section>
+
+<section class="end" id="contact"><div class="mesh" aria-hidden="true"><b></b><b></b><b></b><b></b></div><div class="w"><p class="kick" style="color:#9fa8ff">Contact</p><h2>Let's build the next one.</h2><p>Tell me what you're making and when it needs to ship. I reply within two working days.</p>
+<form id="f"><input type="email" id="em" placeholder="you@company.com" required aria-label="Your email"><button class="btn p" type="submit">Email Juno →</button></form></div></section>
+<footer><div class="w"><span>© 2026 Juno Arai · placeholder content</span><span>hello@juno.example</span></div></footer>
+
+<script>
+const P=[["Tideline","Wayfinding and design system for a regional transit app, from tokens to React Native.",["Design system","React Native"],"linear-gradient(120deg,#a28bff,#80e9ff)"],
+["Loomwork","A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.",["WebGL","Node editor"],"linear-gradient(120deg,#ff7eb3,#ffb88c)"],
+["Fieldnote","Offline-first notebook for field researchers. Two devices, no signal, no conflicts.",["Product","Swift, CRDT"],"linear-gradient(120deg,#80e9ff,#9be9a8)"],
+["Murmur","A voice interface for kitchens, prototyped on-device for wet hands and no network.",["Voice","On-device ML"],"linear-gradient(120deg,#ffcf82,#ff7eb3)"]];
+const cards=document.getElementById('cards');
+P.forEach(([n,d,t,g],i)=>{const c=document.createElement('article');c.className='card';
+c.innerHTML=`<div class="art" style="background:${g}"><i style="left:${10+i*3}%;top:22%;width:46%;height:56%;transform:rotate(-4deg)"></i><i style="left:${38-i*2}%;top:34%;width:46%;height:56%;transform:rotate(3deg);opacity:.92"></i></div><h3>${n}</h3><p>${d}</p><div class="tags">${t.map(x=>`<span>${x}</span>`).join('')}</div><a class="more" href="#contact" aria-label="Read the ${n} case study">Case study</a>`;cards.append(c)});
+// playground
+const acc=document.getElementById('acc'),rad=document.getElementById('rad'),rv=document.getElementById('rv'),code=document.getElementById('code');let tab='tokens';
+function draw(){const a=acc.value,r=rad.value;
+code.innerHTML=tab==='tokens'?`<span class="c">// design tokens, one source of truth</span>
+{
+  <span class="s">"color.accent"</span>: <span class="s">"${a}"</span>,
+  <span class="s">"radius.card"</span>: <span class="n">${r}</span>,
+  <span class="s">"space.4"</span>: <span class="n">16</span>
+}`:`<span class="k">export const</span> Card = ({ title }) =&gt; (
+  &lt;<span class="k">View</span> style={{
+    borderRadius: <span class="n">${r}</span>,
+    backgroundColor: <span class="s">"${a}"</span>
+  }}&gt;{title}&lt;/<span class="k">View</span>&gt;
+)`;
+document.documentElement.style.setProperty('--acc',a);document.documentElement.style.setProperty('--r',r+'px');rv.textContent=r+'px'}
+[acc,rad].forEach(e=>e.addEventListener('input',draw));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));draw()}));
+draw();
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>8),{passive:true});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('em').value;location.href='mailto:hello@juno.example?subject=Project%20enquiry&body='+encodeURIComponent('Hi Juno, I am '+v)});
+</script>
+</body></html>

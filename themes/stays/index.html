@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Stays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#222;--mut:#6a6a6a;--line:#ddd;--soft:#f7f7f7;--acc:#e31c5f;--acc2:#d70466}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0}
+body{background:#fff;color:var(--ink);font:400 16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.hr{max-width:1280px;margin:0 auto;padding:14px 40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.lg{display:flex;align-items:center;gap:8px;color:var(--acc);font-weight:800;font-size:21px;letter-spacing:-.03em;text-decoration:none}.lg svg{width:30px;height:30px}
+.pill{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.05);padding:0 8px 0 0;transition:box-shadow .2s}.pill:hover{box-shadow:0 2px 4px rgba(0,0,0,.12),0 6px 16px rgba(0,0,0,.08)}
+.pill button{padding:10px 18px;font-size:14px;font-weight:600;border-radius:999px;border-right:1px solid var(--line);border-radius:0}.pill button:first-child{border-radius:999px 0 0 999px}.pill button:nth-child(3){border-right:0;color:var(--mut);font-weight:500}
+.pill .go{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin-left:6px}.pill .go svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3}
+.rt{justify-self:end;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600}.rt a{padding:10px 14px;border-radius:999px;text-decoration:none}.rt a:hover{background:var(--soft)}
+.me{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 12px}.me i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff9a8b,#a18cd1)}
+.pn{max-width:1280px;margin:0 auto;padding:0 40px 14px;display:none}.pn.on{display:block}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 8px 28px rgba(0,0,0,.1);display:flex;gap:10px;flex-wrap:wrap;align-items:center;max-width:760px;margin:0 auto}
+.panel b{font-size:13px;margin-right:6px}.panel .opt{border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500}.panel .opt[aria-pressed=true]{border-color:var(--ink);background:var(--soft);font-weight:700}
+/* cats */
+.cats{border-bottom:1px solid transparent;background:#fff}
+.cats .in{max-width:1280px;margin:0 auto;padding:12px 40px;display:flex;gap:34px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.cat{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mut);padding:8px 2px 10px;border-bottom:2px solid transparent;opacity:.85}.cat:hover{color:var(--ink);border-color:var(--line);opacity:1}.cat[aria-pressed=true]{color:var(--ink);border-color:var(--ink);opacity:1}
+.cat svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.flt{margin-left:auto;flex:none;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;display:flex;gap:8px}
+main{max-width:1280px;margin:0 auto;padding:12px 40px 60px}
+h2{font-size:22px;letter-spacing:-.02em;margin:40px 0 4px}.sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px;min-height:200px}
+.ls{position:relative}.ph{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#eee}
+.slides{display:flex;height:100%;width:100%;transition:transform .35s cubic-bezier(.4,0,.2,1)}.slides>div{flex:none;width:100%;height:100%;position:relative}
+.slides i{position:absolute;background:rgba(255,255,255,.55);border-radius:50%}
+.slides u{position:absolute;inset:auto 14px 14px auto;font:700 11px/1 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;color:#222;background:rgba(255,255,255,.85);border-radius:6px;padding:5px 7px}
+.arr{position:absolute;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.3);opacity:0;transition:opacity .2s,transform .15s;display:grid;place-items:center;font-size:15px}.arr:hover{transform:scale(1.06)}.arr.l{left:10px}.arr.r{right:10px}
+.ls:hover .arr,.arr:focus-visible{opacity:1}.arr[disabled]{display:none}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:4px;justify-content:center}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}.dots i.on{background:#fff}
+.hrt{position:absolute;top:12px;right:12px;width:30px;height:30px;z-index:2}.hrt svg{width:26px;height:26px;fill:rgba(0,0,0,.45);stroke:#fff;stroke-width:2;transition:transform .2s}.hrt:hover svg{transform:scale(1.1)}.hrt[aria-pressed=true] svg{fill:var(--acc)}
+.bd{position:absolute;top:12px;left:12px;background:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:4px 10px;box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.ls .t{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-weight:700;font-size:15px}.ls .t span{font-weight:500;white-space:nowrap}.ls .t span::before{content:"★ "}
+.ls p{margin:0;color:var(--mut);font-size:15px}.ls p.pr{color:var(--ink);margin-top:4px}.ls p.pr b{font-weight:700}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--mut)}
+.am{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;max-width:760px}.am div{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.am svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+.gb{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.gb a{text-decoration:none;display:block}.gb .im{aspect-ratio:3/2;border-radius:16px;margin-bottom:10px}.gb b{display:block;font-size:16px}.gb span{color:var(--mut);font-size:14px}.gb a:hover b{text-decoration:underline}
+.host{display:grid;grid-template-columns:1fr 360px;gap:60px;align-items:start;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+.hc{border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:28px;display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center}
+.hc .av{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#ff9a8b,#a18cd1);margin:auto}.hc h3{margin:0;font-size:30px;letter-spacing:-.03em}.hc small{display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px}
+.hc ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;color:var(--mut)}.hc ul b{display:block;font-size:20px;color:var(--ink);line-height:1.1}
+.rsv{position:sticky;top:140px;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.rsv .p{font-size:22px;font-weight:800}.rsv .p span{font-size:16px;font-weight:500}
+.rsv .f{border:1px solid #b0b0b0;border-radius:10px;margin:16px 0;overflow:hidden}.rsv .f label{display:block;padding:10px 12px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.rsv .f label+label{border-top:1px solid #b0b0b0}
+.rsv input,.rsv select,.rsv textarea{display:block;width:100%;border:0;font:500 14px "Plus Jakarta Sans",system-ui,sans-serif;padding:2px 0 0;outline:0;background:none;resize:none}
+.rsv .bt{width:100%;border-radius:10px;padding:14px;color:#fff;font-weight:700;font-size:16px;background:linear-gradient(90deg,#e61e4d,#e31c5f 50%,#d70466)}.rsv .bt:hover{background:linear-gradient(90deg,#d70466,#bd1e59)}
+.rsv small{display:block;text-align:center;margin-top:12px;color:var(--mut)}
+footer{background:var(--soft);border-top:1px solid var(--line);padding:24px 40px;font-size:14px;color:var(--mut)}footer div{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:#222;color:#fff;padding:14px 20px;border-radius:12px;opacity:0;transition:.25s;z-index:80;font-weight:600;font-size:14px}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.hr{grid-template-columns:auto 1fr;padding:12px 20px}.rt{display:none}.pill{justify-self:end}.host{grid-template-columns:1fr}.rsv{position:static}}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.cats .in,main,.pn{padding-left:20px;padding-right:20px}.pill button:nth-child(2),.pill button:nth-child(3){display:none}.am,.gb{grid-template-columns:1fr}.flt{display:none}.hc{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="hr"><a class="lg" href="#top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M16 27c-5-4-9-8-9-12a9 9 0 0 1 18 0c0 4-4 8-9 12z" /><circle cx="16" cy="15" r="3"/></svg>juno</a>
+<div class="pill" role="group" aria-label="Search work"><button id="p1" aria-expanded="false">Any discipline</button><button id="p2" aria-expanded="false">Any time</button><button id="p3" aria-expanded="false">Add budget</button><button class="go" aria-label="Search" id="gb"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/></svg></button></div>
+<div class="rt"><a href="#about">Become a client</a><a href="#writing">Guidebooks</a><div class="me"><span aria-hidden="true">☰</span><i></i></div></div></div>
+<div class="pn" id="pn"><div class="panel" id="panel"></div></div>
+</header>
+<div class="cats"><div class="in" id="cats"></div></div>
+
+<main id="top">
+<h2 id="work" style="margin-top:24px">Featured work</h2><p class="sub" id="cnt">4 projects · all rated 5 stars by the people who used them</p>
+<div class="grid" id="grid"></div>
+
+<h2 id="skills">What's included</h2><p class="sub">Every stay comes with</p>
+<div class="am" id="am"></div>
+
+<h2 id="writing">Guidebooks</h2><p class="sub">Local tips from the work</p>
+<div class="gb"><a href="#writing"><div class="im" style="background:linear-gradient(135deg,#ffd194,#d1913c)"></div><b>Tokens are an API, so version them</b><span>9 min read · Nov 2026</span></a><a href="#writing"><div class="im" style="background:linear-gradient(135deg,#a1c4fd,#c2e9fb)"></div><b>What a transit app taught me about empty states</b><span>6 min read · Sep 2026</span></a><a href="#writing"><div class="im" style="background:linear-gradient(135deg,#d4fc79,#96e6a1)"></div><b>Offline-first without the word "sync"</b><span>12 min read · Jun 2026</span></a></div>
+
+<div class="host" id="about"><div>
+<h2 style="margin-top:0">Hosted by Juno</h2><p class="sub">Designer-engineer · Joined 2015 · Lisbon</p>
+<p style="max-width:56ch">I've spent eleven years in the gap between the design file and the shipped build. I like small teams, hard constraints and products that still work with one bar of signal.</p>
+<div class="hc" style="margin-top:20px;max-width:520px"><div><h3>Juno</h3><small>★ Superhost</small></div><div class="av" aria-hidden="true"></div><ul><li><b>11</b>years hosting</li><li><b>4.98</b>rating</li><li><b>&lt;48h</b>response</li></ul></div></div>
+<aside class="rsv" id="contact" aria-label="Request to book"><div class="p">1 slot open <span>this quarter</span></div>
+<form id="rf"><div class="f"><label>Project<input id="pj" placeholder="What are you building?" required></label><label>Start<select id="st"><option>As soon as possible</option><option>Next month</option><option>Next quarter</option></select></label><label>Email<input id="em" type="email" placeholder="you@company.com" required></label></div><button class="bt" type="submit">Request to book</button><small>You won't be charged yet</small></form></aside></div>
+</main>
+<footer><div><span>© 2026 Juno Arai · placeholder content, no real bookings</span><span>hello@juno.example</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const CATS=[["all","All",'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'],["systems","Systems",'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'],["mobile","Mobile",'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'],["tools","Tools",'<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 8l8 8"/>'],["voice","Voice",'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'],["research","Research",'<circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/>']];
+$('#cats').innerHTML=CATS.map(([k,n,d],i)=>`<button class="cat" data-k="${k}" aria-pressed="${i===0}">${svg(d)}${n}</button>`).join('')+'<button class="flt" id="fl">⚙ Filters</button>';
+const P=[{n:"Tideline",loc:"Regional transit · Design system",d:"Wayfinding and design system for a regional transit app, from tokens to React Native.",r:"5.0",c:["systems","mobile"],g:["#a18cd1,#fbc2eb","#84fab0,#8fd3f4","#fccb90,#d57eeb"],b:"Guest favourite",p:"6 months",l:["Tokens","Components","Screens"]},
+{n:"Loomwork",loc:"Browser · Node editor",d:"A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.",r:"4.9",c:["tools"],g:["#f093fb,#f5576c","#4facfe,#00f2fe","#43e97b,#38f9d7"],b:"Beta",p:"4 months",l:["Graph","Preview","Export"]},
+{n:"Fieldnote",loc:"Field research · iOS",d:"Offline-first notebook for field researchers. Two devices, no signal, no conflicts.",r:"4.97",c:["research","mobile","tools"],g:["#f6d365,#fda085","#c3cfe2,#a1c4fd","#d4fc79,#96e6a1"],b:"In progress",p:"8 months",l:["Capture","Sync","Export"]},
+{n:"Murmur",loc:"Kitchens · On-device",d:"A voice interface for kitchens, prototyped on-device for wet hands and no network.",r:"4.88",c:["voice"],g:["#ff9a9e,#fecfef","#a8edea,#fed6e3","#ffecd2,#fcb69f"],b:"Prototype",p:"3 months",l:["Listen","Parse","Respond"]}];
+let cat='all',saved=new Set(),F={disc:'All',time:'Any',bud:'Any'};
+function card(p){const el=document.createElement('article');el.className='ls';let i=0;
+el.innerHTML=`<div class="ph"><span class="bd">${p.b}</span><button class="hrt" aria-label="Save ${p.n}" aria-pressed="${saved.has(p.n)}"><svg viewBox="0 0 32 32"><path d="M16 28C7 22 2 16 2 10.5 2 6.4 5.200 3 9.200 3c2.700 0 5.100 1.400 6.800 4 1.700-2.600 4.100-4 6.800-4C26.800 3 30 6.400 30 10.500 30 16 25 22 16 28z"/></svg></button>
+<div class="slides">${p.g.map((g,k)=>`<div style="background:linear-gradient(${120+k*40}deg,${g})"><i style="width:${50+k*20}%;aspect-ratio:1;left:${-10+k*30}%;top:${10+k*14}%"></i><u>${p.l[k]}</u></div>`).join('')}</div>
+<button class="arr l" aria-label="Previous photo" disabled>‹</button><button class="arr r" aria-label="Next photo">›</button><div class="dots">${p.g.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div></div>
+<div class="t"><span style="font-weight:700;white-space:normal">${p.n}</span><span>${p.r}</span></div><p>${p.loc}</p><p>${p.d}</p><p class="pr"><b>${p.p}</b> of work</p>`;
+const sl=el.querySelector('.slides'),ds=el.querySelectorAll('.dots i'),L=el.querySelector('.l'),R=el.querySelector('.r');
+const go=n=>{i=Math.max(0,Math.min(p.g.length-1,n));sl.style.transform=`translateX(-${i*100}%)`;ds.forEach((d,k)=>d.classList.toggle('on',k===i));L.disabled=i===0;R.disabled=i===p.g.length-1};
+L.onclick=()=>go(i-1);R.onclick=()=>go(i+1);
+const h=el.querySelector('.hrt');h.onclick=()=>{const on=h.getAttribute('aria-pressed')!=='true';h.setAttribute('aria-pressed',on);on?saved.add(p.n):saved.delete(p.n);toast(on?`Saved ${p.n} to your wishlist`:`Removed ${p.n}`)};return el}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2000)}
+function paint(){const g=$('#grid');g.innerHTML='';let L=P.filter(p=>cat==='all'||p.c.includes(cat));
+if(F.disc!=='All')L=L.filter(p=>p.c.includes(F.disc.toLowerCase()));
+if(F.time==='Under 6 months')L=L.filter(p=>parseInt(p.p)<6);
+if(!L.length){g.innerHTML='<div class="empty"><b>No exact matches</b><br>Try removing a filter or choosing another category.</div>'}else L.forEach(p=>g.append(card(p)));
+$('#cnt').textContent=L.length+(L.length===1?' project':' projects')+' · all rated by the people who used them'}
+$$('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.k;$$('.cat').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});
+$('#fl').onclick=()=>toast('Use the search bar above to filter by discipline and time');
+// search pill
+const opts={p1:["Discipline",["All","Systems","Mobile","Tools","Voice","Research"],'disc'],p2:["Duration",["Any","Under 6 months"],'time'],p3:["Budget",["Any","Fixed scope","Retainer"],'bud']};let openP=null;
+function setLabels(){$('#p1').textContent=F.disc==='All'?'Any discipline':F.disc;$('#p2').textContent=F.time==='Any'?'Any time':F.time;$('#p3').textContent=F.bud==='Any'?'Add budget':F.bud}
+function showPanel(id){const pn=$('#pn');if(openP===id){pn.classList.remove('on');$('#'+id).setAttribute('aria-expanded',false);openP=null;return}
+openP=id;$$('.pill button').forEach(b=>b.setAttribute('aria-expanded',b.id===id));const[t,v,k]=opts[id];
+$('#panel').innerHTML=`<b>${t}</b>`+v.map(o=>`<button class="opt" aria-pressed="${F[k]===o}" data-o="${o}">${o}</button>`).join('');pn.classList.add('on');
+$$('#panel .opt').forEach(b=>b.onclick=()=>{F[k]=b.dataset.o;if(k==='disc'){cat='all';$$('.cat').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='all'))}setLabels();showPanel(id);paint()})}
+['p1','p2','p3'].forEach(id=>$('#'+id).onclick=()=>showPanel(id));
+$('#gb').onclick=()=>{$('#pn').classList.remove('on');openP=null;$('#work').scrollIntoView({behavior:'smooth'})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openP)showPanel(openP)});
+// amenities
+const AM=[["Design systems","Tokens, theming and docs",'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'],["Product engineering","React, Swift, TypeScript",'<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>'],["Accessibility","WCAG 2.2 AA",'<circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v5M9 21l3-7 3 7"/>'],["Motion and graphics","WebGL, shaders, springs",'<circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M3 12h18"/>'],["Offline-first","CRDTs, local-first sync",'<path d="M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0M9 16a4 4 0 0 1 6 0M3 3l18 18"/>'],["Fast replies","Under 48 hours",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
+$('#am').innerHTML=AM.map(([t,s,d])=>`<div>${svg(d)}<span><b>${t}</b><br><span style="color:var(--mut);font-size:14px">${s}</span></span></div>`).join('');
+$('#rf').onsubmit=e=>{e.preventDefault();location.href='mailto:hello@juno.example?subject='+encodeURIComponent('Booking request: '+$('#pj').value)+'&body='+encodeURIComponent('Start: '+$('#st').value+'\nFrom: '+$('#em').value)};
+paint();
+</script>
+</body></html>
