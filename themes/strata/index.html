@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Strata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1a17;--paper:#fbf6ea;--acc:#e0702c}
+*{box-sizing:border-box}html,body{margin:0}
+html{scroll-behavior:smooth}
+body{color:var(--ink);font:400 18px/1.6 "Source Serif 4",Georgia,serif;background:#2a2420;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sc{font-family:"Saira Condensed","Arial Narrow",sans-serif}
+#sed{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.layer{position:relative;min-height:115vh;padding:14vh 150px 14vh 250px;display:flex;align-items:center}
+.layer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:14px;background:inherit;filter:brightness(.82);clip-path:polygon(0 40%,6% 70%,13% 30%,22% 60%,31% 20%,40% 65%,52% 35%,61% 75%,70% 30%,80% 60%,90% 25%,100% 55%,100% 100%,0 100%);opacity:.8}
+.layer>*{position:relative;z-index:2}
+.card{max-width:640px;border-radius:6px;padding:28px 32px;box-shadow:0 20px 50px #0004}
+.card.l{background:var(--paper);color:var(--ink)}.card.d{background:#141210ee;color:#efe7da;border:1px solid #ffffff1c}
+.tag{font:600 14px "Saira Condensed";letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:flex;gap:10px;flex-wrap:wrap}
+.card h2{font:800 clamp(44px,6vw,86px)/.9 "Saira Condensed";text-transform:uppercase;margin:8px 0 14px;letter-spacing:.01em}
+.card p{margin:0 0 14px}
+.card .meta{display:flex;gap:22px;flex-wrap:wrap;font:600 15px "Saira Condensed";letter-spacing:.08em;text-transform:uppercase;border-top:1px solid currentColor;padding-top:12px;margin-top:6px;opacity:.85}
+.hero h1{font:800 clamp(56px,9vw,150px)/.86 "Saira Condensed";text-transform:uppercase;margin:0 0 18px;color:#1c1a17}
+.hero p{font-size:clamp(19px,1.8vw,23px);max-width:34ch;margin:0}
+.hero .go{display:inline-block;margin-top:24px;font:600 16px "Saira Condensed";letter-spacing:.14em;text-transform:uppercase;background:#1c1a17;color:#fbf6ea;padding:10px 18px;border-radius:4px;text-decoration:none}
+.wr{list-style:none;margin:0;padding:0}
+.wr li{padding:12px 0;border-bottom:1px solid #ffffff22;display:grid;grid-template-columns:90px minmax(0,1fr) 58px;gap:12px;align-items:baseline}
+.wr li span{font:600 14px "Saira Condensed";letter-spacing:.1em;text-transform:uppercase;opacity:.75}.wr li span:last-child{text-align:right}
+.wr a{text-decoration:none;font-size:19px}.wr a:hover{text-decoration:underline}
+.sk{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:14px 0 0}
+.sk li{font:600 15px "Saira Condensed";letter-spacing:.06em;text-transform:uppercase;border:1.5px solid currentColor;padding:3px 10px;border-radius:3px}
+.mail{font:800 clamp(30px,4.6vw,62px) "Saira Condensed";text-decoration:none;border-bottom:4px solid var(--acc);overflow-wrap:anywhere}
+/* textures */
+#l0{background:linear-gradient(180deg,#cfe3ea 0,#e8e2cd 55%,#a98a5f 88%,#6b4b32)}
+#l1{background:radial-gradient(#b89a5e 1.2px,transparent 1.8px) 0 0/9px 9px,radial-gradient(#f4dfb0 1px,transparent 1.6px) 4px 5px/12px 12px,#e1c58e}
+#l2{background:repeating-linear-gradient(0deg,#5c5f62 0 3px,#74777a 3px 8px,#666a6d 8px 10px,#6e7174 10px 17px),#6c6f72}
+#l3{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160'%3E%3Cpath d='M60 70m-14 0a14 14 0 1 0 28 0a10 10 0 1 0-20 0a6 6 0 1 0 12 0a3 3 0 1 0-6 0' fill='none' stroke='%23a39a83' stroke-width='2'/%3E%3Cpath d='M170 130c6-10 18-10 24 0' fill='none' stroke='%23a39a83' stroke-width='2'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,#b8af99 0 2px,transparent 2px 46px),#d3cbb7}
+#l4{background:repeating-linear-gradient(162deg,#b2602f 0 2px,transparent 2px 15px),repeating-linear-gradient(0deg,#a85a2c 0 3px,transparent 3px 70px),radial-gradient(#e0a170 1px,transparent 1.6px) 0 0/8px 8px,#c7753f}
+#l5{background:repeating-linear-gradient(45deg,#ffffff 0 1.5px,transparent 1.5px 26px),repeating-linear-gradient(-45deg,#ffffff 0 1.5px,transparent 1.5px 26px),linear-gradient(180deg,#e4ebee,#ead9e0)}
+#l6{background:repeating-linear-gradient(0deg,#2c2824 0 1px,transparent 1px 6px),linear-gradient(110deg,transparent 30%,#3a4f5a33 45%,#5a3a6a2a 55%,transparent 70%),#211e1b}
+#l7{background:radial-gradient(#c9b7a6 1.4px,transparent 2px) 0 0/13px 11px,radial-gradient(#0d0b0b 1.6px,transparent 2.2px) 6px 4px/17px 15px,radial-gradient(#8a6464 1.4px,transparent 2px) 3px 8px/9px 19px,#3f3340}
+/* gauge */
+.gauge{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:5;width:190px;background:#141210e6;color:#efe7da;border-radius:8px;padding:16px 16px 14px;border:1px solid #ffffff22;font-family:"Saira Condensed"}
+.gauge small{display:block;font:600 12px "Saira Condensed";letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.gauge .v{font:800 40px/1 "Saira Condensed";font-variant-numeric:tabular-nums;margin:2px 0 10px}
+.gauge .v span{font-size:18px;opacity:.7;margin-left:4px}
+.gauge .nm{font:600 18px "Saira Condensed";letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:12px;min-height:23px}
+.gauge button{font:600 13px "Saira Condensed";letter-spacing:.12em;text-transform:uppercase;background:none;color:inherit;border:1px solid #ffffff44;border-radius:4px;padding:5px 10px;cursor:pointer;width:100%}
+.gauge .nav{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.gauge .nav a{text-decoration:none;opacity:.8}.gauge .nav a:hover{opacity:1;color:var(--acc)}
+/* core */
+.core{position:fixed;right:34px;top:90px;bottom:90px;width:62px;z-index:5;display:flex;flex-direction:column;border-radius:31px;overflow:visible;box-shadow:inset 0 0 0 2px #141210,0 10px 30px #0006}
+.core .lbl{position:absolute;top:-34px;left:50%;transform:translateX(-50%);font:600 12px "Saira Condensed";letter-spacing:.16em;color:#fff;background:#141210cc;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.core button{flex:var(--f) 1 0;min-height:10px;border:0;margin:0;padding:0;cursor:pointer;position:relative;background-size:auto;border-bottom:1px solid #0005}
+.core button:first-of-type{border-radius:31px 31px 0 0}.core button:last-of-type{border-radius:0 0 31px 31px;border-bottom:0}
+.core button::after{content:attr(data-n);position:absolute;right:76px;top:50%;transform:translateY(-50%);font:600 13px "Saira Condensed";letter-spacing:.1em;text-transform:uppercase;background:#141210;color:#efe7da;padding:3px 8px;border-radius:3px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.core button:hover::after,.core button:focus-visible::after{opacity:1}
+.core button:focus-visible{outline-offset:-3px;z-index:2}
+.core .here{position:absolute;left:-8px;right:-8px;height:22px;border:3px solid var(--acc);border-radius:6px;pointer-events:none;transform:translateY(-50%);box-shadow:0 0 0 2px #141210;top:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer{position:relative;z-index:2;background:#141210;color:#c9bfb0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 150px 22px 250px;font:600 15px "Saira Condensed";letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){
+ .layer{padding:14vh 92px 14vh 24px}
+ footer{padding:22px 92px 22px 24px}
+ .gauge{top:auto;bottom:14px;transform:none;left:14px;width:auto;display:flex;align-items:center;gap:14px;padding:8px 12px}
+ .gauge .v{font-size:26px;margin:0}.gauge .v span{font-size:14px}.gauge .nm{margin:0;font-size:15px;min-height:0}.gauge small,.gauge .nav{display:none}
+ .gauge button{width:auto}
+ .core{right:16px;width:44px;top:70px;bottom:80px}
+ .core .here{left:-6px;right:-6px}
+ .core button::after{right:56px}
+}
+@media(max-width:520px){
+ .layer{padding:12vh 72px 18vh 14px}.card{padding:22px 18px}
+ footer{padding:22px 72px 80px 14px}
+ .core{right:12px;width:40px}
+ .gauge .nm{display:none}
+ .wr li{grid-template-columns:1fr;gap:2px}.wr li span:last-child{text-align:left}
+}
+</style>
+</head>
+<body>
+<canvas id="sed" aria-hidden="true"></canvas>
+<aside class="gauge" aria-label="Depth gauge">
+ <nav class="nav" aria-label="Main"><a href="#l1">About</a><a href="#l2">Writing</a><a href="#l3">Projects</a><a href="#l7">Contact</a></nav>
+ <small>Depth</small><div class="v" aria-hidden="true"><b id="dep">0</b><span>m</span></div>
+ <small>Age</small><div class="v" aria-hidden="true"><b id="age">0.0</b><span>Ma</span></div>
+ <div class="nm" id="nm" aria-live="polite">Topsoil</div>
+ <button type="button" id="ps" aria-pressed="false">Pause sediment</button>
+</aside>
+<nav class="core" id="core" aria-label="Core sample: jump to a layer"><span class="lbl" aria-hidden="true">CORE</span><span class="here" id="here" aria-hidden="true"></span></nav>
+<main>
+<section class="layer hero" id="l0" data-n="Topsoil" data-d="0,40" data-a="0,0.01" aria-labelledby="h0">
+ <div><h1 id="h0">Juno Arai.<br>Eleven years of deposits.</h1><p>Designer-engineer in Lisbon. Dig down: the deeper you go, the older the work.</p><a class="go" href="#l1">Start drilling ↓</a></div>
+</section>
+<section class="layer" id="l1" data-n="Sand" data-d="40,600" data-a="0.01,2.6" aria-labelledby="h1">
+ <div class="card l"><div class="tag"><span>Layer 1 · Sand</span><span>40–600 m</span></div><h2 id="h1">About</h2>
+ <p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <ul class="sk" aria-label="Skills"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div>
+</section>
+<section class="layer" id="l2" data-n="Shale" data-d="600,1400" data-a="2.6,66" aria-labelledby="h2">
+ <div class="card d"><div class="tag"><span>Layer 2 · Shale</span><span>600–1,400 m</span></div><h2 id="h2">Writing</h2>
+ <ul class="wr">
+  <li><span>Nov 2026</span><a href="#l2">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>Sep 2026</span><a href="#l2">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>Jun 2026</span><a href="#l2">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>Mar 2026</span><a href="#l2">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul></div>
+</section>
+<section class="layer" id="l3" data-n="Limestone" data-d="1400,2100" data-a="66,145" aria-labelledby="h3">
+ <div class="card l"><div class="tag"><span>Layer 3 · Limestone</span><span>1,400–2,100 m</span></div><h2 id="h3">Tideline</h2>
+ <p>Wayfinding and design system for a regional transit app, from tokens to React Native.</p>
+ <div class="meta"><span>2026</span><span>Design system</span><span>React Native</span></div></div>
+</section>
+<section class="layer" id="l4" data-n="Sandstone" data-d="2100,2700" data-a="145,201" aria-labelledby="h4">
+ <div class="card l"><div class="tag"><span>Layer 4 · Sandstone</span><span>2,100–2,700 m</span></div><h2 id="h4">Loomwork</h2>
+ <p>A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.</p>
+ <div class="meta"><span>2025</span><span>WebGL</span><span>Tools</span></div></div>
+</section>
+<section class="layer" id="l5" data-n="Salt" data-d="2700,3300" data-a="201,252" aria-labelledby="h5">
+ <div class="card d"><div class="tag"><span>Layer 5 · Salt</span><span>2,700–3,300 m</span></div><h2 id="h5">Fieldnote</h2>
+ <p>Offline-first notebook for field researchers. Two devices, no signal, no conflicts.</p>
+ <div class="meta"><span>2025</span><span>Swift</span><span>Offline-first</span></div></div>
+</section>
+<section class="layer" id="l6" data-n="Source rock" data-d="3300,3900" data-a="252,299" aria-labelledby="h6">
+ <div class="card d"><div class="tag"><span>Layer 6 · Source rock</span><span>3,300–3,900 m</span></div><h2 id="h6">Murmur</h2>
+ <p>A voice interface for kitchens, prototyped on-device for wet hands and no network. The oldest work here, and the pressure that made the rest.</p>
+ <div class="meta"><span>2024</span><span>Voice</span><span>On-device</span></div></div>
+</section>
+<section class="layer" id="l7" data-n="Basement" data-d="3900,4200" data-a="299,541" aria-labelledby="h7">
+ <div class="card d"><div class="tag"><span>Basement · 3,900–4,200 m</span><span>End of core</span></div><h2 id="h7">Strike</h2>
+ <p>You reached the bottom. Tell me what you're drilling for.</p>
+ <a class="mail" href="mailto:hello@juno.example">hello@juno.example</a></div>
+</section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Depths and ages are decorative</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L=$$('.layer').map(el=>({el,n:el.dataset.n,d:el.dataset.d.split(',').map(Number),a:el.dataset.a.split(',').map(Number)}));
+const SED={Topsoil:['#8a6a48','#a98a5f'],Sand:['#c9a86b','#f1dbab'],Shale:['#4f5356','#8a8d90'],Limestone:['#b7ad96','#e7e0cf'],Sandstone:['#a85a2c','#e4a777'],Salt:['#ffffff','#dfe6ea'],'Source rock':['#000000','#4a3f35'],Basement:['#c9b7a6','#8a6464']};
+const core=$('#core'),total=4200;
+L.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.style.setProperty('--f',Math.max(220,l.d[1]-l.d[0]));b.style.background=getComputedStyle(l.el).background;b.dataset.n=l.n;b.setAttribute('aria-label',`${l.n}, ${l.d[0].toLocaleString()} to ${l.d[1].toLocaleString()} metres: ${l.el.querySelector('h1,h2').textContent.replace(/\s+/g,' ').trim()}`);b.onclick=()=>{l.el.scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>{const t=l.el.querySelector('h1,h2');t.tabIndex=-1;t.focus({preventScroll:true})},reduce?0:600)};core.insertBefore(b,$('#here'))});
+const segs=$$('#core button');
+let cur=-1,depth=0;
+function measure(){
+ const mid=innerHeight*.5;let i=0;for(let k=0;k<L.length;k++){if(L[k].el.getBoundingClientRect().top<=mid)i=k}
+ const r=L[i].el.getBoundingClientRect(),f=Math.max(0,Math.min(1,(mid-r.top)/r.height));const l=L[i];
+ depth=l.d[0]+(l.d[1]-l.d[0])*f;const age=l.a[0]+(l.a[1]-l.a[0])*f;
+ $('#dep').textContent=Math.round(depth).toLocaleString();$('#age').textContent=age<10?age.toFixed(1):Math.round(age);
+ if(i!==cur){cur=i;$('#nm').textContent=l.n;segs.forEach((s,k)=>s.toggleAttribute('aria-current',k===i))}
+ const sb=segs[i].getBoundingClientRect(),cb=core.getBoundingClientRect();$('#here').style.top=(sb.top-cb.top+sb.height*f)+'px';
+}
+addEventListener('scroll',measure,{passive:true});addEventListener('resize',()=>{size();measure()});
+// sediment
+const cv=$('#sed'),cx=cv.getContext('2d');let W,H,dpr,parts=[],run=!reduce;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+function seed(){parts=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,v:.25+Math.random()*.9,p:Math.random()*6.28,c:Math.random()<.5?0:1}))}
+let last=0;function frame(t){const dt=Math.min(50,t-(last||t));last=t;const col=SED[L[Math.max(0,cur)].n];cx.clearRect(0,0,W,H);
+ parts.forEach(p=>{if(run){p.y+=p.v*dt*.06;p.x+=Math.sin(p.p+t*.001)*.15;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}}cx.globalAlpha=.55;cx.fillStyle=col[p.c];cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()});
+ cx.globalAlpha=1;if(run)requestAnimationFrame(frame);else last=0}
+$('#ps').onclick=e=>{run=!run;e.currentTarget.setAttribute('aria-pressed',!run);e.currentTarget.textContent=run?'Pause sediment':'Resume sediment';if(run)requestAnimationFrame(frame)};
+if(reduce){$('#ps').setAttribute('aria-pressed','true');$('#ps').textContent='Resume sediment'}
+size();seed();measure();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Seasons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1114;--ink:#eef2ef;--mut:#9aa7a6;--line:#24302f;--acc:#9fe3c9}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Sarabun",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.mi{font-family:"Michroma",system-ui,sans-serif;font-weight:400}
+header{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;gap:16px;flex-wrap:wrap}
+header b{font:400 15px "Michroma";letter-spacing:.14em;text-shadow:0 1px 6px #0008}
+header nav{display:flex;gap:20px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}header nav a{text-decoration:none;text-shadow:0 1px 6px #0008}header nav a:hover{color:var(--acc)}
+.world{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.world canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hudtop{position:absolute;left:4vw;top:84px;right:4vw;display:flex;justify-content:space-between;align-items:start;gap:20px;pointer-events:none}
+.when{font:400 clamp(26px,4.4vw,62px)/1 "Michroma";letter-spacing:.02em;text-shadow:0 2px 20px #0007}
+.when small{display:block;font:500 13px "Sarabun";letter-spacing:.3em;text-transform:uppercase;margin-top:12px;color:#ffffffd0}
+.seed{font:400 11px "Michroma";letter-spacing:.12em;text-align:right;color:#ffffffc0;text-shadow:0 1px 6px #0009}
+.guide{position:absolute;left:4vw;bottom:150px;width:min(520px,92vw);background:#0c1114cc;backdrop-filter:blur(8px);border:1px solid #ffffff26;border-radius:14px;padding:16px 18px}
+.guide .who{font:400 10.5px "Michroma";letter-spacing:.18em;color:var(--acc);display:flex;align-items:center;gap:8px}
+.guide .who i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.guide p{margin:8px 0 0;min-height:52px;font-size:17px}
+.guide .pj{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff22;display:none}
+.guide .pj.on{display:block}
+.guide .pj b{font:400 18px "Michroma";display:block;margin-bottom:4px}
+.guide .pj span{font-size:15px;color:#d6dfdc}
+.tl{position:absolute;left:4vw;right:4vw;bottom:24px;background:#0c1114cc;backdrop-filter:blur(8px);border:1px solid #ffffff26;border-radius:14px;padding:12px 16px}
+.tl .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font:500 13px "Sarabun";letter-spacing:.1em;text-transform:uppercase;background:#ffffff14;border:1px solid #ffffff40;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.btn:hover{background:#fff;color:#0c1114}
+.btn[aria-pressed=true]{background:var(--acc);color:#0c1114;border-color:var(--acc)}
+.track{position:relative;flex:1;min-width:220px}
+.track input{width:100%;accent-color:var(--acc);margin:0}
+.ticks{position:relative;height:30px;font:400 9.5px "Michroma";letter-spacing:.06em;color:#ffffffb0}
+.ticks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}.ticks span.y:first-child{transform:none}
+.ticks button{position:absolute;top:2px;transform:translateX(-50%);font:500 11px "Sarabun";letter-spacing:.04em;background:var(--acc);color:#0c1114;border:0;border-radius:6px;padding:2px 7px;cursor:pointer;white-space:nowrap}
+section{max-width:1300px;margin:0 auto;padding:90px 4vw 0}
+h2{font:400 clamp(28px,3.6vw,48px)/1.1 "Michroma";margin:0 0 28px;letter-spacing:.02em}
+.eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.era{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#121a1d,#0e1416)}
+.era .w{font:400 11px "Michroma";letter-spacing:.14em;color:var(--acc)}
+.era h3{font:400 20px "Michroma";margin:0}
+.era p{margin:0;font-size:15.5px;color:#c9d3d0;flex:1}
+.era button{align-self:start}
+.logs{list-style:none;margin:0;padding:0}
+.logs li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:20px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.logs span{font:400 11px "Michroma";letter-spacing:.1em;color:var(--mut)}
+.logs a{font:500 21px "Sarabun";text-decoration:none}.logs a:hover{color:var(--acc)}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px}
+.ab p{font:300 clamp(20px,2vw,26px)/1.5 "Sarabun";margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.chips span{font:400 11px "Michroma";letter-spacing:.08em;border:1px solid #ffffff30;border-radius:999px;padding:8px 14px}
+.ct{padding-bottom:90px}.ct a{font:400 clamp(20px,3.6vw,46px) "Michroma";color:var(--acc);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 4vw;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:1000px){.eras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ header nav{display:none}
+ .world{height:auto;min-height:0;display:flex;flex-direction:column}
+ .world .stage{position:relative;height:62vh;min-height:420px}
+ .guide,.tl{position:static;width:auto;margin:12px 4vw 0;backdrop-filter:none;background:#121a1d}
+ .ticks button{display:none}.ticks{height:24px!important}
+ .eras{grid-template-columns:1fr}.ab{grid-template-columns:1fr}.logs li{grid-template-columns:1fr;gap:2px}
+}
+@media(min-width:701px){.world .stage{position:absolute;inset:0}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#eras">Eras</a><a href="#logs">Logs</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="world">
+ <div class="stage">
+  <canvas id="cv" role="img" aria-label="A generated landscape for the selected season"></canvas>
+  <div class="hudtop"><div class="when" aria-live="polite" id="when">2025 Summer<small>Loomwork</small></div><div class="seed" id="seed">SEED 0000</div></div>
+ </div>
+ <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Juno Arai, designer-engineer: four years, sixteen seasons</h1>
+ <div class="guide" id="guide"><div class="who"><i aria-hidden="true"></i>GUIDE</div><p id="say" aria-live="polite"></p><div class="pj" id="pj"></div></div>
+ <div class="tl">
+  <div class="row">
+   <button class="btn" type="button" id="play" aria-pressed="false">Play seasons</button>
+   <button class="btn" type="button" id="reroll">Reroll</button>
+   <div class="track"><label for="tline" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Season, 2023 to 2026</label><input type="range" id="tline" min="0" max="15" value="10"><div class="ticks" id="ticks"></div></div>
+  </div>
+ </div>
+</div>
+
+<section id="eras" aria-labelledby="eh"><h2 id="eh">Eras</h2><div class="eras" id="eras-g"></div></section>
+
+<section id="logs" aria-labelledby="lh"><h2 id="lh">Logs</h2>
+ <ul class="logs">
+  <li><span>NOV 2026</span><a href="#logs">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>SEP 2026</span><a href="#logs">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>JUN 2026</span><a href="#logs">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>MAR 2026</span><a href="#logs">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul>
+</section>
+
+<section id="about" aria-labelledby="ah"><h2 id="ah">About</h2>
+ <div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <div class="chips" aria-label="Skills"><span>Design systems</span><span>TypeScript</span><span>Swift</span><span>React Native</span><span>WebGL</span><span>Accessibility</span><span>Offline-first sync</span></div></div>
+</section>
+
+<section id="contact" class="ct" aria-labelledby="ch"><h2 id="ch">Next season</h2><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Every landscape is generated from a seed</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SN=['Winter','Spring','Summer','Autumn'],Y=[2023,2024,2025,2026];
+const PRJ={6:{n:'Murmur',d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.',seed:4207},9:{n:'Fieldnote',d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.',seed:1189},11:{n:'Loomwork',d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.',seed:7731},13:{n:'Tideline',d:'Wayfinding and design system for a regional transit app, from tokens to React Native.',seed:2026}};
+const LINES=['Winter 2023. A notebook full of sketches and nothing shipped yet. That is allowed.','Spring 2023. Reading, prototyping, throwing most of it away.','Summer 2023. A long project for someone else. Learned what not to promise.','Autumn 2023. Started writing about the gap between files and builds.',
+ 'Winter 2024. Quiet months. Tightening the toolkit.','Spring 2024. An appliance lab asks a question about kitchens.',null,'Autumn 2024. Murmur handed over. A research grant arrives.',
+ 'Winter 2025. Two field trips with no signal at all.',null,'Summer 2025. Fieldnote shipping, and a motion team wants a tool.',null,
+ 'Winter 2026. Transit riders interviewed at six interchanges, again.',null,'Summer 2026. Writing it all down.','Autumn 2026. You are here.'];
+const PL={6:'Summer 2024. Flour on the microphone, and the prototype still hears “next step”. This is Murmur.',9:'Spring 2025. Two tablets, no signal, and the notes still merge. This is Fieldnote.',11:'Autumn 2025. Designers wiring noise and time without writing a shader. This is Loomwork.',13:'Spring 2026. A bus timetable that finally feels calm. This is Tideline.'};
+let idx=10,seeds=Array.from({length:16},(_,i)=>PRJ[i]?PRJ[i].seed:1000+i*97),playing=false,timer=0;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const cv=$('#cv'),ctx=cv.getContext('2d');let W,H;const D=Math.min(devicePixelRatio||1,2);
+const off=document.createElement('canvas'),oc=off.getContext('2d');
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=off.width=W*D;cv.height=off.height=H*D;render(false)}
+const PAL=[
+ {sky:['#7d8fa3','#c9d3dc'],m:['#8796a6','#a6b2bd','#c5ced6'],g:'#e9eef2',tr:['#3b3f45'],cr:null,p:'#ffffff',sun:'#f1f4f7'},
+ {sky:['#8fc3e6','#e3f1f4'],m:['#7a9bb0','#8fb39a','#7fae78'],g:'#8cc47a',tr:['#5a4630'],cr:['#f2b8c0','#a8d58b','#7fbf6a'],p:'#f7c6d0',sun:'#fff3c4'},
+ {sky:['#3d8fd1','#bfe3f2'],m:['#4f7690','#4f8a5f','#3f7a45'],g:'#4f9a46',tr:['#4a3826'],cr:['#2f6f35','#3f8a3c','#2b5e30'],p:'#ffe066',sun:'#ffd54a'},
+ {sky:['#c46a3a','#f4cf96'],m:['#7a5a4a','#9a6a3a','#8a4f2a'],g:'#b9873e',tr:['#4a3020'],cr:['#d9622b','#e8a33a','#b8452a'],p:'#e8792b',sun:'#ffcf7a'}
+];
+function paint(c,i){
+ const r=rng(seeds[i]),s=i%4,P=PAL[s],w=W,h=H;c.setTransform(D,0,0,D,0,0);
+ const g=c.createLinearGradient(0,0,0,h*.7);g.addColorStop(0,P.sky[0]);g.addColorStop(1,P.sky[1]);c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle=P.sun;c.globalAlpha=.9;c.beginPath();c.arc(w*(.2+r()*.6),h*(.16+r()*.14),Math.min(w,h)*(.05+r()*.03),0,7);c.fill();c.globalAlpha=1;
+ const noise=n=>{const v=Array.from({length:n+2},()=>r());return x=>{const i0=Math.floor(x),f=x-i0,u=f*f*(3-2*f);return v[i0%n]*(1-u)+v[(i0+1)%n]*u}};
+ P.m.forEach((col,k)=>{const nz=noise(64),nz2=noise(64),base=h*(.42+k*.1),amp=h*(.2-k*.04);c.fillStyle=col;c.beginPath();c.moveTo(0,h);
+  for(let x=0;x<=w+8;x+=8){const y=base-amp*(nz(x/w*(3+k*2))*.7+nz2(x/w*(9+k*3))*.3);c.lineTo(x,y)}c.lineTo(w,h);c.fill();
+  if(s===0&&k===0){c.fillStyle='#ffffffb0';c.beginPath();for(let x=0;x<=w+8;x+=8){const y=base-amp*(nz(x/w*3)*.7+nz2(x/w*9)*.3);x?c.lineTo(x,y):c.moveTo(x,y)}for(let x=w;x>=0;x-=8){const y=base-amp*(nz(x/w*3)*.7+nz2(x/w*9)*.3);c.lineTo(x,y+18)}c.fill()}});
+ const nzg=noise(32),gy=x=>h*.78-h*.06*nzg(x/w*4);c.fillStyle=P.g;c.beginPath();c.moveTo(0,h);for(let x=0;x<=w+8;x+=8)c.lineTo(x,gy(x));c.lineTo(w,h);c.fill();
+ if(r()<.6){const lx=w*(.15+r()*.5),lw=w*(.15+r()*.15);c.fillStyle=s===0?'#cfe0ec':'#5f9fc4';c.beginPath();c.ellipse(lx,h*.86,lw,h*.03,0,0,7);c.fill()}
+ const n=14+Math.floor(r()*18);const trees=[];for(let k=0;k<n;k++)trees.push([r()*w,.6+r()*.6,r()]);trees.sort((a,b)=>a[1]-b[1]);
+ trees.forEach(([x,sc,kind])=>{const y=gy(x)+h*.02*sc,th=h*.12*sc;c.strokeStyle=P.tr[0];c.lineWidth=3*sc;c.beginPath();c.moveTo(x,y);c.lineTo(x,y-th);c.stroke();
+  if(kind<.45){c.fillStyle=s===0?'#e9eef2':(P.cr?P.cr[2]:'#3b3f45');c.beginPath();c.moveTo(x,y-th*1.5);c.lineTo(x-th*.32,y-th*.35);c.lineTo(x+th*.32,y-th*.35);c.fill();if(s===0){c.strokeStyle='#3b3f45';c.lineWidth=1.5;c.stroke()}}
+  else if(P.cr){c.fillStyle=P.cr[Math.floor(kind*7)%P.cr.length];c.beginPath();c.arc(x,y-th,th*.42,0,7);c.arc(x-th*.25,y-th*.8,th*.3,0,7);c.arc(x+th*.25,y-th*.82,th*.3,0,7);c.fill()}
+  else{c.strokeStyle=P.tr[0];c.lineWidth=1.6*sc;for(let b=0;b<4;b++){const a=-Math.PI/2+(b-1.5)*.5;c.beginPath();c.moveTo(x,y-th*(.5+b*.12));c.lineTo(x+Math.cos(a)*th*.4,y-th*(.5+b*.12)+Math.sin(a)*th*.4);c.stroke()}}});
+ c.fillStyle=P.p;for(let k=0;k<(s===2?40:90);k++){const x=r()*w,y=r()*h*(s===2?.9:1),z=1+r()*3;c.globalAlpha=s===2?.85:.75;if(s===3){c.save();c.translate(x,y);c.rotate(r()*6);c.fillRect(-z*1.6,-z*.8,z*3.2,z*1.6);c.restore()}else{c.beginPath();c.arc(x,y,s===2?z*.7:z,0,7);c.fill()}}c.globalAlpha=1;
+}
+let fade=0;
+function render(animate){
+ paint(oc,idx);
+ if(!animate||reduce){ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(off,0,0);return}
+ cancelAnimationFrame(fade);const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/600);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=k;ctx.drawImage(off,0,0);ctx.globalAlpha=1;if(k<1)fade=requestAnimationFrame(f)};fade=requestAnimationFrame(f);
+}
+function ui(){
+ const y=Y[Math.floor(idx/4)],s=SN[idx%4],p=PRJ[idx];
+ $('#when').innerHTML=`${y} ${s}<small>${p?p.n:'Between projects'}</small>`;$('#seed').textContent='SEED '+seeds[idx].toString(16).toUpperCase().padStart(4,'0')+' · '+(idx+1)+'/16';
+ $('#say').textContent=p?PL[idx]:LINES[idx];
+ const pj=$('#pj');pj.classList.toggle('on',!!p);pj.innerHTML=p?`<b>${p.n}</b><span>${p.d}</span>`:'';
+ $('#tline').value=idx;$('#tline').setAttribute('aria-valuetext',`${s} ${y}${p?', '+p.n:''}`);
+ cv.setAttribute('aria-label',`A generated ${s.toLowerCase()} landscape for ${y}${p?', the season of '+p.n:''}`);
+}
+function go(i,anim=true){idx=(i+16)%16;ui();render(anim)}
+$('#tline').addEventListener('input',e=>{go(+e.target.value);if(playing)setPlay(false)});
+$('#reroll').onclick=()=>{seeds[idx]=Math.floor(Math.random()*65535);ui();render(true)};
+function setPlay(p){playing=p;const b=$('#play');b.setAttribute('aria-pressed',p);b.textContent=p?'Pause seasons':'Play seasons';clearInterval(timer);if(p)timer=setInterval(()=>go(idx+1),2600)}
+$('#play').onclick=()=>setPlay(!playing);
+const tk=$('#ticks');Y.forEach((y,i)=>{const s=document.createElement('span');s.className='y';s.style.left=(i*4/15*100)+'%';s.textContent=y;tk.appendChild(s)});
+Object.entries(PRJ).forEach(([i,p])=>{const b=document.createElement('button');b.type='button';b.style.left=(i/15*100)+'%';b.style.top='16px';b.textContent=p.n;b.onclick=()=>{setPlay(false);go(+i)};tk.appendChild(b)});
+tk.style.height='44px';
+$('#eras-g').innerHTML=Object.entries(PRJ).sort((a,b)=>b[0]-a[0]).map(([i,p])=>`<article class="era"><span class="w">${SN[i%4].toUpperCase()} ${Y[Math.floor(i/4)]}</span><h3>${p.n}</h3><p>${p.d}</p><button class="btn" type="button" data-go="${i}">Travel there</button></article>`).join('');
+$$('[data-go]').forEach(b=>b.onclick=()=>{setPlay(false);go(+b.dataset.go);scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+addEventListener('resize',size);ui();size();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlay(false)});
+</script>
+</body>
+</html>

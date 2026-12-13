@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Breaker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--grass:#2f6b4f;--court:#24507e;--ball:#d7f25a;--clay:#e27a45;--chalk:#f6f5ee;--ink:#0f1d2b;--mut:#5b6b78}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--chalk);color:var(--ink);font:400 17px/1.55 "Lato",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.tk{font-family:"Teko","Arial Narrow",sans-serif;font-weight:500;text-transform:uppercase;line-height:.9}
+header{background:var(--grass);color:var(--chalk);display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;gap:16px;flex-wrap:wrap}
+header b{font:600 30px/1 "Teko";letter-spacing:.04em;text-transform:uppercase}
+header nav{display:flex;gap:20px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em}header nav a{text-decoration:none}header nav a:hover{color:var(--ball)}
+.arena{background:var(--grass);color:var(--chalk);padding:10px 4vw 50px}
+.in{max-width:1320px;margin:0 auto}
+.arena h1{font:500 clamp(48px,7vw,104px)/.85 "Teko";text-transform:uppercase;margin:8px 0 18px;letter-spacing:.01em}
+.arena h1 span{color:var(--ball)}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.game{position:relative;border:4px solid var(--chalk);border-radius:6px;overflow:hidden;background:var(--court)}
+.game canvas{display:block;width:100%;aspect-ratio:10/7;touch-action:none;cursor:none}
+.game:focus-within{outline:3px solid var(--ball);outline-offset:3px}
+.hud{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:12px}
+.sb{display:flex;gap:4px}
+.sb div{background:var(--ink);padding:4px 12px 2px;border-radius:4px;text-align:center;min-width:76px}
+.sb small{display:block;font:700 10px "Lato";letter-spacing:.14em;text-transform:uppercase;color:#9fb3c4}
+.sb b{font:500 34px/1 "Teko";color:var(--ball);font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:700 13px "Lato";letter-spacing:.08em;text-transform:uppercase;background:var(--chalk);color:var(--ink);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.btn.o{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 2px var(--chalk)}
+.btn[aria-pressed=true]{background:var(--ball);color:var(--ink);box-shadow:none}
+.keys{font-size:14px;color:#d5e5da;margin:10px 0 0}
+.keys kbd{font:700 12px "Lato";background:#ffffff22;border-radius:4px;padding:1px 6px}
+aside h2{font:500 36px/.9 "Teko";text-transform:uppercase;margin:0 0 10px}
+.pc{background:var(--chalk);color:var(--ink);border-radius:6px;padding:14px 16px;margin-bottom:10px;border-left:8px solid var(--c);position:relative}
+.pc .r{font:700 11px "Lato";letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.pc h3{font:500 32px/1 "Teko";text-transform:uppercase;margin:2px 0 4px}
+.pc p{margin:0;font-size:15px}
+.pc.locked{background:#ffffff1a;color:var(--chalk)}
+.pc.locked .r{color:#c6d6cb}
+.pc.locked p.d{display:none}
+.pc .lk{font-size:14px;color:#d5e5da;display:flex;gap:8px;align-items:center}
+.pc:not(.locked) .lk{display:none}
+.pc.new{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.04)}}
+section{max-width:1320px;margin:0 auto;padding:84px 4vw 0}
+section>h2{font:500 clamp(42px,6vw,84px)/.85 "Teko";text-transform:uppercase;margin:0 0 26px}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.notes a{display:flex;flex-direction:column;gap:10px;text-decoration:none;border-top:6px solid var(--court);padding-top:12px}
+.notes a span{font:700 12px "Lato";letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.notes a b{font:500 30px/1 "Teko";text-transform:uppercase}
+.notes a:hover b{color:var(--court)}
+.pro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.pro p{font-size:clamp(20px,2.1vw,26px);line-height:1.45;margin:0}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats li{background:var(--court);color:var(--chalk);border-radius:6px;padding:10px 12px;font-weight:700;font-size:14px}
+.ct{padding-bottom:90px}.ct a.m{font:500 clamp(34px,6vw,86px)/1 "Teko";text-transform:uppercase;text-decoration:none;background:var(--ball);padding:8px 18px 2px;border-radius:6px;display:inline-block;overflow-wrap:anywhere}
+footer{background:var(--grass);color:var(--chalk);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 4vw;font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:1000px){.lay{grid-template-columns:1fr}.notes{grid-template-columns:repeat(2,minmax(0,1fr))}.pro{grid-template-columns:1fr}}
+@media(max-width:560px){.notes{grid-template-columns:1fr}.sb div{min-width:64px;padding:4px 8px 2px}.sb b{font-size:28px}header nav{gap:14px;font-size:12.5px}.hud{flex-direction:column;align-items:stretch}}
+@media(prefers-reduced-motion:reduce){.pc.new{animation:none}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#court">Court</a><a href="#notes">Notes</a><a href="#profile">Profile</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="arena" id="court"><div class="in">
+ <h1>Break the skills,<br><span>win the work.</span></h1>
+ <div class="lay">
+  <div>
+   <div class="game"><canvas id="cv" width="800" height="560" tabindex="0" role="application" aria-roledescription="game" aria-label="Brick game. Left and right arrows move the racket, Space serves or pauses, P pauses. Each row of skill bricks you clear unlocks a project." aria-describedby="keys"></canvas></div>
+   <div class="hud">
+    <div class="sb" aria-label="Scoreboard"><div><small>Score</small><b id="sc">0</b></div><div><small>Balls</small><b id="lv">3</b></div><div><small>Rows</small><b id="rw">0/4</b></div></div>
+    <div class="ctl"><button class="btn" type="button" id="pause" aria-pressed="false">Pause</button><button class="btn o" type="button" id="snd" aria-pressed="false">Sound off</button><button class="btn o" type="button" id="skip">Skip game</button></div>
+   </div>
+   <p class="keys" id="keys">Move with the pointer or <kbd>←</kbd> <kbd>→</kbd>. <kbd>Space</kbd> or tap to serve. <kbd>P</kbd> pauses. Clear a row to unlock its project, or skip the game to see them all.</p>
+  </div>
+  <aside aria-labelledby="ah"><h2 id="ah">Unlocked work</h2><div id="cards"></div></aside>
+ </div>
+</div></div>
+
+<section id="notes" aria-labelledby="nh"><h2 id="nh">Post-match notes</h2>
+ <div class="notes">
+  <a href="#notes"><span>Nov 2026 · 9 min</span><b>Tokens are an API, so version them</b></a>
+  <a href="#notes"><span>Sep 2026 · 6 min</span><b>What a transit app taught me about empty states</b></a>
+  <a href="#notes"><span>Jun 2026 · 12 min</span><b>Offline-first without the word “sync”</b></a>
+  <a href="#notes"><span>Mar 2026 · 7 min</span><b>Designing for wet hands and no network</b></a>
+ </div></section>
+<section id="profile" aria-labelledby="ph"><h2 id="ph">Player profile</h2>
+ <div class="pro"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <ul class="stats" aria-label="Skills"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li><li>Lisbon, home court</li></ul></div></section>
+<section id="contact" class="ct" aria-labelledby="cth"><h2 id="cth">Book a match</h2><a class="m" href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>No rackets were harmed</span></footer>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PJ=[
+ {n:'Tideline',y:'2026',c:'#d7f25a',d:'Wayfinding and design system for a regional transit app, from tokens to React Native.'},
+ {n:'Loomwork',y:'2025',c:'#ffffff',d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.'},
+ {n:'Fieldnote',y:'2025',c:'#e27a45',d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.'},
+ {n:'Murmur',y:'2024',c:'#8fd0ff',d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.'}
+];
+const SK=['Tokens','TypeScript','Swift','React Native','WebGL','A11y','Sync'],SKS=['Tok','TS','Swift','RN','GL','A11y','Sync'];
+$('#cards').innerHTML=PJ.map((p,i)=>`<article class="pc locked" id="pc${i}" style="--c:${p.c}"><span class="r">Row ${i+1} · ${p.y}</span><h3>${p.n}</h3><p class="d">${p.d}</p><p class="lk"><span aria-hidden="true">🔒</span>Clear row ${i+1} to unlock</p></article>`).join('');
+const cv=$('#cv'),cx=cv.getContext('2d'),W=800,H=560;
+function hidpi(){const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}hidpi();
+const BW=(W-60-6*8)/7,BH=34;
+let bricks,pad,ball,score,lives,state,keys={},unlocked=new Set(),sound=false,ac=null,parts=[];
+function reset(full){bricks=[];for(let r=0;r<4;r++)for(let c=0;c<7;c++)bricks.push({r,c,x:30+c*(BW+8),y:64+r*(BH+10),on:true});
+ pad={x:W/2,w:116};ball={x:W/2,y:H-62,vx:0,vy:0,r:8,sp:380,stuck:true};if(full){score=0;lives=3}state='ready';hud()}
+function hud(){$('#sc').textContent=score;$('#lv').textContent=lives;$('#rw').textContent=unlocked.size+'/4'}
+function say(t){$('#live').textContent=t}
+function blip(f){if(!sound)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='square';g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.09);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.1)}
+function unlock(r,quiet){if(unlocked.has(r))return;unlocked.add(r);const c=$('#pc'+r);c.classList.remove('locked');c.classList.add('new');if(!quiet)say(`Row ${r+1} cleared. ${PJ[r].n} unlocked.`);hud()}
+function serve(){if(state==='over'||state==='won'){reset(true);draw();return}
+ if(!ball.stuck)return;const a=(-.25+Math.random()*.5);ball.vx=Math.sin(a)*ball.sp;ball.vy=-Math.cos(a)*ball.sp;ball.stuck=false;state='play';blip(520);go()}
+function setPause(p){if(state!=='play'&&state!=='paused')return;state=p?'paused':'play';$('#pause').setAttribute('aria-pressed',p);$('#pause').textContent=p?'Resume':'Pause';say(p?'Paused':'Resumed');if(!p)go();draw()}
+let raf=0,last=0;function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(now){raf=0;const dt=Math.min(.033,(now-last)/1000);last=now;
+ const kv=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);if(kv)pad.x+=kv*640*dt;pad.x=Math.max(pad.w/2,Math.min(W-pad.w/2,pad.x));
+ if(ball.stuck){ball.x=pad.x;ball.y=H-62}
+ else if(state==='play'){const steps=Math.ceil(Math.hypot(ball.vx,ball.vy)*dt/4);for(let s=0;s<steps;s++){if(step(dt/steps))break}}
+ parts=parts.filter(p=>(p.l-=dt)>0);parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=600*dt});
+ draw();if(state==='play'||kv||parts.length)raf=requestAnimationFrame(tick)}
+function step(dt){const b=ball;b.x+=b.vx*dt;b.y+=b.vy*dt;
+ if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx);blip(300)}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx);blip(300)}if(b.y<b.r){b.y=b.r;b.vy=Math.abs(b.vy);blip(300)}
+ const py=H-46;if(b.vy>0&&b.y+b.r>=py&&b.y+b.r<=py+16&&Math.abs(b.x-pad.x)<=pad.w/2+b.r){const h=(b.x-pad.x)/(pad.w/2);const a=Math.max(-1,Math.min(1,h))*1.05;b.vx=Math.sin(a)*b.sp;b.vy=-Math.cos(a)*b.sp;b.y=py-b.r;blip(440)}
+ if(b.y>H+20){lives--;hud();blip(140);if(lives<=0){state='over';say('Game, set. Out of balls. Press Space to play again, or skip the game.');}else{b.stuck=true;state='ready';say(lives+' balls left. Press Space to serve.')}return true}
+ for(const k of bricks){if(!k.on)continue;const nx=Math.max(k.x,Math.min(b.x,k.x+BW)),ny=Math.max(k.y,Math.min(b.y,k.y+BH));const dx=b.x-nx,dy=b.y-ny;if(dx*dx+dy*dy<=b.r*b.r){
+  k.on=false;score+=10;b.sp=Math.min(640,b.sp+7);const ox=Math.min(Math.abs(b.x-k.x),Math.abs(b.x-k.x-BW)),oy=Math.min(Math.abs(b.y-k.y),Math.abs(b.y-k.y-BH));
+  if(ox<oy&&!(b.x>k.x&&b.x<k.x+BW))b.vx=-b.vx;else b.vy=-b.vy;const s=b.sp/Math.hypot(b.vx,b.vy);b.vx*=s;b.vy*=s;blip(660+k.r*90);
+  if(!reduce)for(let i=0;i<8;i++)parts.push({x:k.x+BW/2,y:k.y+BH/2,vx:(Math.random()-.5)*260,vy:-Math.random()*200,l:.5,c:PJ[k.r].c});
+  if(!bricks.some(q=>q.on&&q.r===k.r)){score+=50;if(unlocked.has(k.r))say(`Row ${k.r+1} cleared again.`);else unlock(k.r)}hud();
+  if(!bricks.some(q=>q.on)){state='won';b.stuck=true;say('Match point! All four projects unlocked.')}return true}}
+ return false}
+function draw(){const pb=$('#pause');pb.setAttribute('aria-pressed',state==='paused');pb.textContent=state==='paused'?'Resume':'Pause';cx.fillStyle='#2f6b4f';cx.fillRect(0,0,W,H);cx.fillStyle='#24507e';cx.fillRect(16,16,W-32,H-32);
+ cx.strokeStyle='#ffffff66';cx.lineWidth=3;cx.strokeRect(16,16,W-32,H-32);cx.beginPath();cx.moveTo(70,16);cx.lineTo(70,H-16);cx.moveTo(W-70,16);cx.lineTo(W-70,H-16);cx.moveTo(70,H*.6);cx.lineTo(W-70,H*.6);cx.moveTo(W/2,H*.6);cx.lineTo(W/2,H-16);cx.stroke();
+ cx.setLineDash([6,8]);cx.strokeStyle='#ffffff99';cx.beginPath();cx.moveTo(16,250);cx.lineTo(W-16,250);cx.stroke();cx.setLineDash([]);
+ cx.textAlign='center';cx.textBaseline='middle';
+ const sm=cv.clientWidth&&cv.clientWidth<520;bricks.forEach(k=>{if(!k.on)return;cx.fillStyle=PJ[k.r].c;cx.beginPath();cx.roundRect(k.x,k.y,BW,BH,6);cx.fill();cx.fillStyle='#0f1d2b';cx.font=sm?'900 19px Lato, sans-serif':'900 11px Lato, sans-serif';cx.fillText((sm?SKS:SK)[k.c].toUpperCase(),k.x+BW/2,k.y+BH/2+1)});
+ unlocked.forEach(r=>{if(bricks.some(b=>b.on&&b.r===r))return;cx.fillStyle='#ffffff14';cx.fillRect(30,64+r*(BH+10),W-60,BH);cx.fillStyle='#ffffffcc';cx.font='500 26px Teko, sans-serif';cx.fillText(PJ[r].n.toUpperCase()+' UNLOCKED',W/2,64+r*(BH+10)+BH/2+3)});
+ parts.forEach(p=>{cx.globalAlpha=p.l*2;cx.fillStyle=p.c;cx.fillRect(p.x-3,p.y-3,6,6)});cx.globalAlpha=1;
+ const py=H-46;cx.fillStyle='#f6f5ee';cx.beginPath();cx.roundRect(pad.x-pad.w/2,py,pad.w,14,7);cx.fill();cx.fillStyle='#e27a45';cx.fillRect(pad.x-10,py,20,14);
+ cx.fillStyle='#d7f25a';cx.beginPath();cx.arc(ball.x,ball.y,ball.r,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=1.5;cx.beginPath();cx.arc(ball.x-ball.r*.9,ball.y,ball.r*.8,-1,1);cx.stroke();
+ const msg={ready:'SPACE OR TAP TO SERVE',paused:'PAUSED · P TO RESUME',over:'GAME, SET · SPACE TO PLAY AGAIN',won:'MATCH POINT · ALL WORK UNLOCKED'}[state];
+ if(msg){cx.fillStyle='#0f1d2bcc';cx.beginPath();cx.roundRect(W/2-230,330,460,56,8);cx.fill();cx.fillStyle='#d7f25a';cx.font='500 34px Teko, sans-serif';cx.fillText(msg,W/2,361)}}
+cv.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','a','d','p','P'].includes(e.key))e.preventDefault();
+ if(e.key===' '){if(state==='play')setPause(true);else if(state==='paused')setPause(false);else serve();return}
+ if(e.key==='p'||e.key==='P'){setPause(state==='play');return}
+ keys[e.key]=true;go()});
+cv.addEventListener('keyup',e=>{keys[e.key]=false});cv.addEventListener('blur',e=>{keys={};if(state==='play'&&e.relatedTarget!==$('#pause'))setPause(true)});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();pad.x=(e.clientX-r.left)/r.width*W;if(!raf){pad.x=Math.max(pad.w/2,Math.min(W-pad.w/2,pad.x));if(ball.stuck)ball.x=pad.x;draw()}});
+cv.addEventListener('pointerdown',e=>{cv.focus({preventScroll:true});const r=cv.getBoundingClientRect();pad.x=(e.clientX-r.left)/r.width*W;if(state==='paused')setPause(false);else if(state!=='play')serve()});
+$('#pause').onclick=()=>setPause(state==='play');
+$('#snd').onclick=e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);e.currentTarget.textContent=sound?'Sound on':'Sound off'};
+$('#skip').onclick=()=>{PJ.forEach((_,r)=>unlock(r,true));bricks.forEach(b=>b.on=false);state='won';ball.stuck=true;say('Game skipped. All four projects unlocked.');draw();$('#ah').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})};
+document.addEventListener('resize',()=>draw());document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')setPause(true)});
+reset(true);document.fonts?document.fonts.ready.then(draw):draw();draw();
+</script>
+</body>
+</html>

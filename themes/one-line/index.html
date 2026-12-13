@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · One Line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--ink:#1b1b1b;--mut:#6f6a60;--line:#d9d2c3;--nib:#e4572e}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--nib);outline-offset:4px}
+.ys{font-family:"Young Serif",Georgia,serif;font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;gap:16px;flex-wrap:wrap}
+header b{font:400 21px "Young Serif",Georgia,serif}
+header nav{display:flex;gap:22px;font-size:15px}header nav a{text-decoration:none}header nav a:hover{color:var(--nib)}
+.hero{max-width:1320px;margin:0 auto;padding:30px 5vw 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px;align-items:center}
+.hero h1{font:400 clamp(40px,5vw,72px)/1.04 "Young Serif",Georgia,serif;margin:0 0 18px}
+.hero .lede{color:var(--mut);max-width:42ch;margin:0 0 30px;font-size:17px}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idx li{border-bottom:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:14px 0;text-decoration:none;transition:padding .3s}
+.idx a span{font:500 13px "Instrument Sans";color:var(--mut)}
+.idx a b{font:400 clamp(26px,2.6vw,36px)/1.1 "Young Serif",serif}
+.idx a:hover,.idx a:focus-visible,.idx a.on{padding-left:10px}
+.idx a:hover b,.idx a:focus-visible b,.idx a.on b{color:var(--nib)}
+.art{position:relative}
+.art svg{display:block;width:100%;height:auto;aspect-ratio:1}
+#ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cap{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px;gap:12px}
+.cap b{font:400 18px "Young Serif",serif;color:var(--ink)}
+section{max-width:1320px;margin:0 auto;padding:80px 5vw 0}
+h2{font:400 clamp(32px,4vw,54px)/1.05 "Young Serif",serif;margin:0 0 30px}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.pj{border-top:1px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;scroll-margin-top:30px}
+.pj svg{width:120px;height:120px}
+.pj svg path{fill:none;stroke:var(--ink);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.pj h3{font:400 28px/1.1 "Young Serif",serif;margin:0 0 4px}
+.pj .m{font-size:13px;color:var(--mut);margin-bottom:8px}
+.pj p{margin:0}
+.wr{list-style:none;margin:0;padding:0}
+.wr li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:20px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.wr span{font-size:13px;color:var(--mut)}
+.wr a{font:400 22px/1.3 "Young Serif",serif;text-decoration:none}.wr a:hover{color:var(--nib)}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px}
+.ab p{font:400 clamp(22px,2.2vw,30px)/1.35 "Young Serif",serif;margin:0}
+.ab ul{list-style:none;margin:0;padding:0}
+.ab li{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.ab li::before{content:"";width:22px;height:8px;border-bottom:2px solid var(--ink);border-radius:0 0 50% 50%}
+.ct{padding-bottom:90px}
+.ct a{font:400 clamp(30px,5vw,68px)/1.1 "Young Serif",serif;text-decoration:none;background:linear-gradient(var(--nib),var(--nib)) 0 100%/100% 3px no-repeat;overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.art{order:-1;max-width:520px;margin:0 auto;width:100%}.proj,.ab{grid-template-columns:1fr}}
+@media(max-width:520px){.pj{grid-template-columns:80px minmax(0,1fr);gap:14px}.pj svg{width:80px;height:80px}.wr li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="hero">
+ <div>
+  <h1>One line, drawn a few different ways.</h1>
+  <p class="lede">I'm Juno Arai, a designer-engineer in Lisbon. Point at a project, or tab to it, and the line redraws itself as that project. The pen never lifts.</p>
+  <ul class="idx" id="idx">
+   <li><a href="#p-tideline" data-d="tideline"><span>01</span><b>Tideline</b><span>2026</span></a></li>
+   <li><a href="#p-loomwork" data-d="loomwork"><span>02</span><b>Loomwork</b><span>2025</span></a></li>
+   <li><a href="#p-fieldnote" data-d="fieldnote"><span>03</span><b>Fieldnote</b><span>2025</span></a></li>
+   <li><a href="#p-murmur" data-d="murmur"><span>04</span><b>Murmur</b><span>2024</span></a></li>
+   <li><a href="#contact" data-d="hello"><span>05</span><b>Say hello</b><span>✉</span></a></li>
+  </ul>
+ </div>
+ <div class="art">
+  <svg viewBox="0 0 600 600" role="img" aria-labelledby="lt"><title id="lt">A single continuous line drawing</title><path id="ln" d=""/><circle id="nib" r="7" fill="#e4572e"/></svg>
+  <div class="cap" aria-live="polite"><b id="cn">A signature</b><span id="cd">one line · 480 points</span></div>
+ </div>
+</div>
+
+<section id="work" aria-labelledby="wh"><h2 id="wh">Work</h2>
+ <div class="proj" id="proj"></div>
+</section>
+
+<section id="writing" aria-labelledby="wrh"><h2 id="wrh">Writing</h2>
+ <ul class="wr">
+  <li><span>Nov 2026</span><a href="#writing">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>Sep 2026</span><a href="#writing">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>Jun 2026</span><a href="#writing">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>Mar 2026</span><a href="#writing">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul>
+</section>
+
+<section id="about" aria-labelledby="ah"><h2 id="ah">About</h2>
+ <div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <ul aria-label="Skills"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div>
+</section>
+
+<section id="contact" class="ct" aria-labelledby="ch"><h2 id="ch">Drop me a line</h2><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Drawn without lifting the pen</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N=480,TAU=Math.PI*2;
+const seg=(a,b,n=60)=>Array.from({length:n},(_,i)=>[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]);
+const loop=(c,r,a0,n=80)=>Array.from({length:n+1},(_,i)=>[c[0]+r*Math.cos(a0+TAU*i/n),c[1]+r*Math.sin(a0+TAU*i/n)]);
+const G={
+ signature:()=>{const p=[];for(let i=0;i<=900;i++){const t=i/900;p.push([.08+.8*t+.05*Math.cos(t*TAU*5),.52-.07*Math.sin(t*TAU*5)-.08*Math.sin(t*Math.PI)])}for(let i=0;i<=200;i++){const t=i/200;p.push([.88-.7*t,.68+.03*Math.sin(t*Math.PI)])}return p},
+ tideline:()=>{const S=[[.08,.82],[.32,.82],[.48,.52],[.72,.52],[.9,.2]];let p=[];for(let i=0;i<S.length;i++){if(i)p=p.concat(seg(S[i-1],S[i]));const a=i?Math.atan2(S[i][1]-S[i-1][1],S[i][0]-S[i-1][0])-Math.PI/2:Math.PI/2;const c=[S[i][0]+.045*Math.cos(a+Math.PI),S[i][1]+.045*Math.sin(a+Math.PI)];p=p.concat(loop(c,.045,a))}
+  for(let i=0;i<=120;i++){const t=i/120;p.push([.9-.82*t,.93+.015*Math.sin(t*TAU*6)])}return p},
+ loomwork:()=>Array.from({length:1200},(_,i)=>{const t=i/1199*TAU;return[.5+.4*Math.sin(3*t+Math.PI/2),.5+.4*Math.sin(4*t)]}),
+ fieldnote:()=>{const p=[];for(let i=0;i<=600;i++){const t=i/600,x=.05+.9*t;p.push([x,.78-.16*Math.abs(Math.sin(t*Math.PI*3.2))*(1-.4*t)-.05*Math.sin(t*TAU*7)*.3])}
+  const end=p[p.length-1],c=[.72,.28];p.push(...seg(end,[c[0]+.14,c[1]],40));for(let i=0;i<=500;i++){const t=i/500,r=.14*(1-t),a=t*TAU*3;p.push([c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)])}return p},
+ murmur:()=>{const p=[];const env=x=>Math.max(0,Math.sin(x*Math.PI))*(.35+.65*Math.abs(Math.sin(x*7.3)*Math.cos(x*2.1)));for(let i=0;i<=1400;i++){const t=i/1400;p.push([.05+.9*t,.5+.34*env(t)*Math.sin(t*TAU*26)])}return p},
+ hello:()=>{const A=[.15,.28],B=[.85,.28],C=[.85,.74],D=[.15,.74],M=[.5,.54];return[A,B,C,D,A,M,B].reduce((acc,q,i,arr)=>i?acc.concat(seg(arr[i-1],q,100)):acc,[]).concat([[.85,.28]])}
+};
+function resample(pts,n=N){const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const T=L[L.length-1],out=[];let j=1;
+ for(let k=0;k<n;k++){const d=k/(n-1)*T;while(j<L.length-1&&L[j]<d)j++;const s=(d-L[j-1])/((L[j]-L[j-1])||1);out.push([pts[j-1][0]+(pts[j][0]-pts[j-1][0])*s,pts[j-1][1]+(pts[j][1]-pts[j-1][1])*s])}return out}
+const D={};for(const k in G)D[k]=resample(G[k]());
+const INFO={signature:['A signature','one line · '+N+' points'],tideline:['Tideline','a route with four stops'],loomwork:['Loomwork','two waves, woven'],fieldnote:['Fieldnote','hills, then the sun'],murmur:['Murmur','a voice, saying “next step”'],hello:['Say hello','an envelope, one stroke']};
+const toD=(pts,S=600,m=30)=>'M'+pts.map(([x,y])=>(m+x*(S-2*m)).toFixed(1)+' '+(m+y*(S-2*m)).toFixed(1)).join('L');
+const ln=$('#ln'),nib=$('#nib');let cur=D.signature.map(p=>p.slice()),key='signature',raf=0;
+function paint(pts){ln.setAttribute('d',toD(pts));const e=pts[pts.length-1];nib.setAttribute('cx',30+e[0]*540);nib.setAttribute('cy',30+e[1]*540)}
+function morph(k){if(k===key)return;key=k;const [n,d]=INFO[k];$('#cn').textContent=n;$('#cd').textContent=d;$('#lt').textContent='A single continuous line drawing: '+n.toLowerCase()+', '+d;
+ cancelAnimationFrame(raf);const from=cur.map(p=>p.slice()),to=D[k];if(reduce){cur=to.map(p=>p.slice());paint(cur);return}
+ const t0=performance.now(),dur=820;const f=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  for(let i=0;i<N;i++){const lag=Math.min(1,Math.max(0,e*1.25-i/N*.25));cur[i][0]=from[i][0]+(to[i][0]-from[i][0])*lag;cur[i][1]=from[i][1]+(to[i][1]-from[i][1])*lag}paint(cur);if(t<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+paint(cur);
+if(!reduce){const L=ln.getTotalLength();ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L;ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset 2.2s ease';ln.style.strokeDashoffset=0;setTimeout(()=>{ln.style.transition='';ln.style.strokeDasharray='';ln.style.strokeDashoffset=''},2300)}
+let back;
+$$('#idx a').forEach(a=>{const go=()=>{clearTimeout(back);$$('#idx a').forEach(x=>x.classList.toggle('on',x===a));morph(a.dataset.d)};a.addEventListener('pointerenter',go);a.addEventListener('focus',go)});
+const idle=()=>{back=setTimeout(()=>{if(!$('#idx').contains(document.activeElement)){$$('#idx a').forEach(x=>x.classList.remove('on'));morph('signature')}},700)};
+$('#idx').addEventListener('pointerleave',idle);$('#idx').addEventListener('focusout',idle);
+const P=[['tideline','Tideline','2026 · Design system · 14 months','Wayfinding and design system for a regional transit app, from tokens to React Native.'],['loomwork','Loomwork','2025 · Creative tool · 7 months','A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.'],['fieldnote','Fieldnote','2025 · Offline-first app · 9 months','Offline-first notebook for field researchers. Two devices, no signal, no conflicts.'],['murmur','Murmur','2024 · Voice prototype · 5 months','A voice interface for kitchens, prototyped on-device for wet hands and no network.']];
+$('#proj').innerHTML=P.map(([k,n,m,d])=>`<article class="pj" id="p-${k}"><svg viewBox="0 0 600 600" aria-hidden="true"><path d="${toD(resample(G[k](),220))}"/></svg><div><h3>${n}</h3><div class="m">${m}</div><p>${d}</p></div></article>`).join('');
+</script>
+</body>
+</html>

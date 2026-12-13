@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Programme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3ea;--ink:#111;--mut:#5d5a54;--line:#d9d2c4;--pj:#ff5a36;--tk:#2f6bff;--ws:#19b37a;--so:#ffc531;--row:58px}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--tk);outline-offset:2px}
+.bw{font-family:"Bowlby One SC",Impact,sans-serif;font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 3vw;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--ink)}
+header b{font:400 22px "Bowlby One SC",sans-serif}
+header nav{display:flex;gap:18px;font-weight:700;font-size:14px;text-transform:uppercase}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.hero{max-width:1440px;margin:0 auto;padding:34px 3vw 20px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px;align-items:end}
+.hero h1{font:400 clamp(44px,7vw,112px)/.88 "Bowlby One SC",sans-serif;margin:0}
+.hero h1 span{display:inline-block;background:var(--pj);padding:0 .12em;transform:rotate(-2deg)}
+.hero p{font-size:18px;margin:0;max-width:40ch}
+.bar{max-width:1440px;margin:0 auto;padding:12px 3vw;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:10}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days button{font:400 16px "Bowlby One SC";background:none;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.days button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.flt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.flt>span{font:700 12px "Public Sans";text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+.flt button{font:700 13px "Public Sans";border:2px solid var(--ink);border-radius:999px;padding:5px 12px 5px 8px;cursor:pointer;background:#fff;color:var(--ink);display:flex;gap:6px;align-items:center}
+.flt button i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.flt button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.clock{display:flex;gap:10px;align-items:center;font:700 14px "Public Sans"}
+.clock b{font:400 22px "Bowlby One SC";min-width:70px}
+.clock button,.btn{font:700 13px "Public Sans";border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.wrap{max-width:1440px;margin:0 auto;padding:20px 3vw 0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.sched{position:relative;overflow-x:auto}
+.grid{display:grid;grid-template-columns:64px repeat(4,minmax(150px,1fr));grid-template-rows:44px repeat(18,var(--row));column-gap:8px;min-width:720px;position:relative}
+.rh{grid-row:1;font:400 15px "Bowlby One SC";align-self:end;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.tm{grid-column:1;font:700 12px "Public Sans";color:var(--mut);border-top:1px solid var(--line);padding-top:2px}
+.ses{position:relative;margin:3px 0;border:2px solid var(--ink);border-radius:12px;padding:8px 36px 8px 10px;background:var(--c);color:var(--t,#111);overflow:hidden;display:flex;flex-direction:column;gap:2px;box-shadow:3px 3px 0 var(--ink);min-height:0}
+.ses .k{font:700 10.5px "Public Sans";text-transform:uppercase;letter-spacing:.08em;opacity:.9}
+.ses h3{font:700 15px/1.2 "Public Sans";margin:0}
+.ses p{margin:0;font-size:13px;line-height:1.35}
+.ses .wh{display:none;font:700 12px "Public Sans"}
+.ses .star{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.ses .star[aria-pressed=true]{background:var(--ink);color:var(--so);border-color:var(--ink)}
+.ses.live{outline:4px solid var(--ink);outline-offset:2px}
+.ses.live::after{content:"LIVE";position:absolute;right:8px;bottom:8px;font:700 10px "Public Sans";background:var(--ink);color:#fff;padding:2px 6px;border-radius:4px}
+.ses{z-index:1}.now{position:absolute;left:64px;right:0;height:0;border-top:3px dashed #111;z-index:4;pointer-events:none}
+.now span{position:absolute;left:-64px;top:-11px;background:var(--pj);color:#111;font:700 11px "Public Sans";padding:2px 6px;border-radius:4px}
+aside{position:sticky;top:76px;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:16px;box-shadow:5px 5px 0 var(--ink)}
+aside h2{font:400 24px "Bowlby One SC";margin:0 0 4px}
+aside .c{font-size:14px;color:var(--mut);margin:0 0 10px}
+aside ol{margin:0 0 12px;padding:0;list-style:none;max-height:340px;overflow:auto}
+aside li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;align-items:center}
+aside li small{display:block;color:var(--mut);font-size:12px}
+aside li button{border:0;background:none;cursor:pointer;font-size:16px;color:var(--mut)}
+aside .acts{display:flex;gap:8px;flex-wrap:wrap}
+aside a.btn{text-decoration:none;background:var(--ink);color:#fff}
+section{max-width:1440px;margin:0 auto;padding:80px 3vw 0}
+section>h2{font:400 clamp(34px,5vw,72px)/.9 "Bowlby One SC";margin:0 0 26px}
+.spk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.spk p{font:500 clamp(20px,2vw,26px)/1.45 "Public Sans";margin:0}
+.spk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.spk li{border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;background:#fff}
+.ct{padding-bottom:80px}.ct a{font:400 clamp(26px,4.6vw,64px) "Bowlby One SC";background:var(--so);padding:6px 16px;border:3px solid var(--ink);border-radius:16px;text-decoration:none;display:inline-block;box-shadow:6px 6px 0 var(--ink);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 3vw;border-top:3px solid var(--ink);font-size:14px;font-weight:600}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr}aside{position:static}}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr}
+ .bar{position:static}
+ .days button{font-size:12.5px;padding:6px 10px;white-space:nowrap}
+ .grid{display:flex;flex-direction:column;gap:10px;min-width:0}
+ .grid .rh,.grid .tm{display:none}
+ .ses{margin:0;padding-right:44px}.ses .wh{display:block}
+ .now{display:none}
+ .spk{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#programme">Programme</a><a href="#speaker">Speaker</a><a href="#contact">Tickets</a></nav></header>
+<main>
+<div class="hero"><h1>Three days of <span>Juno</span> Arai.</h1><p>I'm a designer-engineer in Lisbon, and this is my work as a festival programme: projects on the main stage, essays as talks, skills as workshops. Star what you like and take the agenda with you.</p></div>
+<div class="bar" id="programme">
+ <div class="days" role="tablist" aria-label="Day" id="days"></div>
+ <div class="flt" id="flt"><span>Tracks</span></div>
+ <div class="clock"><span>Now</span><b id="clk">10:40</b><button type="button" id="cp" aria-pressed="false">Pause clock</button></div>
+</div>
+<div class="wrap">
+ <div class="sched" role="tabpanel" id="panel" aria-labelledby="day0"><div class="grid" id="grid"></div></div>
+ <aside aria-labelledby="agh"><h2 id="agh">My agenda</h2><p class="c" id="agc">Nothing starred yet. Use ☆ on any session.</p><ol id="ag"></ol><div class="acts"><a class="btn" id="send" href="mailto:hello@juno.example?subject=My%20agenda">Email my agenda</a><button class="btn" type="button" id="clr">Clear</button></div></aside>
+</div>
+<p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+
+<section id="speaker" aria-labelledby="sph"><h2 id="sph">The speaker</h2>
+ <div class="spk"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <ul aria-label="Skills"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div>
+</section>
+
+<section id="contact" class="ct" aria-labelledby="ch"><h2 id="ch">Get a ticket</h2><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>All sessions held in Lisbon, mostly in my head</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ROOMS=['Main stage','Studio B','Workshop room','Garden'];
+const TR={pj:{n:'Projects',c:'var(--pj)'},tk:{n:'Talks',c:'var(--tk)',t:'#fff'},ws:{n:'Workshops',c:'var(--ws)'},so:{n:'Social',c:'var(--so)'}};
+const DAYS=[
+ {n:'Day 1',s:'Work',x:[
+  ['09:00','09:30',0,'so','Doors and coffee','Pastéis on the left, outlets on the right.'],
+  ['09:30','11:00',0,'pj','Tideline: a calm timetable','Wayfinding and design system for a regional transit app, from tokens to React Native. 2026.'],
+  ['10:00','11:30',1,'pj','Loomwork, live','A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL. 2025.'],
+  ['11:00','12:30',2,'ws','Design tokens, hands-on','Bring a messy colour palette; leave with a versioned one.'],
+  ['12:30','13:30',3,'so','Lunch in the garden','Long tables, short queue.'],
+  ['13:30','15:00',0,'pj','Fieldnote: no signal, no conflicts','Offline-first notebook for field researchers. Two devices, no signal, no conflicts. 2025.'],
+  ['14:00','15:00',1,'pj','Murmur: a kitchen demo','A voice interface for kitchens, prototyped on-device for wet hands and no network. 2024.'],
+  ['15:00','16:30',2,'ws','Accessibility clinic','Bring a screen; we audit it together with a screen reader.'],
+  ['16:30','17:30',0,'tk','Tokens are an API, so version them','The keynote version of the essay. 9 min read, 45 min talk.'],
+  ['17:30','18:00',3,'so','Office hours','Ask anything about the work. Coffee is on me.']]},
+ {n:'Day 2',s:'Ideas',x:[
+  ['09:00','10:00',3,'so','Breakfast','Toast, jam and opinions.'],
+  ['10:00','11:00',0,'tk','What a transit app taught me about empty states','Why the screen with nothing on it matters most.'],
+  ['10:00','12:00',2,'ws','TypeScript for designers','Types as documentation you can run.'],
+  ['11:30','12:30',1,'tk','Offline-first without the word “sync”','Merge models explained with sticky notes.'],
+  ['12:30','13:30',3,'so','Lunch','Same garden, new tables.'],
+  ['13:30','15:30',2,'ws','Swift and React Native, side by side','One feature, two stacks, honest trade-offs.'],
+  ['14:00','15:00',0,'tk','Designing for wet hands and no network','Field notes from a kitchen prototype.'],
+  ['15:30','17:00',1,'ws','WebGL sketching','Shaders from scratch, no maths degree needed.'],
+  ['17:00','18:00',3,'so','Rooftop drinks','Sunset over the river.']]},
+ {n:'Day 3',s:'Studio',x:[
+  ['09:30','11:00',2,'ws','Offline-first sync lab','Build a conflict-free notes app in ninety minutes.'],
+  ['10:00','11:00',0,'tk','Eleven years in the gap','Between the design file and the shipped build: small teams, hard constraints.'],
+  ['11:00','12:30',1,'pj','Portfolio reviews','Bring your work; get a designer-engineer’s read.'],
+  ['12:30','13:30',3,'so','Lunch','Last one, best one.'],
+  ['13:30','15:00',0,'pj','Rebuilding Tideline in one hour','Live: from token file to running screen.'],
+  ['15:00','16:00',1,'tk','Q&A with Juno','Anything goes. Mostly.'],
+  ['16:30','18:00',3,'so','Closing party','Thanks for coming.']]}
+];
+let day=0,mins=640,running=!reduce,stars=new Set(),on=new Set(Object.keys(TR));
+const m=t=>{const [h,mm]=t.split(':').map(Number);return h*60+mm},fmt=v=>String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
+$('#days').innerHTML=DAYS.map((d,i)=>`<button type="button" role="tab" id="day${i}" aria-controls="panel" aria-selected="${i===0}" tabindex="${i?-1:0}">${d.n} · ${d.s}</button>`).join('');
+$('#flt').insertAdjacentHTML('beforeend',Object.entries(TR).map(([k,t])=>`<button type="button" data-t="${k}" aria-pressed="true" style="--c:${t.c}"><i aria-hidden="true"></i>${t.n}</button>`).join(''));
+function build(){
+ const g=$('#grid');let h=ROOMS.map((r,i)=>`<div class="rh" style="grid-column:${i+2}">${r}</div>`).join('');
+ for(let i=0;i<18;i++)h+=`<div class="tm" style="grid-row:${i+2}">${fmt(540+i*30)}</div>`;
+ DAYS[day].x.forEach((s,i)=>{const id=day+'-'+i,a=(m(s[0])-540)/30+2,b=(m(s[1])-540)/30+2,t=TR[s[3]];
+  h+=`<article class="ses" data-id="${id}" data-t="${s[3]}" data-a="${m(s[0])}" data-b="${m(s[1])}" style="grid-column:${s[2]+2};grid-row:${a}/${b};--c:${t.c};--t:${t.t||'#111'}"${on.has(s[3])?'':' hidden'}><span class="k">${t.n} · ${ROOMS[s[2]]}</span><span class="wh">${s[0]}–${s[1]}</span><h3>${s[4]}</h3>${b-a>2?`<p>${s[5]}</p>`:''}<button class="star" type="button" aria-pressed="${stars.has(id)}" aria-label="Add ${s[4].replace(/"/g,'&quot;')} to my agenda">${stars.has(id)?'★':'☆'}</button></article>`});
+ h+='<div class="now" id="now" aria-hidden="true"><span id="nowt"></span></div>';g.innerHTML=h;
+ $$('.ses .star').forEach(b=>b.onclick=()=>{const id=b.closest('.ses').dataset.id;stars.has(id)?stars.delete(id):stars.add(id);b.setAttribute('aria-pressed',stars.has(id));b.textContent=stars.has(id)?'★':'☆';agenda();$('#live').textContent=(stars.has(id)?'Added: ':'Removed: ')+b.closest('.ses').querySelector('h3').textContent});
+ tick(true);
+}
+function tick(force){
+ const n=$('#now');if(!n)return;const g=$('#grid');const rowH=parseFloat(getComputedStyle(g).gridTemplateRows.split(' ')[1])||58;
+ n.style.top=(44+(mins-540)/30*rowH)+'px';$('#nowt').textContent=fmt(mins);$('#clk').textContent=fmt(mins);
+ $$('.ses').forEach(s=>s.classList.toggle('live',mins>=+s.dataset.a&&mins<+s.dataset.b));
+}
+function agenda(){
+ const items=[];DAYS.forEach((d,di)=>d.x.forEach((s,i)=>{if(stars.has(di+'-'+i))items.push({di,s,id:di+'-'+i})}));
+ items.sort((a,b)=>a.di-b.di||m(a.s[0])-m(b.s[0]));
+ $('#agc').textContent=items.length?`${items.length} session${items.length>1?'s':''} starred.`:'Nothing starred yet. Use ☆ on any session.';
+ $('#ag').innerHTML=items.map(({di,s,id})=>`<li><span>${s[4]}<small>${DAYS[di].n} · ${s[0]}–${s[1]} · ${ROOMS[s[2]]}</small></span><button type="button" data-rm="${id}" aria-label="Remove ${s[4].replace(/"/g,'&quot;')}">✕</button></li>`).join('');
+ $$('[data-rm]').forEach(b=>b.onclick=()=>{stars.delete(b.dataset.rm);agenda();build()});
+ const body=items.map(({di,s})=>`${DAYS[di].n} ${s[0]}-${s[1]}  ${s[4]} (${ROOMS[s[2]]})`).join('\n');
+ $('#send').href='mailto:hello@juno.example?subject='+encodeURIComponent('My agenda')+'&body='+encodeURIComponent(body?'I would like to attend:\n\n'+body:'Hi Juno,');
+}
+$$('#days button').forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+3)%3,true)}}});
+function pick(i,f){day=i;$$('#days button').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(f)$('#day'+i).focus();$('#panel').setAttribute('aria-labelledby','day'+i);build()}
+$$('#flt button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;on.has(t)?on.delete(t):on.add(t);b.setAttribute('aria-pressed',on.has(t));$$('.ses').forEach(s=>s.hidden=!on.has(s.dataset.t))});
+$('#clr').onclick=()=>{stars.clear();agenda();build()};
+function setRun(r){running=r;const b=$('#cp');b.setAttribute('aria-pressed',!r);b.textContent=r?'Pause clock':'Start clock'}
+$('#cp').onclick=()=>setRun(!running);
+setInterval(()=>{if(!running)return;mins+=1;if(mins>=1080)mins=540;tick()},1000);
+setRun(running);build();agenda();addEventListener('resize',()=>tick());
+</script>
+</body>
+</html>

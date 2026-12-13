@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Viewfinder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0f10;--ink:#f2f2f0;--mut:#8b8b88;--rec:#ff3b30;--amb:#ffb000;--line:#2a2a2c}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
+.mono{font-family:"Chivo Mono",ui-monospace,monospace}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 4vw}
+header b{font:800 18px "Inter Tight";letter-spacing:-.01em}
+header nav{display:flex;gap:18px;font:500 13px "Chivo Mono",monospace;text-transform:uppercase}header nav a{text-decoration:none;color:var(--mut)}header nav a:hover{color:var(--ink)}
+.intro{max-width:1240px;margin:0 auto;padding:10px 4vw 18px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.intro h1{margin:0;font:800 clamp(34px,5vw,68px)/.95 "Inter Tight";letter-spacing:-.03em}
+.intro p{margin:0;max-width:42ch;color:var(--mut);font-size:16px}
+.cam{max-width:1240px;margin:0 auto;padding:0 4vw}
+.body{background:#1b1b1d;border-radius:22px;padding:14px;box-shadow:inset 0 1px 0 #ffffff14,0 30px 80px #000a}
+.lv{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;cursor:crosshair;touch-action:pan-y}
+.scene{position:absolute;inset:0;transition:filter .25s}
+.layer{position:absolute;transition:filter .3s}
+.bgl{inset:0;background:linear-gradient(#f6c8a0 0%,#f2a98a 34%,#7c8fb4 70%);}
+.bgl i{position:absolute;bottom:0;background:#3c3f5c;border-radius:3px 3px 0 0}
+.bgl i::after{content:"";position:absolute;left:12%;right:12%;top:10%;height:40%;background:repeating-linear-gradient(90deg,#ffd27a 0 6px,transparent 6px 14px);opacity:.55}
+.bgl .roof{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(#b4593d,#8a3c28);clip-path:polygon(0 30%,8% 0,16% 30%,24% 5%,33% 35%,42% 0,52% 28%,61% 8%,70% 34%,80% 2%,90% 30%,100% 10%,100% 100%,0 100%)}
+.sub{border-radius:10px;padding:4% 4.4%;color:#111;box-shadow:0 20px 40px #0006;display:flex;flex-direction:column;justify-content:space-between}
+.sub b{font:800 clamp(14px,2.2vw,30px)/1 "Inter Tight";letter-spacing:-.02em}
+.sub span{font:500 clamp(8px,.95vw,12px) "Chivo Mono",monospace;text-transform:uppercase;opacity:.75}
+.sub svg{width:38%;height:auto;align-self:flex-end}
+.hud{position:absolute;inset:0;pointer-events:none;font:500 12px "Chivo Mono",monospace;color:#fff;text-shadow:0 1px 3px #000a}
+.hud .tl,.hud .tr,.hud .bl,.hud .br{position:absolute;display:flex;gap:12px;align-items:center}
+.hud .tl{left:14px;top:12px}.hud .tr{right:14px;top:12px}.hud .bl{left:14px;bottom:12px}.hud .br{right:14px;bottom:12px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--rec);display:inline-block;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.brk{position:absolute;width:28px;height:28px;border:2px solid #fff;opacity:.8}
+.brk.a{left:6%;top:9%;border-right:0;border-bottom:0}.brk.b{right:6%;top:9%;border-left:0;border-bottom:0}.brk.c{left:6%;bottom:12%;border-right:0;border-top:0}.brk.d{right:6%;bottom:12%;border-left:0;border-top:0}
+.af{position:absolute;border:2px solid var(--amb);transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.af::before,.af::after{content:"";position:absolute;width:8px;height:8px;background:var(--amb);border-radius:50%}
+.af::before{left:-5px;top:-5px}.af::after{right:-5px;bottom:-5px}
+.grid3{position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(33.33% - 1px),#fff6 calc(33.33% - 1px) 33.33%,transparent 33.33% calc(66.66% - 1px),#fff6 calc(66.66% - 1px) 66.66%,transparent 66.66%),linear-gradient(transparent calc(33.33% - 1px),#fff6 calc(33.33% - 1px) 33.33%,transparent 33.33% calc(66.66% - 1px),#fff6 calc(66.66% - 1px) 66.66%,transparent 66.66%);display:none}
+.lv.g .grid3{display:block}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.on{animation:fl .45s ease-out}
+@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+.ctrl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:22px;align-items:center;padding:16px 8px 6px}
+.ctrl label{display:block;font:500 11px "Chivo Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:6px}
+.ctrl output{color:var(--ink);float:right}
+input[type=range]{width:100%;accent-color:var(--amb)}
+.keys{display:flex;gap:8px;align-items:center}
+.k{font:500 12px "Chivo Mono",monospace;text-transform:uppercase;background:#2a2a2d;color:var(--ink);border:1px solid #3a3a3e;border-radius:10px;padding:9px 12px;cursor:pointer}
+.k[aria-pressed=true]{background:var(--ink);color:#111}
+.shutter{width:62px;height:62px;border-radius:50%;border:4px solid #ddd;background:radial-gradient(circle,#fff 0 55%,#d9d9d9 56%);cursor:pointer;box-shadow:0 0 0 4px #1b1b1d,0 0 0 6px #555}
+.shutter:active{transform:scale(.94)}
+.roll{max-width:1240px;margin:40px auto 0;padding:0 4vw}
+.roll h2,.sec h2{font:800 clamp(26px,3.4vw,40px) "Inter Tight";letter-spacing:-.02em;margin:0 0 6px}
+.roll p.s{color:var(--mut);margin:0 0 16px;font-size:15px}
+.film{display:flex;gap:0;overflow-x:auto;background:#1a1410;padding:18px 0;border-radius:6px;position:relative;scroll-snap-type:x mandatory}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 10px,#e9dfcf 10px 22px,transparent 22px 32px);opacity:.55}
+.film::before{top:4px}.film::after{bottom:4px}
+.fr{flex:0 0 300px;margin:0 8px;background:#2a2018;border:1px solid #4a3a2c;padding:12px;scroll-snap-align:start;color:#f2e7d6}
+.fr .ph{aspect-ratio:16/10;border-radius:3px;margin-bottom:10px;display:flex;align-items:end;padding:10px;color:#111;font:800 22px "Inter Tight"}
+.fr .ex{font:500 11px "Chivo Mono",monospace;color:#c7b59c}
+.fr p{margin:6px 0 0;font-size:14px}
+.fr.empty{display:flex;align-items:center;justify-content:center;color:#a8957b;font:500 13px "Chivo Mono",monospace;text-align:center;min-height:200px}
+main{max-width:1100px;margin:0 auto;padding:30px 4vw}
+.sec{padding:50px 0;border-top:1px solid var(--line)}
+.wr{list-style:none;margin:16px 0 0;padding:0}
+.wr li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.wr a{text-decoration:none;font-size:19px;font-weight:500}.wr a:hover{color:var(--amb)}
+.wr span{color:var(--mut);font:400 13px "Chivo Mono",monospace;white-space:nowrap}
+.ab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;margin-top:16px}
+.ab p{margin:0;font-size:21px}
+.ab dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:400 13px "Chivo Mono",monospace;color:var(--mut)}.ab dd{margin:0;color:var(--ink)}
+.ct{padding:70px 0;text-align:center}
+.ct a{font:800 clamp(28px,5.4vw,66px)/1 "Inter Tight";letter-spacing:-.03em;text-decoration:none;word-break:break-word}.ct a:hover{color:var(--amb)}
+.ct p{color:var(--mut);margin:0 0 10px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 4vw;color:var(--mut);font:400 12px "Chivo Mono",monospace;border-top:1px solid var(--line)}
+.sr{position:absolute;left:-9999px}
+@media(max-width:760px){header nav{display:none}.ctrl{grid-template-columns:minmax(0,1fr);gap:12px}.hud{font-size:9px}.hud .bl span:nth-child(n+3){display:none}.brk{width:16px;height:16px}.fr{flex-basis:240px}.ab{grid-template-columns:minmax(0,1fr)}.keys{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.flash.on{animation:none}.af,.layer,.scene{transition:none}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Sections"><a href="#cam">Camera</a><a href="#roll">Film roll</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<div class="intro"><h1>Small details,<br>in focus.</h1><p>Designer-engineer in Lisbon. Pull focus through the scene to find a project, then press the shutter to develop it onto the film roll.</p></div>
+<section class="cam" id="cam" aria-label="Camera">
+ <div class="body">
+  <div class="lv" id="lv">
+   <div class="scene" id="scene">
+    <div class="layer bgl" data-d="9" data-i="4"><i style="left:6%;width:9%;height:46%"></i><i style="left:18%;width:6%;height:58%"></i><i style="left:30%;width:12%;height:40%"></i><i style="left:58%;width:7%;height:64%"></i><i style="left:70%;width:13%;height:44%"></i><i style="left:88%;width:8%;height:54%"></i><div class="roof"></div></div>
+    <div class="layer sub" data-d="4" data-i="1" style="right:12%;top:14%;width:18%;height:22%;background:#c9b8ff"><span>2025 · 4.0 m</span><b>Loomwork</b></div>
+    <div class="layer sub" data-d="2" data-i="2" style="left:14%;top:30%;width:22%;height:28%;background:#b9e3c6"><span>2025 · 2.0 m</span><b>Fieldnote</b><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M4 4h14v22H4zM22 4h14v22H22z" fill="none" stroke="#111" stroke-width="2"/></svg></div>
+    <div class="layer sub" data-d="1" data-i="0" style="left:48%;top:36%;width:28%;height:34%;background:#ffd44d"><span>2026 · 1.0 m</span><b>Tideline</b><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 14h36M8 14V6h10v8M24 14V4h10v10" fill="none" stroke="#111" stroke-width="2"/></svg></div>
+    <div class="layer sub" data-d=".5" data-i="3" style="left:4%;top:56%;width:34%;height:40%;background:#ff9e80"><span>2024 · 0.5 m</span><b>Murmur</b><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M20 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM11 15a9 9 0 0 0 18 0M20 24v4" fill="none" stroke="#111" stroke-width="2"/></svg></div>
+   </div>
+   <div class="grid3"></div>
+   <div class="hud" aria-hidden="true"><span class="brk a"></span><span class="brk b"></span><span class="brk c"></span><span class="brk d"></span><div class="af" id="af"></div>
+    <div class="tl"><span class="dot"></span><span>REC</span><span id="tc">00:00:00</span></div><div class="tr"><span>4K · 30P</span><span>▮▮▮▯</span></div>
+    <div class="bl"><span>f/2.0</span><span>1/60</span><span>ISO 200</span><span id="hf">⊙ 1.0 m</span></div><div class="br"><span id="hev">±0.0 EV</span></div></div>
+   <div class="flash" id="flash"></div>
+  </div>
+  <div class="ctrl">
+   <div><label for="focus">Focus distance <output id="fo">1.0 m</output></label><input id="focus" type="range" min="0" max="100" value="45" aria-describedby="fhelp"><span class="sr" id="fhelp">Also: scroll over the view, or press the bracket keys.</span></div>
+   <div><label for="ev">Exposure <output id="eo">±0.0</output></label><input id="ev" type="range" min="-20" max="20" value="0" step="1"></div>
+   <div class="keys"><button class="k" id="afb" title="Autofocus on the next subject">AF</button><button class="k" id="gridb" aria-pressed="false">Grid</button><button class="shutter" id="shut" aria-label="Shutter: photograph the subject in focus"></button></div>
+  </div>
+ </div>
+ <p class="sr" id="live" aria-live="polite"></p>
+</section>
+<section class="roll" id="roll"><h2>Film roll</h2><p class="s"><span id="cnt">0</span> of 5 frames developed · <button class="k" id="dev" style="padding:4px 10px">Develop all</button></p><div class="film" id="film" tabindex="0" aria-label="Developed frames"><div class="fr empty" id="empty">Focus on a project and press the shutter (or Space).</div></div></section>
+<main>
+<section class="sec" id="writing"><h2>Writing</h2><ul class="wr" id="wr"></ul></section>
+<section class="sec" id="about"><h2>About</h2><div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p><dl><dt>Based</dt><dd>Lisbon, UTC+0</dd><dt>Design</dt><dd>Design systems, accessibility</dd><dt>Code</dt><dd>TypeScript, Swift, React Native</dd><dt>Also</dt><dd>WebGL, offline-first sync</dd></dl></div></section>
+<section class="ct" id="contact"><p>Got something that needs a closer look?</p><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>No camera access is requested</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+ {t:'Tideline',y:'2026',c:'#ffd44d',d:'Wayfinding and design system for a regional transit app, from tokens to React Native.'},
+ {t:'Loomwork',y:'2025',c:'#c9b8ff',d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.'},
+ {t:'Fieldnote',y:'2025',c:'#b9e3c6',d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.'},
+ {t:'Murmur',y:'2024',c:'#ff9e80',d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.'},
+ {t:'Lisbon rooftops',y:'About',c:'linear-gradient(#f6c8a0,#7c8fb4)',d:'Eleven years in the gap between the design file and the shipped build. Lisbon based.'}];
+const L=$$('.layer'),lv=$('#lv');
+const toM=v=>.3*Math.pow(10/.3,v/100),toV=m=>Math.log(m/.3)/Math.log(10/.3)*100;
+let fv=+$('#focus').value,ev=0,shot=new Set();
+function inFocus(){const f=toM(fv);let best=null,bd=1e9;L.forEach(l=>{const d=Math.abs(Math.log2(+l.dataset.d/f));if(d<bd){bd=d;best=l}});return {l:best,d:bd}}
+function apply(){const f=toM(fv);L.forEach(l=>{const b=Math.min(14,Math.abs(Math.log2(+l.dataset.d/f))*4.2);l.style.filter=b<.25?'none':`blur(${b.toFixed(2)}px)`});
+ $('#scene').style.filter=`brightness(${Math.pow(2,ev/20).toFixed(3)})`;
+ $('#fo').textContent=f.toFixed(1)+' m';$('#hf').textContent='⊙ '+f.toFixed(1)+' m';
+ const e=(ev/10).toFixed(1);$('#eo').textContent=(ev>0?'+':ev<0?'':'±')+e;$('#hev').textContent=(ev>0?'+':ev<0?'':'±')+e+' EV';
+ const {l,d}=inFocus(),af=$('#af');if(d<.6&&l.dataset.i!=='4'){const r=l.getBoundingClientRect(),R=lv.getBoundingClientRect();af.style.opacity=1;af.style.left=(r.left-R.left-6)+'px';af.style.top=(r.top-R.top-6)+'px';af.style.width=(r.width+12)+'px';af.style.height=(r.height+12)+'px'}else af.style.opacity=0}
+$('#focus').addEventListener('input',e=>{fv=+e.target.value;apply()});
+$('#ev').addEventListener('input',e=>{ev=+e.target.value;apply()});
+lv.addEventListener('wheel',e=>{e.preventDefault();fv=Math.max(0,Math.min(100,fv-Math.sign(e.deltaY)*3));$('#focus').value=fv;apply()},{passive:false});
+lv.addEventListener('click',e=>{const l=e.target.closest('.layer');if(!l)return;focusTo(toV(+l.dataset.d))});
+let anim=0;function focusTo(v){cancelAnimationFrame(anim);if(reduce){fv=v;$('#focus').value=fv;apply();return}const s=fv,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/420),e2=1-Math.pow(1-k,3);fv=s+(v-s)*e2;$('#focus').value=fv;apply();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+const order=[3,0,2,1];let ai=-1;$('#afb').addEventListener('click',()=>{ai=(ai+1)%order.length;const l=L.find(x=>x.dataset.i==order[ai]);focusTo(toV(+l.dataset.d));$('#live').textContent='Focused on '+P[order[ai]].t})
+$('#gridb').addEventListener('click',e=>{const on=lv.classList.toggle('g');e.currentTarget.setAttribute('aria-pressed',on)});
+function develop(i,settings){if(shot.has(i))return false;shot.add(i);$('#empty')?.remove();const p=P[i];const fr=document.createElement('article');fr.className='fr';fr.innerHTML=`<div class="ph" style="background:${p.c}">${p.t}</div><div class="ex">#${String(shot.size).padStart(2,'0')} · ${settings}</div><p><b>${p.y}</b> · ${p.d}</p>`;$('#film').appendChild(fr);$('#cnt').textContent=shot.size;fr.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'nearest'});return true}
+function shoot(){const {l,d}=inFocus();const fl=$('#flash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
+ if(d>.6){$('#live').textContent='Out of focus. Pull focus onto a subject first.';return}
+ const i=+l.dataset.i;const ok=develop(i,`f/2.0 · 1/60 · ${toM(fv).toFixed(1)} m · ${(ev/10).toFixed(1)} EV`);$('#live').textContent=ok?P[i].t+' developed on the film roll.':P[i].t+' is already on the roll.'}
+$('#shut').addEventListener('click',shoot);
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='['){fv=Math.max(0,fv-4);$('#focus').value=fv;apply()}else if(e.key===']'){fv=Math.min(100,fv+4);$('#focus').value=fv;apply()}
+ else if(e.key===' '&&(e.target===document.body||e.target.closest('#cam'))&&!e.target.matches('button')){e.preventDefault();shoot()}});
+$('#dev').addEventListener('click',()=>{[0,1,2,3,4].forEach(i=>develop(i,'developed in batch'))});
+let t0=Date.now();if(!reduce)setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#tc').textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')},1000);
+const W=[['Tokens are an API, so version them','Nov 2026 · 9 min'],['What a transit app taught me about empty states','Sep 2026 · 6 min'],['Offline-first without the word “sync”','Jun 2026 · 12 min'],['Designing for wet hands and no network','Mar 2026 · 7 min']];
+$('#wr').innerHTML=W.map(w=>`<li><a href="#writing">${w[0]}</a><span>${w[1]}</span></li>`).join('');
+addEventListener('resize',apply);fv=toV(1);$('#focus').value=fv;apply();
+</script>
+</body>
+</html>

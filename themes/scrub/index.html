@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Scrub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101010;--ink:#f2efe8;--mut:#9a968e;--line:#2a2a2a;--acc:#ff4d2e}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.dg{font-family:"Darker Grotesque",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;gap:16px;flex-wrap:wrap}
+header b{font:900 26px/1 "Darker Grotesque";letter-spacing:-.01em}
+header nav{display:flex;gap:22px;font-size:14px}header nav a{text-decoration:none;color:var(--mut)}header nav a:hover{color:var(--ink)}
+.hero{max-width:1440px;margin:0 auto;padding:30px 4vw 0}
+.hero h1{font:900 clamp(56px,10vw,170px)/.8 "Darker Grotesque";margin:0;letter-spacing:-.02em}
+.hero h1 span{color:var(--acc)}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+.hero p{max-width:38ch;color:var(--mut);margin:0}
+.scrub{position:relative;border-radius:10px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;outline:none;background:#000;user-select:none}
+.scrub:focus-visible{box-shadow:0 0 0 3px var(--acc)}
+.scrub canvas{display:block;width:100%;height:auto}
+.scrub .tc{position:absolute;left:14px;top:12px;font:500 12px "Inter";font-variant-numeric:tabular-nums;letter-spacing:.06em;background:#000a;padding:4px 8px;border-radius:4px}
+.scrub .tc i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:0}
+.scrub .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff22}
+.scrub .bar b{position:absolute;left:0;top:0;bottom:0;background:var(--acc);width:var(--p,0%)}
+.scrub .head{position:absolute;top:0;bottom:0;width:1px;background:#fff8;left:var(--p,0%);pointer-events:none;opacity:0;transition:opacity .2s}
+.scrub:hover .head,.scrub:focus-visible .head{opacity:1}
+.scrub .hint{position:absolute;right:14px;top:12px;font:500 12px "Inter";color:#fffc;background:#000a;padding:4px 8px;border-radius:4px;transition:opacity .3s}
+.scrub.used .hint{opacity:0}
+.chap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;font:500 12px "Inter";color:var(--mut)}
+.chap button{background:none;border:0;border-top:2px solid var(--line);color:inherit;text-align:left;padding:8px 0 0;font:inherit;cursor:pointer}
+.chap button[aria-current=true]{border-color:var(--acc);color:var(--ink)}
+section{max-width:1440px;margin:0 auto;padding:100px 4vw 0}
+h2{font:900 clamp(44px,6vw,96px)/.85 "Darker Grotesque";margin:0 0 30px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
+.proj h3{font:700 clamp(32px,3vw,46px)/1 "Darker Grotesque";margin:14px 0 4px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.proj h3 small{font:500 13px "Inter";color:var(--mut)}
+.proj p{margin:0;color:#cfcbc2;max-width:52ch}
+.proj .meta{font:500 12px "Inter";letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-top:8px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list span{font-size:13px;color:var(--mut)}
+.list a{font:700 clamp(26px,2.6vw,38px)/1 "Darker Grotesque";text-decoration:none}.list a:hover{color:var(--acc)}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px}
+.ab p{font:500 clamp(26px,2.8vw,40px)/1.15 "Darker Grotesque";margin:0}
+.ab ul{list-style:none;margin:0;padding:0;columns:2;column-gap:20px}
+.ab li{padding:8px 0;border-top:1px solid var(--line);break-inside:avoid;font-size:15px}
+.ct{padding-bottom:100px}
+.ct a{font:900 clamp(40px,7vw,120px)/.9 "Darker Grotesque";text-decoration:none;overflow-wrap:anywhere}.ct a:hover{color:var(--acc)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 4vw;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+@media(max-width:860px){.grid,.ab{grid-template-columns:1fr}.list li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:520px){.chap{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ab ul{columns:1}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="hero">
+ <div class="row"><h1>Frame<br>by <span>frame.</span></h1><p>I'm Juno Arai, a designer-engineer in Lisbon. Nothing here plays on its own. Move across any frame to scrub it, or focus it and use the arrow keys.</p></div>
+ <div class="scrub" id="reel" tabindex="0" role="slider" aria-label="Showreel: scrub through all four projects" aria-valuemin="0" aria-valuemax="287" aria-valuenow="0" data-frames="288" data-k="reel">
+  <canvas width="1600" height="720" aria-hidden="true"></canvas><span class="tc"><i></i><span>00:00:00:00</span></span><span class="hint">← scrub →</span><span class="head"></span><span class="bar"><b></b></span>
+ </div>
+ <div class="chap" id="chap"><button type="button" data-c="0" aria-current="true">01 Tideline</button><button type="button" data-c="1">02 Loomwork</button><button type="button" data-c="2">03 Fieldnote</button><button type="button" data-c="3">04 Murmur</button></div>
+</div>
+
+<section id="work" aria-labelledby="wh"><h2 id="wh">Work</h2>
+ <div class="grid">
+  <article class="proj"><div class="scrub" tabindex="0" role="slider" aria-label="Scrub Tideline" aria-valuemin="0" aria-valuemax="71" aria-valuenow="0" data-frames="72" data-k="0"><canvas width="800" height="500" aria-hidden="true"></canvas><span class="tc"><i></i><span>00:00:00:00</span></span><span class="hint">← scrub →</span><span class="head"></span><span class="bar"><b></b></span></div>
+   <h3>Tideline <small>2026</small></h3><p>Wayfinding and design system for a regional transit app, from tokens to React Native.</p><div class="meta">Design system · 14 months</div></article>
+  <article class="proj"><div class="scrub" tabindex="0" role="slider" aria-label="Scrub Loomwork" aria-valuemin="0" aria-valuemax="71" aria-valuenow="0" data-frames="72" data-k="1"><canvas width="800" height="500" aria-hidden="true"></canvas><span class="tc"><i></i><span>00:00:00:00</span></span><span class="hint">← scrub →</span><span class="head"></span><span class="bar"><b></b></span></div>
+   <h3>Loomwork <small>2025</small></h3><p>A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.</p><div class="meta">Creative tool · 7 months</div></article>
+  <article class="proj"><div class="scrub" tabindex="0" role="slider" aria-label="Scrub Fieldnote" aria-valuemin="0" aria-valuemax="71" aria-valuenow="0" data-frames="72" data-k="2"><canvas width="800" height="500" aria-hidden="true"></canvas><span class="tc"><i></i><span>00:00:00:00</span></span><span class="hint">← scrub →</span><span class="head"></span><span class="bar"><b></b></span></div>
+   <h3>Fieldnote <small>2025</small></h3><p>Offline-first notebook for field researchers. Two devices, no signal, no conflicts.</p><div class="meta">Offline-first · 9 months</div></article>
+  <article class="proj"><div class="scrub" tabindex="0" role="slider" aria-label="Scrub Murmur" aria-valuemin="0" aria-valuemax="71" aria-valuenow="0" data-frames="72" data-k="3"><canvas width="800" height="500" aria-hidden="true"></canvas><span class="tc"><i></i><span>00:00:00:00</span></span><span class="hint">← scrub →</span><span class="head"></span><span class="bar"><b></b></span></div>
+   <h3>Murmur <small>2024</small></h3><p>A voice interface for kitchens, prototyped on-device for wet hands and no network.</p><div class="meta">Voice · 5 months</div></article>
+ </div>
+</section>
+
+<section id="writing" aria-labelledby="wrh"><h2 id="wrh">Writing</h2>
+ <ul class="list">
+  <li><span>Nov 2026</span><a href="#writing">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>Sep 2026</span><a href="#writing">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>Jun 2026</span><a href="#writing">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>Mar 2026</span><a href="#writing">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul>
+</section>
+
+<section id="about" aria-labelledby="ah"><h2 id="ah">About</h2>
+ <div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <ul aria-label="Skills"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div>
+</section>
+
+<section id="contact" class="ct" aria-labelledby="ch"><h2 id="ch">Cut to</h2><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>24 frames a second, when you want them</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const T=(c,txt,x,y,sz,col,wt=700,al='left')=>{c.font=`${wt} ${sz}px "Darker Grotesque",system-ui,sans-serif`;c.fillStyle=col;c.textAlign=al;c.fillText(txt,x,y)};
+const S=[
+ (c,w,h,p)=>{ // Tideline: a bus along a route
+  c.fillStyle='#0f1a2e';c.fillRect(0,0,w,h);
+  const pts=[[.08,.7],[.28,.7],[.36,.45],[.58,.45],[.66,.28],[.9,.28]].map(([x,y])=>[x*w,y*h]);
+  c.lineCap=c.lineJoin='round';c.strokeStyle='#26375a';c.lineWidth=h*.05;c.beginPath();pts.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke();
+  const L=[];let tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(d);tot+=d}
+  let d=ease(p)*tot,pos=pts[0];c.strokeStyle='#ffcc4d';c.lineWidth=h*.05;c.beginPath();c.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++){if(d>=L[i-1]){c.lineTo(...pts[i]);d-=L[i-1];pos=pts[i]}else{const t=d/L[i-1];pos=[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t];c.lineTo(...pos);break}}c.stroke();
+  const stops=[0,2,3,5];stops.forEach((s,i)=>{const q=pts[s];const lit=Math.hypot(q[0]-pos[0],q[1]-pos[1])<h*.03||ease(p)*tot>=L.slice(0,s).reduce((a,b)=>a+b,0);c.fillStyle=lit?'#ffcc4d':'#0f1a2e';c.strokeStyle=lit?'#ffcc4d':'#5d7bb0';c.lineWidth=4;c.beginPath();c.arc(q[0],q[1],h*.035,0,7);c.fill();c.stroke();T(c,['Studio','Market','Bridge','Interchange'][i],q[0],q[1]+(i%2?-h*.07:h*.11),h*.06,'#c7d3ea',700,'center')});
+  c.fillStyle='#fff';c.beginPath();c.arc(pos[0],pos[1],h*.045,0,7);c.fill();T(c,'T4',pos[0],pos[1]+h*.018,h*.05,'#0f1a2e',900,'center');
+  const mins=Math.max(0,Math.round(12*(1-p)));T(c,mins?`Interchange in ${mins} min`:'Arrived',w*.06,h*.16,h*.1,'#fff',900);
+ },
+ (c,w,h,p)=>{ // Loomwork: wire nodes, preview fills
+  c.fillStyle='#150d26';c.fillRect(0,0,w,h);
+  const N=[['Noise',.1,.25],['Time',.1,.62],['Mix',.38,.44],['Colour',.38,.8]].map(([n,x,y])=>({n,x:x*w,y:y*h}));
+  const wires=[[0,2],[1,2],[3,2]];const out={x:w*.6,y:h*.5};
+  wires.forEach(([a,b],i)=>{const t=cl(p*4-i);if(t<=0)return;const A=N[a],B=N[b];c.strokeStyle='#8f7bff';c.lineWidth=3;c.beginPath();c.moveTo(A.x+w*.12,A.y);const mx=(A.x+w*.12+B.x)/2;
+   const steps=30;for(let s=1;s<=steps*t;s++){const u=s/steps,x=(1-u)**3*(A.x+w*.12)+3*(1-u)**2*u*mx+3*(1-u)*u*u*mx+u**3*B.x,y=(1-u)**3*A.y+3*(1-u)**2*u*A.y+3*(1-u)*u*u*B.y+u**3*B.y;c.lineTo(x,y)}c.stroke()});
+  if(p>.75){c.strokeStyle='#33e0d6';c.lineWidth=3;c.beginPath();c.moveTo(N[2].x+w*.12,N[2].y);c.lineTo(N[2].x+w*.12+(out.x-N[2].x-w*.12)*cl((p-.75)*4),N[2].y);c.stroke()}
+  N.forEach(n=>{c.fillStyle='#241a3f';c.strokeStyle='#5542ff';c.lineWidth=2;c.beginPath();c.roundRect(n.x,n.y-h*.06,w*.12,h*.12,8);c.fill();c.stroke();T(c,n.n,n.x+w*.06,n.y+h*.022,h*.065,'#e8e2ff',700,'center')});
+  const px=out.x,py=h*.12,sz=Math.min(w*.34,h*.76),cells=22,cs=sz/cells,ph=p*Math.PI*4;
+  for(let i=0;i<cells;i++)for(let j=0;j<cells;j++){const v=Math.sin(i*.45+ph)+Math.sin(j*.38-ph*.7)+Math.sin((i+j)*.25+ph*.5);const k=(v+3)/6;c.fillStyle=`hsl(${250-k*90},85%,${20+k*50*Math.min(1,p*1.6+.2)}%)`;c.fillRect(px+i*cs,py+j*cs,cs+.5,cs+.5)}
+  c.strokeStyle='#fff3';c.strokeRect(px,py,sz,sz);
+ },
+ (c,w,h,p)=>{ // Fieldnote: two devices, no signal, notes merge
+  c.fillStyle='#1b261b';c.fillRect(0,0,w,h);
+  const dev=(x,label,n,col)=>{c.fillStyle='#e9e4d4';c.beginPath();c.roundRect(x,h*.14,w*.34,h*.72,16);c.fill();c.fillStyle='#2b2a26';T(c,label,x+w*.025,h*.24,h*.06,'#55524a',700);
+   for(let i=0;i<8;i++){const y=h*.3+i*h*.065;c.fillStyle='#d6d0bd';c.fillRect(x+w*.025,y,w*.29,3);if(i<n){c.fillStyle=col[i%2];c.fillRect(x+w*.025,y-h*.035,w*(.12+((i*37)%10)/60),h*.028)}}
+   [0,1,2,3].forEach(b=>{c.fillStyle='#bdb7a5';c.fillRect(x+w*.27+b*w*.012,h*.2-b*h*.012,w*.007,h*.02+b*h*.012)});T(c,'no signal',x+w*.315,h*.24,h*.045,'#a33',700,'right')};
+  const a=Math.floor(cl(p/.6)*5),b=Math.floor(cl(p/.6)*3),syncP=cl((p-.62)/.3);
+  dev(w*.06,'Tablet A',a+(syncP>=1?3:Math.floor(syncP*3)),['#4f7a3a','#7aa05a']);
+  dev(w*.6,'Tablet B',b+(syncP>=1?5:Math.floor(syncP*5)),['#c4860f','#d36a2c']);
+  if(p>.62){c.strokeStyle='#e9e4d4';c.setLineDash([8,8]);c.lineWidth=3;c.beginPath();c.moveTo(w*.42,h*.5);c.lineTo(w*.58,h*.5);c.stroke();c.setLineDash([]);T(c,syncP>=1?'merged · 0 conflicts':'meeting at base camp…',w*.5,h*.94,h*.07,'#e9e4d4',700,'center')}
+  else T(c,'offline · writing separately',w*.5,h*.94,h*.07,'#8fa58a',700,'center');
+ },
+ (c,w,h,p)=>{ // Murmur: voice waveform + recipe steps
+  c.fillStyle='#2a1410';c.fillRect(0,0,w,h);
+  const steps=['“Start the timer.”','“Next step.”','“How much salt?”','“Repeat that.”','“Done.”'],si=Math.min(4,Math.floor(p*5)),lp=p*5-si;
+  T(c,steps[si],w*.06,h*.24,h*.13,'#ffd9c2',900);
+  const reply=['Timer set: 12 minutes.','Step 4: stir for two minutes.','One teaspoon. Taste first.','Stir for two minutes.','Enjoy. Wipe your hands.'][si];
+  T(c,reply,w*.06,h*.36,h*.07,'#e0906b',700);
+  const n=48;for(let i=0;i<n;i++){const x=w*.06+i*(w*.88/n),env=Math.sin(Math.PI*cl(lp*1.4-i/n*.6+.2)),a=env*(.25+.75*Math.abs(Math.sin(i*1.7+si*3)*Math.sin(i*.43+lp*9)));const bh=Math.max(3,a*h*.34);c.fillStyle=i/n<lp?'#ff4d2e':'#5a2a20';c.beginPath();c.roundRect(x,h*.68-bh/2,w*.88/n*.6,bh,3);c.fill()}
+  T(c,`step ${si+1} / 5 · on-device · offline`,w*.06,h*.94,h*.06,'#a86a52',700);
+ }
+];
+const fmt=(f)=>{const fr=f%24,s=Math.floor(f/24);return`00:00:${String(s).padStart(2,'0')}:${String(fr).padStart(2,'0')}`};
+const reelDraw=(c,w,h,p)=>{const k=Math.min(3,Math.floor(p*4)),lp=p*4-k;S[k](c,w,h,Math.min(1,lp));T(c,['01','02','03','04'][k]+' / '+['Tideline','Loomwork','Fieldnote','Murmur'][k],w-w*.03,h*.95,h*.07,'#ffffffb0',900,'right')};
+$$('.scrub').forEach(el=>{
+ const cv=el.querySelector('canvas'),c=cv.getContext('2d'),F=+el.dataset.frames,k=el.dataset.k,draw=k==='reel'?reelDraw:S[+k];let f=0;
+ const set=n=>{f=Math.max(0,Math.min(F-1,Math.round(n)));const p=f/(F-1);c.clearRect(0,0,cv.width,cv.height);draw(c,cv.width,cv.height,p);
+  el.style.setProperty('--p',(p*100).toFixed(2)+'%');el.querySelector('.tc span').textContent=fmt(f);el.setAttribute('aria-valuenow',f);el.setAttribute('aria-valuetext',fmt(f));
+  if(k==='reel'){const ch=Math.min(3,Math.floor(p*4));$$('#chap button').forEach((b,i)=>b.setAttribute('aria-current',i===ch))}};
+ el._set=set;
+ const at=e=>{const r=el.getBoundingClientRect();return(e.clientX-r.left)/r.width*(F-1)};
+ el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||el._drag){el.classList.add('used');set(at(e))}});
+ el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){el._drag=true;el._x0=e.clientX;set(at(e))}});
+ el.addEventListener('pointerup',()=>el._drag=false);el.addEventListener('pointercancel',()=>el._drag=false);
+ el.addEventListener('keydown',e=>{const step={ArrowRight:1,ArrowLeft:-1,ArrowUp:1,ArrowDown:-1,PageUp:24,PageDown:-24}[e.key];if(step){e.preventDefault();el.classList.add('used');set(f+(e.shiftKey?step*6:step))}else if(e.key==='Home'){e.preventDefault();set(0)}else if(e.key==='End'){e.preventDefault();set(F-1)}});
+ set(k==='reel'?Math.round(F*.1):Math.round(F*.55));
+});
+$$('#chap button').forEach(b=>b.onclick=()=>{const r=$('#reel');r._set(+b.dataset.c*72+36);r.focus()});
+document.fonts&&document.fonts.ready.then(()=>$$('.scrub').forEach(el=>el._set(+el.getAttribute('aria-valuenow'))));
+</script>
+</body>
+</html>

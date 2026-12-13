@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght@0,400;0,600;0,800;1,400&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6e5;--ink:#1f1b16;--mut:#6e655a;--tom:#ff5a36;--sky:#8ecae6;--sun:#ffd166;--mint:#b8e0c8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 "Outfit",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px dashed var(--tom);outline-offset:4px}
+.hand{font-family:"Shantell Sans",cursive}
+.boil{filter:url(#boil)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;position:relative;z-index:5}
+header b{font:800 24px "Shantell Sans",cursive}
+header nav{display:flex;gap:18px;font-weight:500}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline wavy var(--tom)}
+.leash{font:600 14px "Shantell Sans",cursive;border:2.5px solid var(--ink);border-radius:14px 18px 12px 16px;background:#fff;padding:6px 12px;cursor:pointer}
+.leash[aria-pressed=true]{background:var(--ink);color:#fff}
+.hero{max-width:1180px;margin:0 auto;padding:40px 4vw 80px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font:800 clamp(44px,6.4vw,96px)/.98 "Shantell Sans",cursive;margin:0;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--tom);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;left:-4%;bottom:-.12em;width:108%;height:.4em;overflow:visible}
+.hero p{font-size:21px;max-width:34ch;margin:22px 0 0}
+.note{position:relative;background:var(--sun);padding:22px 24px;border-radius:18px 24px 14px 26px;transform:rotate(2deg);border:2.5px solid var(--ink)}
+.note p{margin:0 0 10px;font:400 19px/1.45 "Shantell Sans",cursive}
+.note small{color:#5b4a1f;font-size:14px}
+h2{font:800 clamp(34px,4.6vw,60px)/1 "Shantell Sans",cursive;margin:0 0 30px}
+section{max-width:1180px;margin:0 auto;padding:60px 4vw}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.card{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:22px 16px 26px 14px;padding:24px 24px 22px;transition:transform .2s}
+.card:nth-child(2){border-radius:16px 26px 14px 24px;transform:rotate(-.6deg)}.card:nth-child(3){transform:rotate(.5deg)}
+.card:hover,.card:focus-within{transform:translateY(-4px) rotate(-1deg)}
+.card .doodle{height:110px;margin:-6px 0 10px}
+.card h3{font:800 30px "Shantell Sans",cursive;margin:0}
+.card .k{font:600 13px "Outfit";text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.card p{margin:8px 0 0}
+.card a{position:absolute;inset:0;border-radius:inherit}
+.copy{font:400 15px "Shantell Sans",cursive;color:var(--tom);margin-top:10px!important}
+.wr{list-style:none;margin:0;padding:0}
+.wr li{display:flex;gap:18px;align-items:baseline;justify-content:space-between;padding:16px 4px;border-bottom:2.5px dotted #cbbfa9}
+.wr a{text-decoration:none;font:600 22px "Shantell Sans",cursive}.wr a:hover{color:var(--tom)}
+.wr span{color:var(--mut);font-size:15px;white-space:nowrap}
+.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.ab p{font-size:23px;line-height:1.5;margin:0}
+.sk{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.sk li{font:600 16px "Shantell Sans",cursive;border:2.5px solid var(--ink);padding:6px 12px;border-radius:12px 16px 10px 18px;background:var(--mint)}
+.sk li:nth-child(3n){background:var(--sky)}.sk li:nth-child(4n){background:var(--sun)}
+.ct{text-align:center;padding:90px 4vw 120px}
+.ct p{font:400 22px "Shantell Sans",cursive;margin:0 0 12px}
+.ct a{display:inline-block;font:800 clamp(28px,5.4vw,70px)/1.05 "Shantell Sans",cursive;text-decoration:none;background:var(--tom);color:#fff;padding:14px 26px;border:3px solid var(--ink);border-radius:26px 18px 30px 16px;box-shadow:6px 6px 0 var(--ink);word-break:break-word}
+.ct a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 4vw 120px;color:var(--mut);font-size:14px}
+#dog{position:fixed;left:0;top:0;width:118px;height:96px;z-index:50;pointer-events:auto;cursor:pointer;will-change:transform;touch-action:manipulation}
+#dog svg{width:100%;height:100%;overflow:visible}
+#dog .tail{transform-origin:24px 46px;animation:wag .5s ease-in-out infinite alternate;animation-play-state:paused}
+#dog.wag .tail{animation-play-state:running;animation-duration:.18s}
+#dog .legs path{transition:d .2s}
+@keyframes wag{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+#dog .bub{opacity:0;transition:opacity .2s}#dog.talk .bub{opacity:1}
+.heart{position:fixed;z-index:51;pointer-events:none;font:800 22px "Shantell Sans";color:var(--tom);animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-60px) scale(1.4);opacity:0}}
+.sr{position:absolute;left:-9999px}
+@media(max-width:760px){.hero,.grid,.ab{grid-template-columns:minmax(0,1fr)}header nav{display:none}.hero h1 em{white-space:normal}#dog{width:92px;height:76px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.boil{filter:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="boil"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+<header><b>Juno Arai</b><nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="leash" id="leash" aria-pressed="false" title="Keep the dog in one place">Leash: off</button></header>
+<section class="hero">
+ <div><h1>Your product won't be passed between <em>strangers<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" class="boil"><path d="M2 12 C 40 4, 80 18, 120 9 S 180 6, 198 13" stroke="#1f1b16" stroke-width="4" fill="none" stroke-linecap="round"/></svg></em>.</h1>
+ <p>I'm Juno, a designer who also builds. The person who draws your screens is the person who ships them, so nothing gets lost between a file and a build.</p></div>
+ <div class="note boil"><p>“Juno designed our wayfinding on Monday and had it running on a phone by Thursday. We didn't meet a single middleman.”</p><small>— a happy transit team, placeholder quote</small></div>
+</section>
+<section id="work"><h2 class="boil">Work I've looked after</h2><div class="grid" id="grid"></div></section>
+<section id="writing"><h2 class="boil">Things I've written down</h2><ul class="wr" id="wr"></ul></section>
+<section id="about"><h2 class="boil">About me (and the dog)</h2><div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal. The dog is drawn in code and follows you around. He's friendly.</p><ul class="sk"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div></section>
+<section class="ct" id="contact"><p>Drop me a line. I answer faster than a dog fetches.</p><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Hand-drawn in code, Lisbon</span></footer>
+<div id="dog" role="button" tabindex="0" aria-label="Pet the dog">
+<svg viewBox="0 0 120 96" class="boil" aria-hidden="true"><g id="bd" fill="#fff" stroke="#1f1b16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path class="tail" d="M24 46 C 12 40, 8 28, 14 20" fill="none"/>
+ <g class="legs"><path id="l1" d="M38 62 L36 84"/><path id="l2" d="M50 64 L50 86"/><path id="l3" d="M78 64 L80 86"/><path id="l4" d="M90 62 L94 84"/></g>
+ <path d="M22 48 C 22 34, 40 30, 60 32 C 80 32, 96 36, 96 50 C 96 64, 80 68, 60 68 C 40 68, 22 64, 22 48Z"/>
+ <g id="head"><path d="M84 40 C 82 22, 96 14, 106 20 C 116 26, 116 42, 104 46 C 96 50, 86 48, 84 40Z"/><path d="M92 18 C 86 8, 80 14, 82 26" fill="#ff5a36"/><circle cx="104" cy="30" r="2.6" fill="#1f1b16"/><path d="M112 36 l4 -1" /><path d="M106 40 q 4 3 8 0" fill="none"/></g>
+ <path d="M54 34 C 58 44, 66 44, 70 34" fill="#8ecae6"/>
+</g><g class="bub"><path d="M70 2 h40 a6 6 0 0 1 6 6 v12 a6 6 0 0 1 -6 6 h-26 l-8 8 l1 -8 h-7 a6 6 0 0 1 -6 -6 v-12 a6 6 0 0 1 6 -6z" fill="#fff" stroke="#1f1b16" stroke-width="2.5"/><text x="90" y="19" text-anchor="middle" font-family="Shantell Sans, cursive" font-size="12" font-weight="800" fill="#1f1b16" id="say">woof!</text></g></svg>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+ ['Tideline','2026 · Design system','Wayfinding and design system for a regional transit app, from tokens to React Native.','Every line has a colour. Every colour has a reason.','M10 80 H190 M20 80 V40 H80 V80 M120 80 V30 H180 V80 M30 50 h40 M130 42 h40 M130 56 h40'],
+ ['Loomwork','2025 · Creative tool','A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.','Shaders without the shouting.','M30 30 h40 v30 h-40z M130 60 h40 v30 h-40z M70 45 C 100 45, 100 75, 130 75 M90 20 c 10 -10, 20 10, 30 0'],
+ ['Fieldnote','2025 · Offline-first','Offline-first notebook for field researchers. Two devices, no signal, no conflicts.','Two notebooks. Zero arguments.','M40 20 h50 v70 h-50z M110 20 h50 v70 h-50z M50 36 h30 M50 48 h26 M120 36 h30 M120 48 h22 M92 55 h16'],
+ ['Murmur','2024 · Voice prototype','A voice interface for kitchens, prototyped on-device for wet hands and no network.','Talks back. Never asks you to wipe your hands.','M100 20 a14 14 0 0 1 14 14 v20 a14 14 0 0 1 -28 0 v-20 a14 14 0 0 1 14 -14z M76 52 a24 24 0 0 0 48 0 M100 76 v14 M40 50 q 8 -10 0 -20 M160 50 q -8 -10 0 -20']];
+$('#grid').innerHTML=P.map(p=>`<article class="card"><svg class="doodle boil" viewBox="0 0 200 100" aria-hidden="true"><path d="${p[4]}" fill="none" stroke="#1f1b16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="k">${p[1]}</span><h3>${p[0]}</h3><p>${p[2]}</p><p class="copy">${p[3]}</p><a href="#work" aria-label="${p[0]} case study"></a></article>`).join('');
+const W=[['Tokens are an API, so version them','Nov 2026 · 9 min'],['What a transit app taught me about empty states','Sep 2026 · 6 min'],['Offline-first without the word “sync”','Jun 2026 · 12 min'],['Designing for wet hands and no network','Mar 2026 · 7 min']];
+$('#wr').innerHTML=W.map(w=>`<li><a href="#writing">${w[0]}</a><span>${w[1]}</span></li>`).join('');
+// line boil
+const turb=$('#turb');let seed=1;if(!reduce)setInterval(()=>{seed=seed%5+1;turb.setAttribute('seed',seed)},140);
+// the dog
+const dog=$('#dog');let dx=innerWidth*.7,dy=innerHeight-120,tx=dx,ty=dy,face=1,still=0,leash=false,walkT=0;
+const DW=()=>dog.offsetWidth,DH=()=>dog.offsetHeight;
+function target(x,y){if(leash)return;tx=Math.max(4,Math.min(innerWidth-DW()-4,x-DW()*.5-60));ty=Math.max(4,Math.min(innerHeight-DH()-4,y+14))}
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;target(e.clientX,e.clientY)},{passive:true});
+addEventListener('pointerdown',e=>{if(e.target.closest('#dog'))return;target(e.clientX,e.clientY)},{passive:true});
+document.addEventListener('focusin',e=>{if(e.target===dog)return;const r=e.target.getBoundingClientRect();if(r.width)target(r.right+40,r.top+r.height*.5-40)});
+const legs={walk:[['M38 62 L30 84','M50 64 L58 86','M78 64 L70 86','M90 62 L100 84'],['M38 62 L44 84','M50 64 L44 86','M78 64 L86 86','M90 62 L88 84']],sit:['M38 62 L30 70 L44 72','M50 64 L46 74 L58 74','M78 64 L80 86','M90 62 L94 84'],stand:['M38 62 L36 84','M50 64 L50 86','M78 64 L80 86','M90 62 L94 84']};
+function setLegs(a){['#l1','#l2','#l3','#l4'].forEach((id,i)=>$(id).setAttribute('d',a[i]))}
+let pose='';function setPose(p){if(p===pose)return;pose=p;if(p==='sit')setLegs(legs.sit);else if(p==='stand')setLegs(legs.stand)}
+function say(t,ms=1100){$('#say').textContent=t;dog.classList.add('talk');clearTimeout(say.t);say.t=setTimeout(()=>dog.classList.remove('talk'),ms)}
+function tick(){const ddx=tx-dx,ddy=ty-dy,d=Math.hypot(ddx,ddy);
+ if(d>3){const sp=Math.min(d*.08,9);dx+=ddx/d*sp;dy+=ddy/d*sp;if(Math.abs(ddx)>2)face=ddx>0?1:-1;still=0;walkT+=sp;pose='walk';setLegs(legs.walk[Math.floor(walkT/14)%2])}
+ else{still++;if(still>50)setPose('sit');else setPose('stand')}
+ dog.style.transform=`translate(${dx}px,${dy}px)`;$('#bd').setAttribute('transform',face<0?'translate(120 0) scale(-1 1)':'');
+ const over=document.querySelector('.card:hover,.wr li:hover,.ct a:hover');dog.classList.toggle('wag',!!over||pose==='walk');
+ requestAnimationFrame(tick)}
+function pet(){dog.classList.add('wag');say(['woof!','again!','*wag*','good human'][Math.floor(Math.random()*4)]);$('#live').textContent='The dog wags its tail.';
+ const r=dog.getBoundingClientRect();if(!reduce)for(let i=0;i<3;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=(r.left+r.width*(.3+i*.2))+'px';h.style.top=(r.top)+'px';h.style.animationDelay=(i*.12)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),1400)}}
+dog.addEventListener('click',pet);dog.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet()}});
+$('#leash').addEventListener('click',e=>{leash=!leash;e.currentTarget.setAttribute('aria-pressed',leash);e.currentTarget.textContent='Leash: '+(leash?'on':'off');if(leash){tx=dx;ty=dy;say('sit.')}});
+addEventListener('resize',()=>{tx=Math.min(tx,innerWidth-DW()-4);ty=Math.min(ty,innerHeight-DH()-4)});
+dog.style.transform=`translate(${dx}px,${dy}px)`;
+if(reduce){setPose('sit');addEventListener('pointermove',()=>{dx=tx;dy=ty;dog.style.transform=`translate(${dx}px,${dy}px)`},{passive:true});document.addEventListener('focusin',()=>{dx=tx;dy=ty;dog.style.transform=`translate(${dx}px,${dy}px)`})}else{requestAnimationFrame(tick);setTimeout(()=>say('hi!'),900)}
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Route</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,300;0,400;0,600;0,800;1,400&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--ink:#17202a;--mut:#5d6873;--line:#dcdfe2;--blue:#1d6fe0;--land:#eceee8;--blk:#dde1d8;--park:#cfe3c3;--water:#b6d4e8;--pin:#e4472f}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Overpass",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mono{font-family:"Overpass Mono",ui-monospace,monospace}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 3vw;gap:16px;flex-wrap:wrap}
+header b{font:800 18px "Overpass";display:flex;align-items:center;gap:8px}
+header b i{width:22px;height:22px;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 6px #fff,0 0 0 2px var(--blue)}
+header nav{display:flex;gap:20px;font-size:15px;font-weight:600}header nav a{text-decoration:none}header nav a:hover{color:var(--blue)}
+.intro{padding:10px 3vw 18px;max-width:1440px;margin:0 auto}
+.intro h1{font:800 clamp(34px,4.6vw,64px)/1 "Overpass";margin:0;letter-spacing:-.02em}
+.intro p{color:var(--mut);margin:10px 0 0;max-width:60ch}
+.app{max-width:1440px;margin:0 auto;padding:0 3vw;display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px}
+.side{background:#fff;border-radius:16px;box-shadow:0 1px 2px #0000000f,0 10px 30px -12px #17202a33;display:flex;flex-direction:column;min-height:0;max-height:660px}
+.q{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.q label{font:600 12px "Overpass Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.q select{width:100%;font:600 15px "Overpass";padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f7f8f9;color:var(--ink)}
+.dots{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;align-items:center}
+.dots .a{width:12px;height:12px;border-radius:50%;border:3px solid var(--blue);justify-self:center}
+.dots .b{width:12px;height:12px;border-radius:50% 50% 50% 0;background:var(--pin);transform:rotate(-45deg);justify-self:center}
+.sum{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sum b{font:800 24px "Overpass"}.sum span{color:var(--mut);font-size:14px}
+.nav{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.btn{font:600 14px "Overpass";border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:#eef1f5;color:var(--ink)}
+.btn.pri{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+ol.steps{list-style:none;margin:0;padding:6px 0;overflow:auto;flex:1;min-height:120px}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;padding:10px 16px;align-items:center;border-left:4px solid transparent}
+.steps li[aria-current=step]{background:#e8f0fd;border-left-color:var(--blue)}
+.steps svg{width:26px;height:26px}
+.steps small{font:400 13px "Overpass Mono";color:var(--mut)}
+.arr{padding:14px 16px;border-top:1px solid var(--line);background:#fff8f1;border-radius:0 0 16px 16px;display:none}
+.arr.show{display:block}
+.arr h3{margin:0 0 4px;font:800 20px "Overpass"}.arr p{margin:0;font-size:15px}
+.live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.map{position:relative;border-radius:16px;overflow:hidden;background:var(--land);box-shadow:0 1px 2px #0000000f,0 10px 30px -12px #17202a33}
+.map svg{display:block;width:100%;height:auto}
+.poi{cursor:pointer;outline:none}
+.poi:focus-visible circle.ring{stroke:var(--blue);stroke-width:4}
+.poi text{font:600 15px "Overpass";paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.sl{font:400 11px "Overpass Mono";fill:#7f8a94;letter-spacing:.04em}
+#rt{fill:none;stroke:var(--blue);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+#rtc{fill:none;stroke:#0f4fae;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.hud{position:absolute;left:14px;top:14px;background:#17202a;color:#fff;border-radius:12px;padding:10px 14px;display:none;gap:12px;align-items:center;max-width:calc(100% - 28px)}
+.hud.show{display:flex}
+.hud svg{width:30px;height:30px;flex:none}
+.hud b{font:800 18px "Overpass";display:block}.hud span{font:400 13px "Overpass Mono";opacity:.8}
+section{max-width:1440px;margin:0 auto;padding:70px 3vw 0}
+section>h2{font:800 clamp(28px,3.2vw,42px)/1.05 "Overpass";margin:0 0 20px;letter-spacing:-.02em}
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pl{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 2px #0000000f;display:flex;flex-direction:column;gap:8px}
+.pl .k{font:600 12px "Overpass Mono";color:var(--mut);display:flex;gap:8px;align-items:center}
+.pl .k i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pl h3{margin:0;font:800 22px "Overpass"}.pl p{margin:0;font-size:15px;color:#3c4752;flex:1}
+.pl button{align-self:start}
+.wr{list-style:none;margin:0;padding:0;background:#fff;border-radius:14px}
+.wr li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+.wr li:last-child{border:0}
+.wr span{font:400 13px "Overpass Mono";color:var(--mut)}
+.wr a{font:600 18px "Overpass";text-decoration:none}.wr a:hover{color:var(--blue)}
+.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.ab p{font:300 clamp(20px,2vw,26px)/1.45 "Overpass";margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.ct{padding-bottom:70px}.ct a{font:800 clamp(26px,4vw,52px) "Overpass";color:var(--blue);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 3vw;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:1000px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.app{grid-template-columns:1fr}.map{order:-1}.side{max-height:none}.ab{grid-template-columns:1fr}.wr li{grid-template-columns:1fr;gap:2px}}
+@media(max-width:520px){.places{grid-template-columns:1fr}.poi text{font-size:30px;stroke-width:6px;transform:translateY(-10px)}.poi circle.ring{r:26px}.sl,.jl{display:none}}
+@media(prefers-reduced-motion:reduce){#rt{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b><i aria-hidden="true"></i>Juno Arai</b><nav aria-label="Main"><a href="#places">Places</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="intro"><h1>Every project is a destination.</h1><p>I'm Juno, a designer-engineer in Lisbon. Pick a place on the map and I'll route you there, turn by turn. Mind the river: there are only three bridges.</p></div>
+<div class="app">
+ <div class="side">
+  <div class="q">
+   <div class="dots"><span class="a" aria-hidden="true"></span><label for="from">From</label><span></span><select id="from"></select><span class="b" aria-hidden="true"></span><label for="to">To</label><span></span><select id="to"></select></div>
+  </div>
+  <div class="sum"><div><b id="eta">–</b> <span id="dist"></span></div><span id="via"></span></div>
+  <div class="nav"><button class="btn pri" id="go" type="button">Start navigation</button><button class="btn" id="next" type="button">Next turn</button><button class="btn" id="swap" type="button" aria-label="Swap start and destination">Swap ⇅</button></div>
+  <ol class="steps" id="steps" aria-label="Directions"></ol>
+  <div class="arr" id="arr" tabindex="-1"></div>
+ </div>
+ <div class="map">
+  <svg id="map" viewBox="0 0 1000 640" role="group" aria-label="City map. Places are buttons: choose one to route there."></svg>
+  <div class="hud" id="hud" aria-hidden="true"><svg viewBox="0 0 30 30" id="hudi"></svg><div><b id="hudt"></b><span id="hudd"></span></div></div>
+ </div>
+</div>
+<div class="live" aria-live="polite" id="live"></div>
+
+<section id="places" aria-labelledby="ph"><h2 id="ph">Places</h2><div class="places" id="pls"></div></section>
+
+<section id="writing" aria-labelledby="wh"><h2 id="wh">Field notes</h2>
+ <ul class="wr">
+  <li><span>Nov 2026</span><a href="#writing">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>Sep 2026</span><a href="#writing">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>Jun 2026</span><a href="#writing">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>Mar 2026</span><a href="#writing">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul>
+</section>
+
+<section id="about" aria-labelledby="ah"><h2 id="ah">About</h2>
+ <div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <div class="chips" aria-label="Skills"><span>Design systems</span><span>TypeScript</span><span>Swift</span><span>React Native</span><span>WebGL</span><span>Accessibility</span><span>Offline-first sync</span></div></div>
+</section>
+
+<section id="contact" class="ct" aria-labelledby="ch"><h2 id="ch">Get directions to me</h2><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Map is fictional. 1 block ≈ 200 m.</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=12,R=8,X0=50,Y0=46,GX=(1000-100)/(C-1),GY=(640-92)/(R-1);
+const px=i=>X0+i*GX,py=j=>Y0+j*GY;
+const ROW=['Rua dos Tokens','Rua do Grid','Rua da Linha','Rua do Ritmo','Rua do Cais','Rua da Ponte','Rua do Campo','Rua da Voz'];
+const COL=['Av. Kerning','Av. Baseline','Av. Gutter','Av. Margin','Av. Leading','Av. Tracking','Av. Glyph','Av. Pixel','Av. Vector','Av. Raster','Av. Shader','Av. Frame'];
+const BR=[3,6,10];
+const blocked=new Set();const ek=(a,b)=>a<b?a+'|'+b:b+'|'+a;const id=(i,j)=>j*C+i;
+for(let i=0;i<C;i++)if(!BR.includes(i))blocked.add(ek(id(i,4),id(i,5)));
+blocked.add(ek(id(6,1),id(6,2)));blocked.add(ek(id(5,1),id(6,1)));blocked.add(ek(id(6,1),id(7,1)));
+blocked.add(ek(id(8,3),id(9,3)));
+const P=[
+ {k:'studio',n:"Juno's studio",i:2,j:6,c:'#17202a',d:'Where the work starts. Coffee, two monitors and a good chair.',y:'Lisbon'},
+ {k:'tide',n:'Tideline',i:10,j:1,c:'#1d6fe0',d:'Wayfinding and design system for a regional transit app, from tokens to React Native.',y:'2026'},
+ {k:'loom',n:'Loomwork',i:7,j:2,c:'#8a3fd1',d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.',y:'2025'},
+ {k:'field',n:'Fieldnote',i:1,j:1,c:'#2c8a4b',d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.',y:'2025'},
+ {k:'mur',n:'Murmur',i:8,j:6,c:'#e4472f',d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.',y:'2024'}
+];
+const svg=$('#map');const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+// base map
+el('rect',{width:1000,height:640,fill:'#eceee8'});
+const gB=el('g',{});
+for(let i=0;i<C-1;i++)for(let j=0;j<R-1;j++){if(j===4)continue;const park=(j===1&&i>=5&&i<=6);el('rect',{x:px(i)+9,y:py(j)+8,width:GX-18,height:GY-16,rx:6,fill:park?'#cfe3c3':'#dde1d8'},gB)}
+el('text',{class:'jl',x:(px(5)+px(7))/2,y:(py(1)+py(2))/2+5,'text-anchor':'middle',fill:'#4f7a3a','font-family':'Overpass','font-size':14,'font-weight':600},gB).textContent='Jardim';
+const ry=(py(4)+py(5))/2;el('path',{d:`M-10 ${ry-8} C200 ${ry-34} 380 ${ry+26} 560 ${ry-6} S860 ${ry+18} 1010 ${ry-10}`,stroke:'#b6d4e8','stroke-width':GY-30,fill:'none'});
+const gR=el('g',{});
+for(let j=0;j<R;j++)for(let i=0;i<C;i++){
+ if(i<C-1&&!blocked.has(ek(id(i,j),id(i+1,j))))el('line',{x1:px(i),y1:py(j),x2:px(i+1),y2:py(j),stroke:'#fff','stroke-width':j%3===0?14:10,'stroke-linecap':'round'},gR);
+ if(j<R-1&&!blocked.has(ek(id(i,j),id(i,j+1)))){const br=j===4;el('line',{x1:px(i),y1:py(j),x2:px(i),y2:py(j+1),stroke:br?'#f3e7c8':'#fff','stroke-width':br?16:(i%4===0?14:10),'stroke-linecap':'round'},gR)}
+}
+const cone=el('g',{transform:`translate(${(px(8)+px(9))/2} ${py(3)})`});el('rect',{x:-14,y:-6,width:28,height:12,rx:3,fill:'#f2a23a'},cone);el('text',{y:4,'text-anchor':'middle','font-size':9,'font-family':'Overpass Mono',fill:'#17202a'},cone).textContent='WORKS';
+[[0,3],[2,3],[6,5]].forEach(([j,i])=>el('text',{class:'sl',x:px(i)+GX*.5,y:py(j)-10,'text-anchor':'middle'},svg).textContent=ROW[j]);
+[0,5,11].forEach(i=>{const t=el('text',{class:'sl',transform:`translate(${px(i)-8} ${py(R-1)-14}) rotate(-90)`});t.textContent=COL[i]});
+BR.forEach(i=>el('text',{class:'sl',x:px(i)+12,y:ry+4},svg).textContent='bridge');
+const rtc=el('path',{id:'rtc',d:''}),rt=el('path',{id:'rt',d:''});
+const gP=el('g',{});
+P.forEach((p,n)=>{const g=el('g',{class:'poi',tabindex:0,role:'button','aria-label':`${p.n}. Route here.`,transform:`translate(${px(p.i)} ${py(p.j)})`},gP);
+ el('circle',{class:'ring',r:16,fill:'#fff',stroke:p.c,'stroke-width':3},g);el('circle',{r:7,fill:p.c},g);
+ el('text',{class:'pl',x:0,y:-24,'text-anchor':'middle',fill:'#17202a'},g).textContent=p.n;
+ const pick=()=>{if(n===+$('#from').value)return;$('#to').value=n;plan()};
+ g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+});
+const puck=el('g',{opacity:0});el('circle',{r:13,fill:'#1d6fe055'},puck);el('circle',{r:8,fill:'#1d6fe0',stroke:'#fff','stroke-width':3},puck);const head=el('path',{d:'M0 -20 L6 -11 L-6 -11Z',fill:'#1d6fe0'},puck);
+// selects
+$('#from').innerHTML=$('#to').innerHTML=P.map((p,n)=>`<option value="${n}">${p.n}</option>`).join('');
+$('#from').value=0;$('#to').value=1;
+$('#pls').innerHTML=P.slice(1).map((p,n)=>`<article class="pl" style="--c:${p.c}"><span class="k"><i></i>${p.y} · ${ROW[p.j]}</span><h3>${p.n}</h3><p>${p.d}</p><button class="btn" type="button" data-to="${n+1}">Directions</button></article>`).join('');
+$$('[data-to]').forEach(b=>b.onclick=()=>{$('#to').value=b.dataset.to;if($('#from').value===b.dataset.to)$('#from').value=0;plan();$('.app').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+// A* with turn penalty
+const DIR=[[1,0],[0,1],[-1,0],[0,-1]];
+function astar(s,t){
+ const key=(n,d)=>n*4+d,open=[],g=new Map(),from=new Map();
+ const h=n=>Math.abs(n%C-t%C)*GX+Math.abs((n/C|0)-(t/C|0))*GY;
+ for(let d=0;d<4;d++){g.set(key(s,d),0);open.push([h(s),s,d])}
+ while(open.length){open.sort((a,b)=>a[0]-b[0]);const [,n,d]=open.shift();if(n===t){const path=[n];let k=key(n,d);while(from.has(k)){k=from.get(k);path.unshift(k>>2)}return path}
+  const i=n%C,j=n/C|0,gc=g.get(key(n,d));
+  DIR.forEach(([dx,dy],nd)=>{const ni=i+dx,nj=j+dy;if(ni<0||nj<0||ni>=C||nj>=R)return;const m=id(ni,nj);if(blocked.has(ek(n,m)))return;
+   const cost=gc+(dx?GX:GY)+(nd!==d&&n!==s?60:0);const k2=key(m,nd);if(cost<(g.get(k2)??1e9)){g.set(k2,cost);from.set(k2,key(n,d));open.push([cost+h(m),m,nd])}});
+ }return null}
+const M_PER_PX=200/GX;
+let route=[],segs=[],cur=-1,anim=null,prog=0,total=0,paused=true;
+const icon=t=>({start:'<circle cx="15" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="3"/>',left:'<path d="M20 26V14H9m0 0 5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',right:'<path d="M10 26V14h11m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',arrive:'<path d="M15 27s-8-8-8-14a8 8 0 0 1 16 0c0 6-8 14-8 14z" fill="currentColor"/><circle cx="15" cy="13" r="3" fill="#fff"/>'}[t]);
+const comp=['east','south','west','north'];
+function plan(){
+ stop();const a=P[+$('#from').value],b=P[+$('#to').value];
+ $('#arr').classList.remove('show');
+ if(a===b){$('#steps').innerHTML='<li><span></span><span>You are already here.</span><span></span></li>';rt.setAttribute('d','');rtc.setAttribute('d','');$('#eta').textContent='0 min';$('#dist').textContent='';$('#via').textContent='';return}
+ const path=astar(id(a.i,a.j),id(b.i,b.j));route=path.map(n=>[px(n%C),py(n/C|0),n]);
+ segs=[];for(let k=1;k<path.length;k++){const p0=path[k-1],p1=path[k],dx=Math.sign(p1%C-p0%C),dy=Math.sign((p1/C|0)-(p0/C|0)),d=DIR.findIndex(v=>v[0]===dx&&v[1]===dy);
+  const s=segs[segs.length-1];if(s&&s.d===d){s.to=k;s.len+=dx?GX:GY}else segs.push({d,from:k-1,to:k,len:dx?GX:GY,name:dx?ROW[p0/C|0]:COL[p0%C]})}
+ total=segs.reduce((x,s)=>x+s.len,0);const m=Math.round(total*M_PER_PX/10)*10;
+ $('#eta').textContent=Math.max(1,Math.round(m/80))+' min';$('#dist').textContent='walk · '+(m>=1000?(m/1000).toFixed(1)+' km':m+' m');
+ const bridge=path.find((n,k)=>k&&((n/C|0)===5&&(path[k-1]/C|0)===4||(n/C|0)===4&&(path[k-1]/C|0)===5));$('#via').textContent=bridge!=null?'via '+COL[bridge%C]+' bridge':'';
+ const d='M'+route.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');rt.setAttribute('d',d);rtc.setAttribute('d',d);
+ if(!reduce){const L=rt.getTotalLength();rt.style.transition='none';rt.style.strokeDasharray=L;rt.style.strokeDashoffset=L;rt.getBoundingClientRect();rt.style.transition='stroke-dashoffset .9s ease';rt.style.strokeDashoffset=0}
+ const st=$('#steps');st.innerHTML='';
+ segs.forEach((s,k)=>{let t,txt;if(k===0){t='start';txt=`Head ${comp[s.d]} on ${s.name}`}else{const turn=((s.d-segs[k-1].d+4)%4)===1?'right':'left';t=turn;txt=`Turn ${turn} onto ${s.name}`}
+  s.txt=txt;s.icon=t;st.insertAdjacentHTML('beforeend',`<li><svg viewBox="0 0 30 30" aria-hidden="true">${icon(t)}</svg><span>${txt}</span><small>${Math.round(s.len*M_PER_PX/10)*10} m</small></li>`)});
+ st.insertAdjacentHTML('beforeend',`<li><svg viewBox="0 0 30 30" aria-hidden="true" style="color:${b.c}">${icon('arrive')}</svg><span>Arrive at ${b.n}</span><small></small></li>`);
+ cur=-1;prog=0;puck.setAttribute('opacity',0);$('#hud').classList.remove('show');$('#go').textContent='Start navigation';
+ say(`Route to ${b.n}: ${$('#eta').textContent}, ${segs.length} ${segs.length>1?'legs':'leg'}.`);
+}
+function say(t){$('#live').textContent=t}
+function setStep(k){cur=k;$$('#steps li').forEach((li,n)=>li.toggleAttribute('aria-current',false));const li=$$('#steps li')[k];if(li){li.setAttribute('aria-current','step');li.scrollIntoView({block:'nearest'})}
+ const b=P[+$('#to').value];
+ if(k>=segs.length){$('#hudt').textContent='Arrived';$('#hudd').textContent=b.n;$('#hudi').innerHTML=icon('arrive');$('#hudi').style.color='#fff';arrive();return}
+ const s=segs[k];$('#hudt').textContent=s.txt;$('#hudd').textContent=Math.round(s.len*M_PER_PX/10)*10+' m';$('#hudi').innerHTML=icon(s.icon);$('#hudi').style.color='#fff';say(s.txt+', '+$('#hudd').textContent+'.');
+}
+function arrive(){const b=P[+$('#to').value];const a=$('#arr');a.innerHTML=`<h3>You've arrived: ${b.n}</h3><p>${b.d}</p>`;a.classList.add('show');stop(true);say(`Arrived at ${b.n}. ${b.d}`)}
+function posAt(dist){let acc=0;for(let k=1;k<route.length;k++){const [x0,y0]=route[k-1],[x1,y1]=route[k],L=Math.hypot(x1-x0,y1-y0);if(acc+L>=dist){const t=(dist-acc)/L;return{x:x0+(x1-x0)*t,y:y0+(y1-y0)*t,a:Math.atan2(y1-y0,x1-x0),k}}acc+=L}const e=route[route.length-1];return{x:e[0],y:e[1],a:0,k:route.length-1}}
+function segAt(dist){let acc=0;for(let k=0;k<segs.length;k++){acc+=segs[k].len;if(dist<acc-0.01)return k}return segs.length}
+function place(){const p=posAt(prog);puck.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.a*180/Math.PI+90})`);puck.setAttribute('opacity',1);const k=segAt(prog);if(k!==cur)setStep(k)}
+function tick(t0){let last=t0;const f=now=>{if(paused)return;prog=Math.min(total,prog+(now-last)/1000*140);last=now;place();if(prog<total&&!paused)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+function stop(done){paused=true;cancelAnimationFrame(anim);if(done)$('#go').textContent='Restart';else if(prog>0&&prog<total)$('#go').textContent='Resume'}
+$('#go').onclick=()=>{
+ if(!segs.length)return;
+ if(!paused){stop();say('Navigation paused.');return}
+ if(prog>=total){prog=0;$('#arr').classList.remove('show')}
+ $('#hud').classList.add('show');
+ if(reduce){place();say('Reduced motion is on, so use Next turn to step through the route.');return}
+ paused=false;$('#go').textContent='Pause';tick(performance.now());
+};
+$('#next').onclick=()=>{if(!segs.length)return;stop();$('#hud').classList.add('show');
+ if(cur>=segs.length){cur=-1;prog=0;$('#arr').classList.remove('show');place();$('#go').textContent='Resume';return}
+ let acc=0;const k=cur<0?0:cur+1;for(let n=0;n<k;n++)acc+=segs[n].len;prog=Math.min(total,acc);place();if(prog<total)$('#go').textContent='Resume'};
+$('#swap').onclick=()=>{const f=$('#from').value;$('#from').value=$('#to').value;$('#to').value=f;plan()};
+$('#from').onchange=$('#to').onchange=plan;
+plan();
+</script>
+</body>
+</html>

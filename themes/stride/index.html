@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Stride</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efe8dc;--ink:#1d2433;--mut:#5f6472;--acc:#e8573b;--line:#d6ccbb}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sy{font-family:"Syncopate",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:50}.skip:focus{top:12px}
+#walk{position:relative;height:640vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:20px 4vw;gap:16px;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud b{font:700 18px "Syncopate";letter-spacing:.08em}
+.hud nav{display:flex;gap:18px;font:400 11px "Syncopate";letter-spacing:.1em}
+.hud nav a{text-decoration:none}.hud nav a:hover{text-decoration:underline}
+.intro{position:absolute;left:4vw;top:16vh;max-width:560px;transition:opacity .4s}
+.intro h1{font:700 clamp(30px,4.8vw,64px)/1.02 "Syncopate";text-transform:uppercase;margin:0 0 14px;letter-spacing:.02em}
+.intro p{margin:0;font-size:18px;max-width:42ch}
+.intro .hint{margin-top:16px;font:400 11px "Syncopate";letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+.intro .hint i{width:22px;height:34px;border:2px solid var(--ink);border-radius:12px;position:relative}
+.intro .hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--ink);animation:wh 1.6s infinite}
+@keyframes wh{50%{transform:translateY(8px);opacity:.3}}
+.meter{position:absolute;right:4vw;top:64px;text-align:right;font:400 11px "Syncopate";letter-spacing:.12em}
+.meter b{display:block;font:700 26px "Syncopate";letter-spacing:.02em}
+.card{position:absolute;right:4vw;top:130px;width:min(400px,92vw);background:#fffdf8;border:2px solid var(--ink);border-radius:18px;padding:20px 22px;box-shadow:8px 8px 0 var(--ink);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;pointer-events:none}
+.card.on{opacity:1;transform:none;pointer-events:auto}
+.card .yr{font:400 11px "Syncopate";letter-spacing:.14em;color:var(--acc)}
+.card h2{font:700 26px/1.1 "Syncopate";text-transform:uppercase;margin:6px 0 10px}
+.card p{margin:0 0 12px}
+.card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.card li{font-size:13px;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px}
+.posts{position:absolute;left:4vw;right:4vw;bottom:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.posts span{font:400 10px "Syncopate";letter-spacing:.14em;margin-right:4px}
+.posts button,.posts a{font:600 14px "Figtree";background:#fffdf8;border:2px solid var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;color:var(--ink);text-decoration:none}
+.posts button[aria-current=true]{background:var(--ink);color:#fff}
+.prog{position:absolute;left:0;right:0;bottom:0;height:5px;background:#0000001a}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+main section{max-width:1200px;margin:0 auto;padding:96px 4vw 0}
+main h2.h{font:700 clamp(26px,3.6vw,46px)/1.05 "Syncopate";text-transform:uppercase;margin:0 0 30px}
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.idx article{border:2px solid var(--ink);border-radius:18px;padding:18px;background:#fffdf8;display:flex;flex-direction:column;gap:8px}
+.idx .yr{font:400 10px "Syncopate";letter-spacing:.14em;color:var(--acc)}
+.idx h3{font:700 18px "Syncopate";text-transform:uppercase;margin:0}
+.idx p{margin:0;font-size:15.5px}
+.idx button{margin-top:auto;align-self:flex-start;font:600 14px "Figtree";background:none;border:0;border-bottom:2px solid var(--acc);padding:0 0 2px;cursor:pointer;color:var(--ink)}
+.wr{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.wr li{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.wr li>span{font:400 11px "Syncopate";letter-spacing:.1em;color:var(--mut)}
+.wr a{font-size:22px;font-weight:500;text-decoration:none}.wr a:hover{text-decoration:underline}
+.wr li>span:last-child{text-align:right}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.ab p{font-size:clamp(20px,2.2vw,27px);line-height:1.45;margin:0}
+.ab ul{list-style:none;margin:0;padding:0}
+.ab li{padding:10px 0;border-bottom:1px solid var(--line);font-weight:500;display:flex;justify-content:space-between}
+.ab li::after{content:"→";color:var(--acc)}
+.ct{padding-bottom:100px!important}
+.ct a.big{font:700 clamp(22px,4.4vw,58px) "Syncopate";text-transform:lowercase;text-decoration:none;border-bottom:5px solid var(--acc);overflow-wrap:anywhere}
+footer{max-width:1200px;margin:0 auto;padding:20px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:2px solid var(--ink);font-size:14px}
+@media(max-width:900px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.ab{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .hud nav{display:none}
+ .intro{top:13vh;right:4vw}.intro p{font-size:16px}
+ .meter{top:20px}
+ .card{left:4vw;right:4vw;width:auto;top:92px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink)}
+ .card h2{font-size:19px}.card p{font-size:15px}
+ .posts span{display:none}.posts button,.posts a{font-size:13px;padding:4px 11px}
+ .idx{grid-template-columns:1fr}
+ .wr li{grid-template-columns:1fr;gap:4px}.wr li>span:last-child{text-align:left}.wr a{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.intro .hint i::after{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#index">Skip the walk</a>
+<div id="walk">
+ <div class="stage">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="hud"><b>Juno Arai</b><nav aria-label="Main"><a href="#index">Work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
+  <div class="intro" id="intro"><h1>Take a walk through my work.</h1><p>Designer-engineer in Lisbon. Scroll and I'll walk you past four projects; each signpost has a story.</p><div class="hint"><i aria-hidden="true"></i>Scroll to walk</div></div>
+  <div class="meter" aria-hidden="true">Steps<b id="steps">0</b><span id="km">0.00 km</span></div>
+  <aside class="card" id="card" aria-live="polite"><div class="yr" id="cyr"></div><h2 id="cti"></h2><p id="cds"></p><ul id="ctg"></ul></aside>
+  <div class="posts" aria-label="Signposts"><span>Signposts</span></div>
+  <div class="prog" aria-hidden="true"><i id="pg"></i></div>
+ </div>
+</div>
+<main>
+<section id="index" aria-labelledby="ih"><h2 class="h" id="ih">All four, without the walk</h2><div class="idx" id="idx"></div></section>
+<section id="writing" aria-labelledby="wh"><h2 class="h" id="wh">Writing</h2>
+ <ul class="wr">
+  <li><span>Nov 2026</span><a href="#writing">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>Sep 2026</span><a href="#writing">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>Jun 2026</span><a href="#writing">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>Mar 2026</span><a href="#writing">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul></section>
+<section id="about" aria-labelledby="ah"><h2 class="h" id="ah">About</h2>
+ <div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <ul aria-label="Skills"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div></section>
+<section id="contact" class="ct" aria-labelledby="chh"><h2 class="h" id="chh">Walk with me</h2><a class="big" href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Every step drawn in code, no figure files</span></footer>
+<script>
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+ {x:1000,n:'Tideline',y:'2026',d:'Wayfinding and design system for a regional transit app, from tokens to React Native.',t:['Design system','React Native','Wayfinding']},
+ {x:2100,n:'Loomwork',y:'2025',d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.',t:['WebGL','TypeScript','Tools']},
+ {x:3200,n:'Fieldnote',y:'2025',d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.',t:['Offline-first','Swift','Sync']},
+ {x:4300,n:'Murmur',y:'2024',d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.',t:['Voice','On-device','Accessibility']}
+];
+const END=5200,CYC=192;
+const walk=$('#walk'),cv=$('#cv'),cx=cv.getContext('2d');
+let W=0,H=0,k=1,dpr=1;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(2025),hills=[],trees=[],clouds=[];
+for(let i=0;i<60;i++)hills.push({x:i*220+R()*80,w:260+R()*200,h:60+R()*90});
+for(let i=0;i<120;i++)trees.push({x:i*150+R()*90,h:60+R()*70,t:R()<.35?'lamp':R()<.6?'pine':'round'});
+for(let i=0;i<30;i++)clouds.push({x:i*420+R()*200,y:.08+R()*.22,s:.6+R()*.8});
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);k=Math.max(.62,Math.min(1.15,H/880))}
+const lerp=(a,b,t)=>a+(b-a)*t,mix=(c1,c2,t)=>{const a=c1.match(/\w\w/g).map(h=>parseInt(h,16)),b=c2.match(/\w\w/g).map(h=>parseInt(h,16));return'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')+')'};
+const SKY=[['bfe0ea','f3ecdf'],['a9d3e8','f5eedf'],['f0b48e','f7dcc0'],['7d6f9c','e8a982']];
+function skyAt(p){const f=p*(SKY.length-1),i=Math.min(SKY.length-2,Math.floor(f)),t=f-i;return[mix(SKY[i][0],SKY[i+1][0],t),mix(SKY[i][1],SKY[i+1][1],t)]}
+function ik(hx,hy,fx,fy,l1,l2,dir){let dx=fx-hx,dy=fy-hy,d=Math.hypot(dx,dy);const m=(l1+l2)*.999;if(d>m){fx=hx+dx/d*m;fy=hy+dy/d*m;dx=fx-hx;dy=fy-hy;d=m}
+ const a=Math.atan2(dy,dx),b=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));const ang=a-b*dir;return{kx:hx+Math.cos(ang)*l1,ky:hy+Math.sin(ang)*l1,fx,fy}}
+function leg(t){// t in [0,1): stance first half
+ if(t<.5)return{dx:48-t*2*96,lift:0};const s=(t-.5)*2,e=s*s*(3-2*s);return{dx:-48+96*e,lift:Math.sin(Math.PI*s)*30}}
+function line(pts,w,c){cx.strokeStyle=c;cx.lineWidth=w;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)cx.lineTo(pts[i],pts[i+1]);cx.stroke()}
+function figure(X,G,x,face,moving){
+ const ph=(x/CYC)%1,s=k;cx.save();cx.translate(X,G);cx.scale(face*s,s);
+ const hipY=-(146-6*Math.cos(4*Math.PI*ph)),lean=4;
+ const sh={x:lean+6,y:hipY-90},hd={x:lean+12,y:hipY-126};
+ // shadow
+ cx.fillStyle='#0000001f';cx.beginPath();cx.ellipse(0,2,58,8,0,0,7);cx.fill();
+ const legs=[['#1a2436',(ph+.5)%1],['#2b3a57',ph]];const arms=[['#b9432b',ph],['#e8573b',(ph+.5)%1]];
+ const drawLeg=(c,t)=>{const L=leg(t);const fx=L.dx,fy=-8-L.lift;const r=ik(0,hipY,fx,fy,82,80,-1);line([0,hipY,r.kx,r.ky,r.fx,r.fy],19,c);line([r.fx-4,r.fy+3,r.fx+20,r.fy+4],12,'#141414')};
+ const drawArm=(c,t)=>{const sw=Math.sin(2*Math.PI*t)*.5;const a1=Math.PI/2-sw,ex=sh.x+Math.cos(a1)*56,ey=sh.y+Math.sin(a1)*56;const a2=a1-.35-Math.max(0,-sw)*.6;line([sh.x,sh.y,ex,ey,ex+Math.cos(a2)*52,ey+Math.sin(a2)*52],15,c);cx.fillStyle='#e9bf9a';cx.beginPath();cx.arc(ex+Math.cos(a2)*54,ey+Math.sin(a2)*54,7.5,0,7);cx.fill()};
+ drawArm(...arms[0]);drawLeg(...legs[0]);
+ line([0,hipY,sh.x,sh.y+6],38,'#e8573b');cx.fillStyle='#e8573b';cx.beginPath();cx.roundRect(-18,hipY-8,34,22,8);cx.fill();
+ drawLeg(...legs[1]);
+ // head
+ line([sh.x+2,sh.y-6,hd.x-2,hd.y+16],12,'#e9bf9a');
+ cx.fillStyle='#e9bf9a';cx.beginPath();cx.arc(hd.x,hd.y,21,0,7);cx.fill();
+ cx.fillStyle='#2a1f1a';cx.beginPath();cx.arc(hd.x-2,hd.y-3,22,Math.PI*.95,Math.PI*2.08);cx.fill();
+ cx.fillStyle='#1d2433';cx.beginPath();cx.arc(hd.x+12,hd.y+6,2.6,0,7);cx.fill();
+ drawArm(...arms[1]);
+ cx.restore();
+}
+function post(X,G,p,near){const s=k;cx.save();cx.translate(X,G);cx.scale(s,s);
+ cx.fillStyle='#7a5536';cx.fillRect(-5,-150,10,150);
+ cx.fillStyle=near?'#1d2433':'#fffdf8';cx.strokeStyle='#1d2433';cx.lineWidth=3;cx.beginPath();cx.moveTo(-80,-190);cx.lineTo(70,-190);cx.lineTo(92,-166);cx.lineTo(70,-142);cx.lineTo(-80,-142);cx.closePath();cx.fill();cx.stroke();
+ cx.fillStyle=near?'#fffdf8':'#1d2433';cx.font='700 17px Syncopate, sans-serif';cx.textBaseline='middle';cx.fillText(p.n.toUpperCase(),-70,-172);
+ cx.font='400 11px Syncopate, sans-serif';cx.fillStyle=near?'#f3a28e':'#e8573b';cx.fillText(p.y,-70,-153);cx.restore()}
+function tree(X,G,t){const s=k;cx.save();cx.translate(X,G);cx.scale(s,s);
+ if(t.t==='lamp'){cx.fillStyle='#3b4257';cx.fillRect(-3,-t.h-90,6,t.h+90);cx.beginPath();cx.arc(0,-t.h-92,9,0,7);cx.fillStyle='#f6d98b';cx.fill()}
+ else if(t.t==='pine'){cx.fillStyle='#6b4a34';cx.fillRect(-4,-30,8,30);cx.fillStyle='#4c7a5c';cx.beginPath();cx.moveTo(-34,-24);cx.lineTo(0,-t.h-60);cx.lineTo(34,-24);cx.fill()}
+ else{cx.fillStyle='#6b4a34';cx.fillRect(-4,-40,8,40);cx.fillStyle='#6f9a5c';cx.beginPath();cx.arc(0,-t.h-12,t.h*.5,0,7);cx.fill();cx.fillStyle='#5f8a4f';cx.beginPath();cx.arc(t.h*.18,-t.h-4,t.h*.36,0,7);cx.fill()}
+ cx.restore()}
+let x=0,target=0,face=1,lastDir=1,curPost=-1;
+function draw(){
+ const p=x/END,G=H*.8,X=W<700?W*.34:W*.4,[s1,s2]=skyAt(p);
+ const g=cx.createLinearGradient(0,0,0,G);g.addColorStop(0,s1);g.addColorStop(1,s2);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ // sun
+ const sy=lerp(H*.18,H*.62,p);cx.fillStyle=p>.6?'#ffcf9a':'#fff3c9';cx.beginPath();cx.arc(W*.78,sy,46*k,0,7);cx.fill();
+ cx.fillStyle='#ffffffd0';clouds.forEach(c=>{const cxp=((c.x-x*.08)%(W+600)+W+600)%(W+600)-300;const s=c.s*k;cx.beginPath();cx.ellipse(cxp,H*c.y,60*s,18*s,0,0,7);cx.ellipse(cxp+30*s,H*c.y-10*s,36*s,20*s,0,0,7);cx.fill()});
+ cx.fillStyle=mix('9fb7a8','8d7d9a',p);hills.forEach(h=>{const hx=h.x-x*.25*k;if(hx<-h.w||hx-h.w>W)return;cx.beginPath();cx.ellipse(hx,G-4,h.w*k,h.h*k*1.4,0,Math.PI,0);cx.fill()});
+ cx.fillStyle=mix('86a58c','6f6a86',p);cx.fillRect(0,G-24*k,W,24*k);
+ trees.forEach(t=>{const tx=X+(t.x-x)*.6*k;if(tx<-80||tx>W+80)return;tree(tx,G-20*k,t)});
+ cx.fillStyle='#d9c9ad';cx.fillRect(0,G,W,H-G);cx.fillStyle='#c6b291';cx.fillRect(0,G,W,6*k);
+ cx.strokeStyle='#bba582';cx.lineWidth=2;for(let i=-1;i<W/(60*k)+2;i++){const sx=((i*60*k-(x*k)%(60*k)));cx.beginPath();cx.moveTo(sx,G+18*k);cx.lineTo(sx+26*k,G+18*k);cx.stroke()}
+ // trailhead at end
+ const ex=X+(END-200-x)*k;if(ex<W+200){cx.save();cx.translate(ex,G);cx.scale(k,k);cx.fillStyle='#1d2433';cx.fillRect(-60,-120,8,120);cx.fillRect(52,-120,8,120);cx.fillRect(-70,-150,140,40);cx.fillStyle='#fffdf8';cx.font='700 13px Syncopate, sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('TRAILHEAD',0,-130);cx.restore()}
+ P.forEach((pp,i)=>{const px=X+(pp.x-x)*k;if(px<-200||px>W+200)return;post(px,G,pp,i===curPost)});
+ figure(X,G,x,face,Math.abs(target-x)>.5);
+}
+function readScroll(){const r=walk.getBoundingClientRect(),span=walk.offsetHeight-innerHeight;const p=Math.max(0,Math.min(1,-r.top/span));target=p*END}
+function update(){
+ const dx=target-x;if(Math.abs(dx)>.3){lastDir=Math.sign(dx)}
+ x=reduce?target:x+dx*.12;if(Math.abs(target-x)<.3)x=target;
+ face=lastDir;
+ $('#steps').textContent=Math.floor(x/(CYC/2));$('#km').textContent=(x/END*1.6).toFixed(2)+' km';$('#pg').style.width=(x/END*100)+'%';
+ $('#intro').style.opacity=Math.max(0,1-x/500);$('#intro').style.visibility=x>500?'hidden':'visible';
+ let c=-1;P.forEach((p,i)=>{if(Math.abs(p.x-x)<330)c=i});
+ if(c!==curPost){curPost=c;const card=$('#card');if(c<0)card.classList.remove('on');else{const p=P[c];$('#cyr').textContent='Signpost '+(c+1)+' of 4 · '+p.y;$('#cti').textContent=p.n;$('#cds').textContent=p.d;$('#ctg').innerHTML=p.t.map(t=>`<li>${t}</li>`).join('');card.classList.add('on')}
+  document.querySelectorAll('.posts button').forEach((b,i)=>b.setAttribute('aria-current',i===c))}
+ draw();
+}
+let raf=0;function loop(){update();raf=Math.abs(target-x)>.3?requestAnimationFrame(loop):0}
+function kick(){readScroll();if(!raf)raf=requestAnimationFrame(loop)}
+function jump(i){const span=walk.offsetHeight-innerHeight;const y=walk.offsetTop+P[i].x/END*span;scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+$('.posts').insertAdjacentHTML('beforeend',P.map((p,i)=>`<button type="button" data-i="${i}" aria-current="false">${p.n}</button>`).join('')+'<a href="#index">Skip the walk</a>');
+document.querySelectorAll('.posts button').forEach(b=>b.onclick=()=>jump(+b.dataset.i));
+$('#idx').innerHTML=P.map((p,i)=>`<article><span class="yr">${p.y}</span><h3>${p.n}</h3><p>${p.d}</p><button type="button" data-j="${i}">Walk to this signpost ↑</button></article>`).join('');
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>jump(+b.dataset.j));
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{size();kick();draw()});
+size();readScroll();x=target;update();
+document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

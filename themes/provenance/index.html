@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Provenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f0e8;--ink:#1f1b16;--mut:#665d52;--line:#dcd3c4;--ox:#7b2d26;--c0:#a8322c;--c1:#1f6fb8;--c2:#c4860f;--c3:#7b4bb0}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 "Karla",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:22px 5vw;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
+header b{font:500 24px "Cormorant Garamond",Georgia,serif;letter-spacing:.02em}
+header nav{display:flex;gap:22px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}header nav a{text-decoration:none}header nav a:hover{color:var(--ox)}
+.hero{max-width:1240px;margin:0 auto;padding:70px 5vw 40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px;align-items:end}
+.cat{font:500 12px "Karla";letter-spacing:.2em;text-transform:uppercase;color:var(--ox)}
+h1{font:400 clamp(48px,7vw,104px)/.95 "Cormorant Garamond",Georgia,serif;margin:14px 0 0;letter-spacing:-.01em}
+h1 i{color:var(--ox)}
+.hero p{font:400 19px/1.55 "Karla";color:var(--mut);margin:0;max-width:44ch}
+section{max-width:1240px;margin:0 auto;padding:60px 5vw 0}
+h2{font:400 clamp(34px,4.2vw,58px)/1 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 26px;max-width:62ch}
+figure{margin:0;position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 14px;padding:0;list-style:none;font-size:14px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.chart{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.rib{opacity:.32;transition:opacity .25s;cursor:pointer}
+.chart.hl .rib{opacity:.07}.chart.hl .rib.on{opacity:.78}
+.node{cursor:pointer;outline:none}
+.node rect.hit{fill:transparent}
+.node:focus-visible rect.bar{stroke:var(--ink);stroke-width:2}
+.lab{font:500 14px "Karla",sans-serif;fill:var(--ink)}
+.lab2{font:400 12.5px "Karla",sans-serif;fill:var(--mut)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13.5px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:240px;opacity:0;transition:opacity .15s;z-index:3}
+.tip.show{opacity:1}
+.tip b{font-weight:700}
+figcaption{font:italic 400 17px "Cormorant Garamond",serif;color:var(--mut);margin-top:12px}
+.recs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}
+.rec{border-top:2px solid var(--c);padding-top:16px;scroll-margin-top:20px}
+.rec .lot{font:500 12px "Karla";letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between}
+.rec h3{font:500 34px/1.05 "Cormorant Garamond",serif;margin:6px 0 6px}
+.rec>p{margin:0 0 14px;color:#3e382f}
+.rec ol{margin:0;padding:0;list-style:none;border-left:1px solid var(--line)}
+.rec li{position:relative;padding:4px 0 10px 18px;font-size:15px}
+.rec li::before{content:"";position:absolute;left:-4.5px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--paper)}
+.rec li span{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.rec.pin{background:linear-gradient(180deg,#fff9,#0000 60%)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font:500 12px "Karla";letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+tbody th{font-weight:500;white-space:nowrap}
+tbody th i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:8px}
+tfoot td,tfoot th{font-weight:700;border-bottom:0}
+.essays{list-style:none;margin:0;padding:0}
+.essays li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.essays a{font:400 26px/1.15 "Cormorant Garamond",serif;text-decoration:none}.essays a:hover{color:var(--ox)}
+.essays span{font-size:13px;color:var(--mut)}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px}
+.about p{font:400 clamp(22px,2.3vw,30px)/1.35 "Cormorant Garamond",serif;margin:0}
+.about dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;font-size:15px}
+.about dt{color:var(--mut);padding:7px 0;border-bottom:1px solid var(--line)}.about dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
+.ct{padding-bottom:80px}
+.ct a{font:400 clamp(32px,5vw,70px)/1.1 "Cormorant Garamond",serif;overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:520px){header nav{gap:14px;font-size:12.5px;flex-wrap:wrap}}
+@media(max-width:860px){.hero,.about{grid-template-columns:1fr;gap:24px}.recs{grid-template-columns:1fr}.essays li{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#flow">Provenance</a><a href="#records">Records</a><a href="#essays">Essays</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="hero">
+ <div><span class="cat">Catalogue · works 2024–2026</span><h1>Every project has a <i>provenance.</i></h1></div>
+ <p>I'm Juno Arai, a designer-engineer in Lisbon. Here is where the weeks went on four projects, phase by phase, with each one's record of research, design, build and launch.</p>
+</div>
+
+<section id="flow" aria-labelledby="fh">
+ <h2 id="fh">Where the weeks went</h2>
+ <p class="sub">Each ribbon is the weeks one project spent in one phase. Hover a ribbon, or focus a project or phase, to trace it. The same numbers are in the ledger below.</p>
+ <figure>
+  <ul class="legend" id="legend" aria-label="Projects"></ul>
+  <div class="chart" id="chart"><svg id="sk" role="img" aria-labelledby="skt"><title id="skt">Flow of 151 weeks of work from four projects into five phases.</title></svg><div class="tip" id="tip" role="status"></div></div>
+  <figcaption>Fig. 1 · 151 weeks of work, 2024–2026. Weeks are rounded.</figcaption>
+ </figure>
+</section>
+
+<section id="records" aria-labelledby="rh">
+ <h2 id="rh">Provenance records</h2>
+ <p class="sub">The chain of custody for each work, from first brief to the day it shipped.</p>
+ <div class="recs" id="recs"></div>
+</section>
+
+<section id="ledger" aria-labelledby="lh">
+ <h2 id="lh">Ledger</h2>
+ <p class="sub">Weeks by project and phase.</p>
+ <div class="tbl" tabindex="0" role="region" aria-labelledby="lh"><table id="tbl"></table></div>
+</section>
+
+<section id="essays" aria-labelledby="eh">
+ <h2 id="eh">Essays</h2>
+ <ul class="essays">
+  <li><span>Nov 2026</span><a href="#essays">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>Sep 2026</span><a href="#essays">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>Jun 2026</span><a href="#essays">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>Mar 2026</span><a href="#essays">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul>
+</section>
+
+<section id="about" aria-labelledby="ah">
+ <h2 id="ah">About the maker</h2>
+ <div class="about">
+  <p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+  <dl><dt>Based</dt><dd>Lisbon</dd><dt>Media</dt><dd>Design systems, TypeScript, Swift, React Native, WebGL</dd><dt>Practice</dt><dd>Accessibility, Offline-first sync</dd></dl>
+ </div>
+</section>
+
+<section id="contact" class="ct" aria-labelledby="ch">
+ <h2 id="ch">Enquiries</h2>
+ <p class="sub">For commissions and collaborations.</p>
+ <a href="mailto:hello@juno.example">hello@juno.example</a>
+</section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Catalogued in Lisbon</span></footer>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const PH=['Research','Design','Engineering','Testing','Launch'];
+const PR=[
+ {n:'Tideline',y:'2026',c:'var(--c0)',w:[8,18,24,6,4],d:'Wayfinding and design system for a regional transit app, from tokens to React Native.',
+  ch:[['Jan 2025','Brief from a regional transit operator'],['Feb–Mar 2025','Rider interviews at six interchanges'],['Apr–Aug 2025','Token system and wayfinding patterns'],['Sep 2025–Feb 2026','Built in React Native, iOS and Android'],['Mar 2026','Shipped to 400,000 riders']]},
+ {n:'Loomwork',y:'2025',c:'var(--c1)',w:[3,8,14,3,2],d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.',
+  ch:[['Mar 2025','Internal tool request from a motion team'],['Mar 2025','Three weeks shadowing designers'],['Apr–May 2025','Node graph and preview design'],['Jun–Sep 2025','WebGL 2 runtime in TypeScript'],['Oct 2025','Released to the team, then publicly']]},
+ {n:'Fieldnote',y:'2025',c:'var(--c2)',w:[9,7,15,6,2],d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.',
+  ch:[['Nov 2024','Grant-funded research partnership'],['Dec 2024–Jan 2025','Two field trips, no signal either time'],['Feb–Mar 2025','Notebook and merge-free editing model'],['Apr–Jul 2025','Swift app with CRDT storage'],['Sep 2025','In use on three field projects']]},
+ {n:'Murmur',y:'2024',c:'var(--c3)',w:[5,5,7,4,1],d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.',
+  ch:[['Mar 2024','Prototype brief from an appliance lab'],['Apr 2024','Cooking sessions with five households'],['May 2024','Voice grammar and feedback sounds'],['Jun–Jul 2024','On-device speech prototype'],['Aug 2024','Handed over with a test report']]}
+];
+const tot=PR.map(p=>p.w.reduce((a,b)=>a+b,0)),phT=PH.map((_,j)=>PR.reduce((a,p)=>a+p.w[j],0)),ALL=tot.reduce((a,b)=>a+b,0);
+// legend
+$('#legend').innerHTML=PR.map(p=>`<li><i style="--c:${p.c}"></i>${p.n}</li>`).join('');
+// records
+$('#recs').innerHTML=PR.map((p,i)=>`<article class="rec" id="rec-${i}" style="--c:${p.c}"><div class="lot"><span>Lot ${i+1} · ${p.y}</span><span>${tot[i]} weeks</span></div><h3>${p.n}</h3><p>${p.d}</p><ol>${p.ch.map(([d,t])=>`<li><span>${d}</span>${t}</li>`).join('')}</ol></article>`).join('');
+// table
+$('#tbl').innerHTML=`<caption class="sub" style="text-align:left;caption-side:bottom;padding-top:10px">All figures in weeks.</caption><thead><tr><th scope="col">Project</th>${PH.map(h=>`<th scope="col">${h}</th>`).join('')}<th scope="col">Total</th></tr></thead><tbody>${PR.map((p,i)=>`<tr><th scope="row"><i style="--c:${p.c}"></i>${p.n}</th>${p.w.map(v=>`<td>${v}</td>`).join('')}<td>${tot[i]}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">All projects</th>${phT.map(v=>`<td>${v}</td>`).join('')}<td>${ALL}</td></tr></tfoot>`;
+// sankey
+const svg=$('#sk'),chart=$('#chart'),tip=$('#tip');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+let pinned=null;
+function render(){
+ const W=Math.max(320,chart.clientWidth),small=W<620,H=small?470:540,gap=small?14:20,nw=small?10:14;
+ const L=small?86:150,R=small?100:160,x0=L,x1=W-R;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.querySelectorAll(':not(title)').forEach(n=>n.remove());
+ const k=Math.min((H-gap*(PR.length-1))/ALL,(H-gap*(PH.length-1))/ALL);
+ const lh=ALL*k+gap*(PR.length-1),rh=ALL*k+gap*(PH.length-1);
+ let y=(H-lh)/2;const pn=PR.map((p,i)=>{const n={y,h:tot[i]*k};y+=n.h+gap;return n});
+ y=(H-rh)/2;const fn=PH.map((_,j)=>{const n={y,h:phT[j]*k};y+=n.h+gap;return n});
+ const gR=el('g',{},svg),gN=el('g',{},svg);
+ const po=pn.map(n=>n.y),fo=fn.map(n=>n.y);
+ PR.forEach((p,i)=>p.w.forEach((v,j)=>{
+  const h=v*k,ya=po[i],yb=fo[j];po[i]+=h;fo[j]+=h;const xm=(x0+nw+x1)/2;
+  const r=el('path',{class:'rib',d:`M${x0+nw} ${ya}C${xm} ${ya} ${xm} ${yb} ${x1} ${yb}L${x1} ${yb+h}C${xm} ${yb+h} ${xm} ${ya+h} ${x0+nw} ${ya+h}Z`,fill:getComputedStyle(document.body).getPropertyValue('--c'+i).trim()},gR);
+  r.dataset.p=i;r.dataset.f=j;
+  r.addEventListener('pointermove',e=>show([r],`<b>${p.n} → ${PH[j]}</b><br>${v} weeks · ${Math.round(v/tot[i]*100)}% of ${p.n}`,e));
+  r.addEventListener('pointerleave',clear);
+  r.addEventListener('click',()=>pin('p',i));
+ }));
+ const node=(n,x,col,label,sub,type,i,side)=>{
+  const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':`${label}, ${sub}. Highlight its flows.`},gN);
+  el('rect',{class:'bar',x,y:n.y,width:nw,height:Math.max(2,n.h),rx:2,fill:col},g);
+  el('rect',{class:'hit',x:side<0?x-L+6:x,y:n.y-4,width:(side<0?L-6:R-4)+nw,height:n.h+8},g);
+  const tx=side<0?x-10:x+nw+10,anc=side<0?'end':'start',cy=n.y+n.h/2;
+  el('text',{class:'lab',x:tx,y:cy-2,'text-anchor':anc},g).textContent=label;
+  el('text',{class:'lab2',x:tx,y:cy+15,'text-anchor':anc},g).textContent=sub;
+  const go=()=>{const rs=[...svg.querySelectorAll(`.rib[data-${type}="${i}"]`)];const b=n.y+n.h/2;show(rs,type==='p'?`<b>${label}</b><br>${PH.map((h,j)=>`${h} ${PR[i].w[j]}`).join(' · ')} weeks`:`<b>${label}</b><br>${PR.map(p=>`${p.n} ${p.w[i]}`).join(' · ')} weeks`,null,side<0?x+nw+12:x-12,b,side>0)};
+  g.addEventListener('pointerenter',go);g.addEventListener('pointerleave',clear);
+  g.addEventListener('focus',go);g.addEventListener('blur',clear);
+  g.addEventListener('click',()=>pin(type,i));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pin(type,i)}});
+ };
+ pn.forEach((n,i)=>node(n,x0,getComputedStyle(document.body).getPropertyValue('--c'+i).trim(),PR[i].n,tot[i]+' wks','p',i,-1));
+ fn.forEach((n,j)=>node(n,x1,'#1f1b16',PH[j],phT[j]+' wks','f',j,1));
+ if(pinned)applyPin();
+}
+function show(rs,html,e,x,y,left){
+ chart.classList.add('hl');svg.querySelectorAll('.rib.on').forEach(r=>r.classList.remove('on'));rs.forEach(r=>r.classList.add('on'));
+ tip.innerHTML=html;tip.classList.add('show');
+ const cb=chart.getBoundingClientRect(),sb=svg.getBoundingClientRect(),sc=sb.width/svg.viewBox.baseVal.width;
+ let px,py;if(e){px=e.clientX-cb.left+14;py=e.clientY-cb.top+14}else{px=x*sc+(sb.left-cb.left);py=y*sc+(sb.top-cb.top)-20;if(left)px-=tip.offsetWidth}
+ px=Math.max(0,Math.min(px,cb.width-tip.offsetWidth));tip.style.left=px+'px';tip.style.top=py+'px';
+}
+function clear(){tip.classList.remove('show');if(pinned)applyPin();else{chart.classList.remove('hl');svg.querySelectorAll('.rib.on').forEach(r=>r.classList.remove('on'))}}
+function applyPin(){chart.classList.add('hl');svg.querySelectorAll('.rib').forEach(r=>r.classList.toggle('on',r.dataset[pinned[0]]==pinned[1]))}
+function pin(t,i){
+ pinned=(pinned&&pinned[0]===t&&pinned[1]==i)?null:[t,i];
+ document.querySelectorAll('.rec').forEach(r=>r.classList.remove('pin'));
+ if(pinned&&t==='p')$('#rec-'+i).classList.add('pin');
+ if(pinned)applyPin();else clear();
+}
+render();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,120)});
+document.fonts&&document.fonts.ready.then(render);
+</script>
+</body>
+</html>

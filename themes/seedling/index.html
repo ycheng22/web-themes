@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Seedling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0e4;--ink:#1f2a17;--mut:#6d7360;--line:#d9d5c2;--leaf:#3f8a36;--soil:#3b2a1d;--husk:#e5c84f;--acc:#d9682b}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 "Newsreader",Georgia,serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+h1,h2,h3,.g{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 3vw;font:600 14px "Bricolage Grotesque",sans-serif}
+header b{font-weight:800;font-size:18px}header nav{display:flex;gap:18px}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline}
+.grow{height:560vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden}
+.field{position:relative;overflow:hidden;background:linear-gradient(var(--sky1,#dfe9d6),var(--sky2,#f3f0e4))}
+.field svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{display:flex;flex-direction:column;justify-content:center;padding:90px 5vw 40px 4vw}
+.kick{font:700 12px "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+.panel h2{font-size:clamp(34px,4.6vw,66px);line-height:.98;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.panel p{margin:0 0 14px;max-width:40ch}
+.panel .meta{color:var(--mut);font-size:15px;font-style:italic}
+.tx{transition:opacity .35s,transform .35s}.tx.out{opacity:0;transform:translateY(10px)}
+.gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;max-width:520px}
+.gauges div{border-top:2px solid var(--ink);padding-top:6px}
+.gauges b{display:block;font:800 26px "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.gauges span{font:600 11px "Bricolage Grotesque",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px;list-style:none;padding:0}
+.steps button{font:600 13px "Bricolage Grotesque",sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer}
+.steps button[aria-current=step]{background:var(--ink);color:var(--bg)}
+.bar{position:absolute;left:0;bottom:0;height:5px;background:var(--leaf);width:0}
+main{max-width:1120px;margin:0 auto;padding:40px 5vw 0}
+.sec{padding:70px 0 10px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px;border-top:1px solid var(--line)}
+.sec h3{margin:0;font-size:26px;font-weight:800}
+.sec h3 small{display:block;font:italic 400 15px "Newsreader",serif;color:var(--mut);margin-top:4px}
+.notes{list-style:none;margin:0;padding:0}
+.notes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.notes a{text-decoration:none;font-size:21px}.notes a:hover{color:var(--acc)}
+.notes span{color:var(--mut);font-size:15px;white-space:nowrap}
+.about p{font-size:23px;line-height:1.45;margin:0 0 20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{font:600 14px "Bricolage Grotesque",sans-serif;background:#e3ead5;padding:6px 12px;border-radius:6px}
+.ct{text-align:left;padding:90px 0 70px}
+.ct p{color:var(--mut);margin:0 0 8px}
+.ct a{font:800 clamp(30px,6vw,76px)/1 "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--leaf);word-break:break-word}
+.ct a:hover{color:var(--acc)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 5vw;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:820px){
+ .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:52vh 48vh}
+ .panel{padding:16px 6vw 20px;justify-content:flex-start}
+ .panel h2{font-size:clamp(26px,8vw,36px);margin-bottom:8px}.panel p{font-size:16px;margin-bottom:8px}.panel .meta{display:none}
+ .gauges{margin-top:8px;gap:6px}.gauges b{font-size:18px}.gauges span{font-size:9px}
+ .steps{margin-top:10px}.steps button{font-size:11px;padding:5px 9px}
+ header nav{display:none}
+ .sec{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media(prefers-reduced-motion:reduce){.tx{transition:none}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Sections"><a href="#grow">Work</a><a href="#writing">Field notes</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<h1 style="position:absolute;left:-9999px">Juno Arai, designer-engineer. Work told as one growing season.</h1>
+<section class="grow" id="grow" aria-label="A growing season, one stage per project">
+ <div class="stage">
+  <div class="field" aria-hidden="true">
+   <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet" id="svg" style="overflow:visible">
+    <circle id="sun" cx="330" cy="120" r="34" fill="#f6c453"/>
+    <g fill="#c9d6a8" opacity=".7"><path d="M-620 380 Q -400 330 -200 360 T 60 340 T 300 350 T 620 340 T 1020 360 V380 H-620Z"/></g>
+    <g id="rows" fill="#7aa35a" opacity=".55"></g>
+    <rect x="-620" y="378" width="1640" height="900" fill="#3b2a1d"/>
+    <g id="soilDots" fill="#5a4330"></g>
+    <path d="M-620 380 H1020" stroke="#2b1e14" stroke-width="3"/>
+    <g id="roots" fill="none" stroke="#e8dcc0" stroke-linecap="round"></g>
+    <ellipse id="seed" cx="200" cy="402" rx="9" ry="6" fill="#e5c84f" stroke="#2b1e14" stroke-width="1.5"/>
+    <path id="stalk" fill="none" stroke="#3f8a36" stroke-width="8" stroke-linecap="round"/>
+    <g id="leaves"></g>
+    <g id="ear" opacity="0"><ellipse cx="0" cy="0" rx="11" ry="34" fill="#f0d36a" stroke="#2b1e14" stroke-width="1.5"/><path d="M-11 -6 Q -18 20 0 38 Q 16 20 11 -6 Q 6 30 0 34 Q -6 30 -11 -6Z" fill="#6fae4a" stroke="#2b1e14" stroke-width="1.3" id="husk"/><path d="M0 -34 q -6 -16 -16 -20 M0 -34 q 2 -18 -4 -26 M0 -34 q 8 -14 14 -16" stroke="#b5652b" fill="none" stroke-width="1.5"/></g>
+    <g id="tassel" opacity="0" stroke="#c99a3a" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M0 0 q -14 -24 -30 -30"/><path d="M0 0 q -4 -30 -10 -44"/><path d="M0 0 q 8 -28 4 -48"/><path d="M0 0 q 16 -22 30 -26"/></g>
+   </svg>
+   <div class="bar" id="bar"></div>
+  </div>
+  <div class="panel">
+   <div class="tx" id="tx"><p class="kick" id="kk"></p><h2 id="hh"></h2><p id="pp"></p><p class="meta" id="mm"></p></div>
+   <div class="gauges" aria-live="off"><div><b id="gD">0</b><span>Day</span></div><div><b id="gH">0</b><span>Height cm</span></div><div><b id="gR">0</b><span>Roots cm</span></div><div><b id="gL">0</b><span>Leaves</span></div></div>
+   <ul class="steps" id="steps" aria-label="Jump to a stage"></ul>
+  </div>
+ </div>
+</section>
+<main>
+<section class="sec" id="writing"><h3>Field notes<small>Essays from the season</small></h3><ul class="notes" id="notes"></ul></section>
+<section class="sec about" id="about"><h3>About<small>Lisbon · UTC+0</small></h3><div><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p><ul class="tags"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div></section>
+<section class="ct" id="contact"><p>Planting next season's projects now.</p><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Grown in Lisbon</span></footer>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S=[
+ {k:'Day 0 · The seed',h:'Juno Arai grows products.',p:'Designer and engineer in Lisbon. Every project here started as a seed of research and ended as something people use. Scroll to grow the season.',m:'Eleven years, one pair of hands from first token to production build.'},
+ {k:'Germination · Research',h:'Fieldnote',p:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.',m:'2025 · Roots first: six weeks with ecologists before a single screen.'},
+ {k:'Vegetative · Crossing ideas',h:'Loomwork',p:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.',m:'2025 · Forty prototypes crossed into one tool.'},
+ {k:'Flowering · Field testing',h:'Murmur',p:'A voice interface for kitchens, prototyped on-device for wet hands and no network.',m:'2024 · Tested in twelve kitchens, flour and all.'},
+ {k:'Harvest · Shipped',h:'Tideline',p:'Wayfinding and design system for a regional transit app, from tokens to React Native.',m:'2026 · In the hands of riders every morning.'}];
+const steps=$('#steps');S.forEach((s,i)=>{const li=document.createElement('li');li.innerHTML=`<button data-i="${i}">${i?s.h:'Seed'}</button>`;steps.appendChild(li)});
+// scenery
+const rows=$('#rows');for(let i=0;i<50;i++){const x=i*32-620;const p=document.createElementNS(NS,'path');p.setAttribute('d',`M${x} 380 q 4 -${18+i%3*6} 8 0 q 4 -${14+i%4*5} 8 0`);rows.appendChild(p)}
+const sd=$('#soilDots');for(let i=0;i<360;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',(i*97)%1640-620);c.setAttribute('cy',388+(i*53)%400);c.setAttribute('r',1+(i%3)*.8);sd.appendChild(c)}
+const roots=$('#roots'),RP=['M200 404 q -10 40 -40 70 t -50 70','M200 404 q 6 50 30 90 t 30 80','M200 404 q -30 20 -70 30 t -60 40','M200 404 q 30 16 70 24 t 70 46','M200 404 q -2 60 -8 120 t 4 70','M200 404 q -16 30 -16 60 t -24 50'];
+const rEls=RP.map((d,i)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('stroke-width',3-i*.3);roots.appendChild(p);const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return [p,L]});
+const leaves=$('#leaves'),LV=[];for(let i=0;i<10;i++){const g=document.createElementNS(NS,'g');const p=document.createElementNS(NS,'path');p.setAttribute('d','M0 0 C 40 -26 110 -30 160 4 C 108 -6 44 4 0 6 Z');p.setAttribute('fill',i%2?'#4f9a3f':'#5aa848');p.setAttribute('stroke','#24461d');p.setAttribute('stroke-width','1.3');g.appendChild(p);leaves.appendChild(g);LV.push({g,at:.12+i*.085,side:i%2?-1:1,y:0})}
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-t,3);
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+let cur=-1;
+function stageText(i){if(i===cur)return;cur=i;const tx=$('#tx');const put=()=>{const s=S[i];$('#kk').textContent=s.k;$('#hh').textContent=s.h;$('#pp').textContent=s.p;$('#mm').textContent=s.m;tx.classList.remove('out')};
+ if(reduce){put()}else{tx.classList.add('out');setTimeout(put,180)}
+ steps.querySelectorAll('button').forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+function draw(p){
+ // roots
+ rEls.forEach(([el,L],i)=>{el.style.strokeDashoffset=L*(1-clamp((p-.04-i*.02)/.5))});
+ const H=280*ease(clamp((p-.1)/.72)),top=380-H;
+ $('#seed').setAttribute('opacity',String(1-clamp((p-.08)/.1)));
+ $('#stalk').setAttribute('d',H<1?'M200 380 L200 380':`M200 380 C 196 ${380-H*.35} 206 ${380-H*.7} 200 ${top}`);
+ $('#stalk').setAttribute('stroke-width',String(3+6*clamp(p/.6)));
+ let n=0;LV.forEach((l,i)=>{const ah=30+i*25;const k=clamp((H-ah)/60);const y=380-ah;l.g.setAttribute('transform',`translate(200 ${y}) scale(${l.side*k*(.82-i*.03)} ${k*(.82-i*.03)}) rotate(${-8-i*1.5})`);if(k>.5)n++;
+  l.g.firstChild.setAttribute('fill',p>.9?(i%2?'#9a9a45':'#b7a84b'):(i%2?'#4f9a3f':'#5aa848'))});
+ const e=clamp((p-.7)/.12),t=clamp((p-.62)/.1);
+ $('#ear').setAttribute('opacity',e);$('#ear').setAttribute('transform',`translate(${214} ${380-H*.55}) rotate(20) scale(${.4+.6*e})`);
+ $('#husk').setAttribute('fill',p>.9?'#d8c26a':'#6fae4a');
+ $('#tassel').setAttribute('opacity',t);$('#tassel').setAttribute('transform',`translate(200 ${top}) scale(${t})`);
+ const sky1=mix([223,233,214],[244,214,160],clamp((p-.5)/.5)),sky2=mix([243,240,228],[250,236,200],clamp((p-.5)/.5));
+ const f=$('.field');f.style.setProperty('--sky1',`rgb(${sky1})`);f.style.setProperty('--sky2',`rgb(${sky2})`);
+ const a=Math.PI*(1-p);$('#sun').setAttribute('cx',200+170*Math.cos(a));$('#sun').setAttribute('cy',300-210*Math.sin(a)*.95);
+ $('#gD').textContent=Math.round(p*120);$('#gH').textContent=Math.round(H/280*240);$('#gR').textContent=Math.round(clamp((p-.04)/.55)*150);$('#gL').textContent=n;
+ $('#bar').style.width=(p*100)+'%';
+ stageText(Math.min(4,Math.floor(p*5+.0001)));
+}
+const grow=$('#grow');
+function prog(){const r=grow.getBoundingClientRect();return clamp(-r.top/(grow.offsetHeight-innerHeight))}
+let q=false;addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;draw(prog())})}},{passive:true});
+addEventListener('resize',()=>draw(prog()));
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;const y=grow.offsetTop+(grow.offsetHeight-innerHeight)*((i+.5)/5);scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
+const W=[['Tokens are an API, so version them','Nov 2026 · 9 min'],['What a transit app taught me about empty states','Sep 2026 · 6 min'],['Offline-first without the word “sync”','Jun 2026 · 12 min'],['Designing for wet hands and no network','Mar 2026 · 7 min']];
+$('#notes').innerHTML=W.map(w=>`<li><a href="#writing">${w[0]}</a><span>${w[1]}</span></li>`).join('');
+draw(prog());
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Quiver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe4;--ink:#141412;--moss:#1f3a2b;--meadow:#6d8f4e;--red:#d4372c;--gold:#f2c230;--mut:#5f6158;--line:#d8d1bf}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.bb{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+header b{font:400 30px/1 "Bebas Neue";letter-spacing:.06em}
+header nav{display:flex;gap:22px;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.08em}header nav a{text-decoration:none}header nav a:hover{color:var(--red)}
+.top{max-width:1360px;margin:0 auto;padding:26px 4vw 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:30px;align-items:end}
+.top h1{font:400 clamp(64px,10vw,168px)/.82 "Bebas Neue";margin:0}
+.top h1 span{color:var(--red)}
+.top p{margin:0;font-size:18px}
+.range{max-width:1360px;margin:0 auto;padding:0 4vw}
+.cvw{position:relative;border:2px solid var(--ink);background:#e9efe6}
+canvas{display:block;width:100%;aspect-ratio:2/1;touch-action:none;cursor:crosshair}
+.bar{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:2px solid var(--ink)}
+.stat{display:flex;gap:18px;align-items:baseline}
+.stat span{font:600 12px "Libre Franklin";letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.stat b{font:400 40px/1 "Bebas Neue";margin-left:6px;color:var(--ink);font-variant-numeric:tabular-nums}
+.auto{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.auto>span{font:600 12px "Libre Franklin";letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.btn{font:600 14px "Libre Franklin";background:var(--paper);border:2px solid var(--ink);color:var(--ink);padding:6px 14px;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.help{font-size:14px;color:var(--mut);margin:10px 0 0}
+.help kbd{font:700 12px "Libre Franklin";border:1.5px solid var(--mut);border-radius:3px;padding:0 5px}
+.rec{max-width:1360px;margin:0 auto;padding:30px 4vw 0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:start}
+.rec h2{font:400 34px/1 "Bebas Neue";margin:0}
+.rec .card{border:2px solid var(--ink);padding:22px 24px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center;background:#fffcf3}
+.rec .card svg{width:120px;height:120px}
+.rec .card .k{font:600 12px "Libre Franklin";letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.rec .card h3{font:400 54px/.9 "Bebas Neue";margin:4px 0 8px}
+.rec .card p{margin:0}
+.rec .card .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.rec .card .tg span{font-size:13px;font-weight:600;border:1.5px solid var(--ink);padding:1px 8px}
+.rec .empty{color:var(--mut)}
+section{max-width:1360px;margin:0 auto;padding:90px 4vw 0}
+section>h2{font:400 clamp(48px,7vw,104px)/.85 "Bebas Neue";margin:0 0 26px}
+.notes{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.notes li{display:grid;grid-template-columns:60px minmax(0,1fr) 110px;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.notes li i{font:400 26px "Bebas Neue";font-style:normal;color:var(--red)}
+.notes a{font-size:22px;font-weight:600;text-decoration:none}.notes a:hover{text-decoration:underline}
+.notes li span{font-size:14px;color:var(--mut);text-align:right}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.ab p{font-size:clamp(20px,2.2vw,27px);line-height:1.45;margin:0}
+.ab ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.ab li{border:2px solid var(--ink);padding:4px 12px;font-weight:600;font-size:15px}
+.ct{padding-bottom:100px}.ct a{font:400 clamp(40px,7vw,110px)/1 "Bebas Neue";text-decoration:none;color:var(--red);overflow-wrap:anywhere}
+footer{max-width:1360px;margin:0 auto;padding:20px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:2px solid var(--ink);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:900px){.top{grid-template-columns:1fr}.rec{grid-template-columns:1fr}.ab{grid-template-columns:1fr}}
+@media(max-width:560px){.rec .card{grid-template-columns:1fr}.rec .card svg{width:84px;height:84px}.notes li{grid-template-columns:40px minmax(0,1fr)}.notes li span{grid-column:2;text-align:left}.notes a{font-size:18px}header nav{gap:14px;font-size:12.5px}.auto>span{width:100%}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#range">Range</a><a href="#notes">Notes</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="top"><h1>Pick a <span>target.</span></h1><p>I'm Juno Arai, a designer-engineer in Lisbon. Four projects are on the range. Draw back, let go, and whatever you hit opens up.</p></div>
+<div class="range" id="range">
+ <div class="cvw"><canvas id="cv" width="1200" height="600" tabindex="0" role="application" aria-roledescription="archery range" aria-label="Archery range with four project targets. Up and down arrows aim, hold Space to draw the bow and release to shoot." aria-describedby="help"></canvas></div>
+ <div class="bar">
+  <div class="stat"><span>Arrows<b id="ar">12</b></span><span>Score<b id="sc">0</b></span><span>Angle<b id="ang">20°</b></span></div>
+  <div class="auto"><span>Take the shot for me</span></div>
+  <button class="btn" type="button" id="col">Collect arrows</button>
+ </div>
+ <p class="help" id="help">Drag back from anywhere on the range and release; the further you pull, the harder you shoot. Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> to aim, hold <kbd>Space</kbd> to draw, let go to loose.</p>
+</div>
+<div class="rec" aria-labelledby="rh"><h2 id="rh">Target record</h2><div class="card" id="card" aria-live="polite"><p class="empty">No hits yet. Every target is a project; hit one to read about it.</p></div></div>
+
+<section id="notes" aria-labelledby="nh"><h2 id="nh">Range notes</h2>
+ <ul class="notes">
+  <li><i>01</i><a href="#notes">Tokens are an API, so version them</a><span>Nov 2026 · 9 min</span></li>
+  <li><i>02</i><a href="#notes">What a transit app taught me about empty states</a><span>Sep 2026 · 6 min</span></li>
+  <li><i>03</i><a href="#notes">Offline-first without the word “sync”</a><span>Jun 2026 · 12 min</span></li>
+  <li><i>04</i><a href="#notes">Designing for wet hands and no network</a><span>Mar 2026 · 7 min</span></li>
+ </ul></section>
+<section id="about" aria-labelledby="abh"><h2 id="abh">About</h2>
+ <div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <ul aria-label="Skills"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div></section>
+<section id="contact" class="ct" aria-labelledby="cth"><h2 id="cth">Send one my way</h2><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Gravity is the only physics here</span></footer>
+<p class="sr" id="live" aria-live="assertive"></p>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const W=1200,H=600,G=520,BX=120,BY=430,GRAV=900;
+const T=[
+ {n:'Tideline',y:'2026',x:540,ty:420,r:46,hang:0,d:'Wayfinding and design system for a regional transit app, from tokens to React Native.',tg:['Design system','React Native']},
+ {n:'Loomwork',y:'2025',x:740,ty:260,r:40,hang:1,d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.',tg:['WebGL','TypeScript']},
+ {n:'Fieldnote',y:'2025',x:930,ty:430,r:36,hang:0,d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.',tg:['Swift','Offline-first']},
+ {n:'Murmur',y:'2024',x:1095,ty:200,r:32,hang:1,d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.',tg:['Voice','On-device']}
+];
+const cv=$('#cv'),cx=cv.getContext('2d');
+function hidpi(){const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}hidpi();
+let ang=20*Math.PI/180,pow=0,drawing=false,arrows=12,score=0,stuck=[],fly=null,raf=0,drag=null,kdraw=0;
+const ARR=12;
+const speed=p=>420+780*p;
+function hud(){$('#ar').textContent=arrows;$('#sc').textContent=score;$('#ang').textContent=Math.round(ang*180/Math.PI)+'°'}
+const clampA=a=>Math.max(-10*Math.PI/180,Math.min(80*Math.PI/180,a));
+function shoot(a,p){if(arrows<=0){$('#live').textContent='Quiver empty. Collect your arrows.';return}if(fly)return;arrows--;hud();const v=speed(p);fly={x:BX+Math.cos(a)*30,y:BY-Math.sin(a)*30,vx:Math.cos(a)*v,vy:-Math.sin(a)*v,t:0,trail:[]};
+ if(reduce){while(fly&&step(1/120)){} draw()}else go()}
+function step(dt){const f=fly;f.vy+=GRAV*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.t+=dt;if(f.trail.length===0||Math.hypot(f.x-f.trail.at(-1)[0],f.y-f.trail.at(-1)[1])>14)f.trail.push([f.x,f.y]);if(f.trail.length>40)f.trail.shift();
+ const a=Math.atan2(f.vy,f.vx),tx=f.x+Math.cos(a)*30,ty=f.y+Math.sin(a)*30;
+ for(let i=0;i<T.length;i++){const t=T[i],d=Math.hypot(tx-t.x,ty-t.ty);if(d<t.r&&Math.abs(tx-t.x)<14){const pts=Math.max(1,Math.ceil((1-d/t.r)*5))*2;score+=pts;stuck.push({x:f.x,y:f.y,a,t:i});fly=null;hud();hit(i,pts);return false}}
+ if(ty>=G){stuck.push({x:f.x,y:f.y,a,t:-1});fly=null;$('#live').textContent='Miss. '+arrows+' arrows left.';return false}
+ if(f.x>W+80||f.y>H+80||f.x<-80){fly=null;$('#live').textContent='Over the hedge. '+arrows+' arrows left.';return false}
+ return true}
+const RINGS=['#f6f3ea','#141412','#3b78c2','#d4372c','#f2c230'];
+function face(t,r,cxx){for(let k=0;k<5;k++){cxx.fillStyle=RINGS[k];cxx.beginPath();cxx.arc(t.x,t.ty,r*(1-k*.19),0,7);cxx.fill();cxx.strokeStyle=k===1?'#555':'#14141255';cxx.lineWidth=1;cxx.stroke()}}
+function hit(i,pts){const t=T[i];$('#live').textContent=`Hit ${t.n} for ${pts}. ${arrows} arrows left.`;
+ $('#card').innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true">${RINGS.map((c,k)=>`<circle cx="60" cy="60" r="${56*(1-k*.19)}" fill="${c}" stroke="#14141255"/>`).join('')}<line x1="60" y1="60" x2="112" y2="22" stroke="#141412" stroke-width="3"/></svg><div><span class="k">Target ${i+1} · ${t.y} · ${pts} points</span><h3>${t.n}</h3><p>${t.d}</p><div class="tg">${t.tg.map(x=>`<span>${x}</span>`).join('')}</div></div>`}
+function bow(a,p){cx.save();cx.translate(BX,BY);cx.rotate(-a);const pull=p*44;
+ cx.strokeStyle='#6b3f1f';cx.lineWidth=7;cx.lineCap='round';cx.beginPath();cx.moveTo(-6,-92);cx.quadraticCurveTo(46,0,-6,92);cx.stroke();
+ cx.strokeStyle='#e9e4d6';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(-6,-92);cx.lineTo(-10-pull,0);cx.lineTo(-6,92);cx.stroke();
+ if(arrows>0&&!fly)arrow(-10-pull+30,0,0,true);cx.restore()}
+function arrow(x,y,a,local){cx.save();cx.translate(x,y);cx.rotate(a);cx.strokeStyle='#2d2a24';cx.lineWidth=3;cx.beginPath();cx.moveTo(-30,0);cx.lineTo(30,0);cx.stroke();
+ cx.fillStyle='#8a8f96';cx.beginPath();cx.moveTo(38,0);cx.lineTo(28,-5);cx.lineTo(28,5);cx.fill();cx.fillStyle='#d4372c';cx.beginPath();cx.moveTo(-30,0);cx.lineTo(-40,-7);cx.lineTo(-24,0);cx.lineTo(-40,7);cx.fill();cx.restore()}
+function preview(a,p){const v=speed(p);let x=BX+Math.cos(a)*30,y=BY-Math.sin(a)*30,vx=Math.cos(a)*v,vy=-Math.sin(a)*v;cx.fillStyle='#14141299';for(let i=0;i<26;i++){for(let k=0;k<3;k++){vy+=GRAV/180;x+=vx/180;y+=vy/180}if(i%2===0){cx.beginPath();cx.arc(x,y,2.6,0,7);cx.fill()}if(y>G)break}}
+function draw(){const g=cx.createLinearGradient(0,0,0,G);g.addColorStop(0,'#dfe9e3');g.addColorStop(1,'#f4efe2');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ cx.fillStyle='#b9c9b0';cx.beginPath();cx.moveTo(0,G);for(let x=0;x<=W;x+=40)cx.lineTo(x,G-60-Math.sin(x*.006)*30-Math.sin(x*.017)*12);cx.lineTo(W,G);cx.fill();
+ cx.fillStyle='#1f3a2b';for(let x=20;x<W;x+=46){cx.beginPath();cx.arc(x,G-14,22+Math.sin(x)*6,Math.PI,0);cx.fill()}
+ cx.fillStyle='#6d8f4e';cx.fillRect(0,G,W,H-G);cx.fillStyle='#5e7f42';for(let x=0;x<W;x+=18)cx.fillRect(x,G,2,8+((x*7)%9));
+ cx.strokeStyle='#f3efe4';cx.lineWidth=3;cx.setLineDash([10,12]);cx.beginPath();cx.moveTo(BX+40,G+30);cx.lineTo(W,G+30);cx.stroke();cx.setLineDash([]);
+ T.forEach((t,i)=>{cx.strokeStyle='#6b3f1f';cx.lineWidth=5;if(t.hang){cx.lineWidth=2;cx.strokeStyle='#14141299';cx.beginPath();cx.moveTo(t.x-20,0);cx.lineTo(t.x-t.r*.6,t.ty-t.r*.8);cx.moveTo(t.x+20,0);cx.lineTo(t.x+t.r*.6,t.ty-t.r*.8);cx.stroke()}
+  else{cx.beginPath();cx.moveTo(t.x,t.ty);cx.lineTo(t.x-t.r*.8,G);cx.moveTo(t.x,t.ty);cx.lineTo(t.x+t.r*.8,G);cx.moveTo(t.x,t.ty);cx.lineTo(t.x+6,G);cx.stroke()}
+  face(t,t.r,cx);cx.fillStyle='#141412';cx.font='400 26px "Bebas Neue", Impact, sans-serif';cx.textAlign='center';cx.fillText(t.n.toUpperCase(),t.x,t.ty-t.r-(t.hang?14:12));cx.font='600 12px "Libre Franklin", sans-serif';cx.fillStyle='#5f6158';cx.fillText(t.y,t.x,t.ty+t.r+18)});
+ stuck.forEach(s=>arrow(s.x,s.y,s.a));
+ if(fly){cx.strokeStyle='#14141233';cx.lineWidth=2;cx.beginPath();fly.trail.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();arrow(fly.x,fly.y,Math.atan2(fly.vy,fly.vx))}
+ if((drawing||drag)&&!fly&&arrows>0)preview(ang,pow);
+ bow(ang,(drawing||drag)?pow:0);
+ cx.fillStyle='#141412';cx.font='600 13px "Libre Franklin", sans-serif';cx.textAlign='left';cx.fillText(drawing||drag?`POWER ${Math.round(pow*100)}%`:'DRAG BACK TO AIM',BX-60,G+60)}
+let last=0;function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(now){raf=0;const dt=Math.min(.033,(now-last)/1000);last=now;
+ if(kdraw){pow=Math.min(1,pow+dt/1.1)}
+ if(fly){const n=4;for(let i=0;i<n;i++){if(!fly||!step(dt/n))break}}
+ draw();if(fly||kdraw)raf=requestAnimationFrame(tick)}
+function local(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
+cv.addEventListener('pointerdown',e=>{if(fly)return;cv.setPointerCapture(e.pointerId);drag={s:local(e)};pow=0;draw()});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const [x,y]=local(e);const dx=drag.s[0]-x,dy=drag.s[1]-y;const len=Math.hypot(dx,dy);if(len>6){ang=clampA(Math.atan2(-dy,dx));if(dx<0)ang=clampA(dy<0?80*Math.PI/180:-10*Math.PI/180)}pow=Math.min(1,len/240);hud();draw()});
+cv.addEventListener('pointerup',()=>{if(!drag)return;const p=pow;drag=null;if(p>.08)shoot(ang,p);pow=0;draw()});
+cv.addEventListener('pointercancel',()=>{drag=null;pow=0;draw()});
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();ang=clampA(ang+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?5:1)*Math.PI/180);hud();draw()}
+ if(e.key===' '){e.preventDefault();if(e.repeat||fly||kdraw)return;kdraw=1;drawing=true;pow=0;go()}});
+cv.addEventListener('keyup',e=>{if(e.key===' '&&kdraw){kdraw=0;drawing=false;const p=pow;pow=0;shoot(ang,Math.max(.1,p));draw()}});
+cv.addEventListener('blur',()=>{if(kdraw){kdraw=0;drawing=false;pow=0;draw()}});
+function simY(a,p,tx){const v=speed(p);let x=BX+Math.cos(a)*30,y=BY-Math.sin(a)*30,vx=Math.cos(a)*v,vy=-Math.sin(a)*v;for(let i=0;i<4000;i++){vy+=GRAV/480;x+=vx/480;y+=vy/480;const an=Math.atan2(vy,vx),px=x+Math.cos(an)*30,py=y+Math.sin(an)*30;if(px>=tx)return py;if(py>=G)return 1e9}return 1e9}
+function solve(t){for(let p=.6;p<=1.001;p+=.05){let lo=-10*Math.PI/180,hi=44*Math.PI/180;if(simY(hi,p,t.x)>t.ty)continue;for(let i=0;i<34;i++){const m=(lo+hi)/2;if(simY(m,p,t.x)>t.ty)lo=m;else hi=m}return[(lo+hi)/2,p]}return[Math.PI/4,1]}
+$('.auto').insertAdjacentHTML('beforeend',T.map((t,i)=>`<button class="btn" type="button" data-i="${i}">${t.n}</button>`).join(''));
+$$('.auto button').forEach(b=>b.onclick=()=>{if(fly)return;const [a,p]=solve(T[+b.dataset.i]);ang=a;hud();shoot(a,p)});
+$('#col').onclick=()=>{stuck=[];arrows=ARR;hud();draw();$('#live').textContent='Arrows collected. 12 in the quiver.'};
+addEventListener('resize',()=>draw());hud();draw();document.fonts&&document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

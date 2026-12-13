@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Postcard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf6ea;--ink:#22324f;--red:#c8432f;--sea:#2f6f8f;--leaf:#4f7a3a;--mut:#5f5e55;--line:#d9cfb8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:linear-gradient(180deg,#cfe3e8,#e6eee3 45%,#f3ecdc);color:var(--ink);font:400 17px/1.6 "Libre Caslon Text",Georgia,serif;overflow-x:clip}
+.hand{font-family:"Reenie Beanie","Comic Sans MS",cursive;font-weight:400}
+a{color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;gap:16px;flex-wrap:wrap}
+header b{font:700 19px "Libre Caslon Text",serif;letter-spacing:.02em}
+header nav{display:flex;gap:18px;font-size:15px}header nav a{text-decoration:none;border-bottom:1px solid transparent}header nav a:hover{border-color:currentColor}
+.hero{max-width:1260px;margin:0 auto;padding:30px 4vw 70px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:center}
+.hero h1{font:400 clamp(44px,6vw,84px)/1.02 "Libre Caslon Text",serif;margin:0}
+.hero h1 i{color:var(--red)}
+.hero .lede{font-size:19px;max-width:40ch;margin:20px 0 24px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:700 14px "Libre Caslon Text",serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.card{position:relative;background:var(--paper);aspect-ratio:3/2;border-radius:6px;box-shadow:0 30px 60px -20px #22324f66,0 4px 10px #22324f22;transform:rotate(-1.4deg)}
+.card canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;touch-action:none;cursor:crosshair}
+.card .hint{position:absolute;left:7%;top:44%;transform:translateY(-50%);font:400 clamp(34px,5vw,66px)/1 "Reenie Beanie",cursive;color:#22324f59;pointer-events:none;transition:opacity .5s}
+.card .greet{position:absolute;left:6%;bottom:7%;font:italic 400 14px "Libre Caslon Text";color:var(--mut);pointer-events:none}
+.stamp{position:absolute;width:76px;height:94px;padding:7px;background:radial-gradient(circle at center,#0000 2.6px,#fff 3px) -5px -5px/9px 9px;filter:drop-shadow(0 2px 2px #0002);pointer-events:none}
+.stamp>div{height:100%;background:var(--sc,var(--red));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 4px;font:700 10px "Libre Caslon Text";letter-spacing:.06em}
+.stamp svg{width:40px;height:40px}
+.card .stamp{right:5%;top:8%;transform:rotate(3deg)}
+.pm{position:absolute;width:96px;height:96px;border:2px solid #22324f99;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 10px/1.3 "Libre Caslon Text";letter-spacing:.12em;color:#22324fb0;pointer-events:none}
+.pm::after{content:"";position:absolute;left:84px;top:30px;width:90px;height:36px;background:repeating-linear-gradient(180deg,#0000 0 6px,#22324f80 6px 8px);-webkit-mask:linear-gradient(90deg,#000,#0000);mask:linear-gradient(90deg,#000,#0000);border-radius:40%}
+.card .pm{right:12%;top:30%;transform:rotate(-12deg)}
+.status{font:400 26px/1 "Reenie Beanie",cursive;margin-top:16px;min-height:26px;color:var(--sea)}
+section{max-width:1200px;margin:0 auto;padding:60px 4vw}
+h2{font:400 clamp(34px,4vw,52px)/1.05 "Libre Caslon Text",serif;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 30px}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+.post{position:relative;background:var(--paper);border-radius:5px;box-shadow:0 18px 40px -18px #22324f55,0 2px 6px #22324f1a;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:280px;transform:rotate(var(--r,0deg));transition:transform .3s}
+.post:hover,.post:focus-within{transform:rotate(0deg) translateY(-4px)}
+.post .note{padding:24px 18px 24px 26px;border-right:1px solid var(--line)}
+.post .note p{font:400 28px/1.05 "Reenie Beanie",cursive;margin:0;color:#2a3a63}
+.post .note small{display:block;margin-top:14px;font:italic 400 13px "Libre Caslon Text";color:var(--mut)}
+.post .addr{position:relative;padding:120px 20px 20px 20px}
+.post .addr h3{font:700 20px/1.2 "Libre Caslon Text",serif;margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.post .addr span{display:block;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px;color:var(--mut)}
+.post .stamp{right:16px;top:14px;width:64px;height:80px;transform:rotate(4deg)}
+.post .stamp svg{width:32px;height:32px}
+.post .pm{right:58px;top:26px;width:78px;height:78px;font-size:9px;transform:rotate(-10deg)}
+.post .pm::after{display:none}
+.disp{list-style:none;margin:0;padding:0}
+.disp li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px dashed #22324f40}
+.disp .dm{width:74px;height:74px;border:2px solid #c8432faa;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 10px/1.25 "Libre Caslon Text";letter-spacing:.1em;color:var(--red);transform:rotate(-8deg)}
+.disp a{font:400 22px/1.25 "Libre Caslon Text",serif;text-decoration:none}.disp a:hover{color:var(--red)}
+.disp .t{font:400 24px "Reenie Beanie",cursive;color:var(--mut)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.about p{font-size:20px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:12px}
+.tag{position:relative;background:#f1e2bd;border:1px solid #c9b88f;padding:8px 14px 8px 26px;border-radius:4px 14px 14px 4px;font-size:14px}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#e6eee3;box-shadow:inset 0 0 0 1.5px #a9976b}
+.back{background:var(--paper);border-radius:6px;box-shadow:0 30px 60px -24px #22324f66;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);position:relative;min-height:380px}
+.back .msg{padding:30px;border-right:1px solid var(--line)}
+.back label{font:italic 400 14px "Libre Caslon Text";color:var(--mut)}
+.back textarea{display:block;width:100%;min-height:230px;margin-top:8px;border:0;resize:vertical;background:repeating-linear-gradient(180deg,#0000 0 37px,#d9cfb8 37px 38px);font:400 30px/38px "Reenie Beanie",cursive;color:#2a3a63;padding:0 4px}
+.back textarea:focus{outline:none}.back .msg:focus-within{box-shadow:inset 0 0 0 3px var(--red)}
+.back .to{position:relative;padding:140px 30px 30px}
+.back .to span{display:block;border-bottom:1px solid var(--line);padding:9px 0;font-size:16px}
+.back .stamp{right:26px;top:22px}
+.back .pm{right:96px;top:40px;transform:rotate(-14deg)}
+.back .pm::after{display:none}
+.back .send{margin-top:22px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:24px 4vw;color:var(--mut);font-size:14px}
+@media(max-width:880px){
+ .hero{grid-template-columns:1fr;gap:30px}
+ .card{transform:rotate(-1deg)}
+ .card .stamp{width:58px;height:72px}.card .stamp svg{width:28px;height:28px}
+ .card .pm{width:70px;height:70px;font-size:8px;right:16%;top:26%}.card .pm::after{display:none}
+ .posts{grid-template-columns:1fr}
+ .about,.back{grid-template-columns:1fr}
+ .back .msg{border-right:0;border-bottom:1px solid var(--line)}
+ .back .to{padding-top:120px}
+}
+@media(max-width:520px){
+ .post{grid-template-columns:1fr}
+ .post .note{border-right:0;border-bottom:1px solid var(--line)}
+ .post .addr{padding-top:106px}
+ .card .pm{display:none}
+ .disp li{grid-template-columns:64px minmax(0,1fr)}.disp .dm{width:58px;height:58px;font-size:8px}.disp .t{grid-column:2}
+ .card .greet{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#work">Work</a><a href="#writing">Dispatches</a><a href="#about">About</a><a href="#contact">Write to me</a></nav></header>
+<main>
+<div class="hero">
+ <div>
+  <h1>Wish you were <i>here.</i></h1>
+  <p class="lede">I'm Juno, a designer-engineer in Lisbon. Draw anything on the postcard and watch it take root. Then turn it over and write back.</p>
+  <div class="tools">
+   <button class="btn pri" id="auto" type="button">Draw for me</button>
+   <button class="btn" id="pause" type="button" aria-pressed="false">Pause growth</button>
+   <button class="btn" id="clear" type="button">Clear</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+ </div>
+ <div class="card" id="card">
+  <canvas id="cv" role="img" aria-label="A blank postcard you can draw on. Every line you draw sprouts branches, leaves and blossoms."></canvas>
+  <span class="hint" id="hint">draw here &amp; it grows</span>
+  <div class="stamp" aria-hidden="true"><div><span>LISBOA</span><svg viewBox="0 0 40 40"><circle cx="20" cy="17" r="7" fill="#f6d27a"/><path d="M4 32q8-6 16 0t16 0" stroke="#fff" stroke-width="2" fill="none"/><path d="M4 37q8-6 16 0t16 0" stroke="#fff" stroke-width="2" fill="none"/></svg><span>2026</span></div></div>
+  <div class="pm" aria-hidden="true">LISBON<br>· 13 DEC ·<br>2026</div>
+  <span class="greet">Greetings from the studio</span>
+ </div>
+</div>
+
+<section id="work" aria-labelledby="wh">
+ <h2 id="wh">Sent from the work</h2>
+ <p class="sub">Four projects, four postcards. The stamp tells you where each one went.</p>
+ <div class="posts">
+  <article class="post" style="--r:-1deg">
+   <div class="note"><p>Spent fourteen months making a bus timetable feel calm. Tokens all the way down to React Native.</p><small>Design system · iOS, Android, web</small></div>
+   <div class="addr"><div class="stamp" style="--sc:#2f6f8f" aria-hidden="true"><div><span>TRANSIT</span><svg viewBox="0 0 40 40"><rect x="7" y="9" width="26" height="20" rx="4" fill="#fff"/><rect x="11" y="13" width="18" height="7" fill="#2f6f8f"/><circle cx="13" cy="32" r="3" fill="#fff"/><circle cx="27" cy="32" r="3" fill="#fff"/></svg><span>26</span></div></div><div class="pm" aria-hidden="true">TIDELINE<br>2026</div>
+    <h3>Tideline</h3><span>Wayfinding and design system for a regional transit app, from tokens to React Native.</span><span>2026</span></div>
+  </article>
+  <article class="post" style="--r:1.2deg">
+   <div class="note"><p>Built a little shader playground where designers wire noise and time together. Nobody had to learn GLSL.</p><small>Creative tool · WebGL</small></div>
+   <div class="addr"><div class="stamp" style="--sc:#7a4fa0" aria-hidden="true"><div><span>NODES</span><svg viewBox="0 0 40 40"><circle cx="10" cy="12" r="5" fill="#fff"/><circle cx="30" cy="20" r="5" fill="#fff"/><circle cx="12" cy="31" r="5" fill="#fff"/><path d="M14 13 26 19M14 30l12-8" stroke="#fff" stroke-width="2"/></svg><span>25</span></div></div><div class="pm" aria-hidden="true">LOOMWORK<br>2025</div>
+    <h3>Loomwork</h3><span>A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.</span><span>2025</span></div>
+  </article>
+  <article class="post" style="--r:.8deg">
+   <div class="note"><p>Out in the field with no signal. Two tablets, one notebook, zero merge conflicts. Bring boots.</p><small>Offline-first · Swift</small></div>
+   <div class="addr"><div class="stamp" style="--sc:#4f7a3a" aria-hidden="true"><div><span>FIELD</span><svg viewBox="0 0 40 40"><path d="M6 32 16 14l6 10 4-6 8 14z" fill="#fff"/></svg><span>25</span></div></div><div class="pm" aria-hidden="true">FIELDNOTE<br>2025</div>
+    <h3>Fieldnote</h3><span>Offline-first notebook for field researchers. Two devices, no signal, no conflicts.</span><span>2025</span></div>
+  </article>
+  <article class="post" style="--r:-.9deg">
+   <div class="note"><p>Kitchen voice assistant, tested with flour on my hands. It works when the wifi doesn't.</p><small>Voice interface · on-device</small></div>
+   <div class="addr"><div class="stamp" style="--sc:#c8432f" aria-hidden="true"><div><span>VOICE</span><svg viewBox="0 0 40 40"><rect x="15" y="6" width="10" height="18" rx="5" fill="#fff"/><path d="M10 20a10 10 0 0 0 20 0M20 30v5" stroke="#fff" stroke-width="2.5" fill="none"/></svg><span>24</span></div></div><div class="pm" aria-hidden="true">MURMUR<br>2024</div>
+    <h3>Murmur</h3><span>A voice interface for kitchens, prototyped on-device for wet hands and no network.</span><span>2024</span></div>
+  </article>
+ </div>
+</section>
+
+<section id="writing" aria-labelledby="dh">
+ <h2 id="dh">Dispatches</h2>
+ <p class="sub">Longer letters, mostly about the gap between the file and the build.</p>
+ <ul class="disp">
+  <li><span class="dm" aria-hidden="true">NOV<br>2026</span><a href="#writing">Tokens are an API, so version them</a><span class="t">9 min read</span></li>
+  <li><span class="dm" aria-hidden="true">SEP<br>2026</span><a href="#writing">What a transit app taught me about empty states</a><span class="t">6 min read</span></li>
+  <li><span class="dm" aria-hidden="true">JUN<br>2026</span><a href="#writing">Offline-first without the word “sync”</a><span class="t">12 min read</span></li>
+  <li><span class="dm" aria-hidden="true">MAR<br>2026</span><a href="#writing">Designing for wet hands and no network</a><span class="t">7 min read</span></li>
+ </ul>
+</section>
+
+<section id="about" aria-labelledby="ah">
+ <h2 id="ah">About the sender</h2>
+ <div class="about">
+  <p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+  <div class="tags" aria-label="Skills"><span class="tag">Design systems</span><span class="tag">TypeScript</span><span class="tag">Swift</span><span class="tag">React Native</span><span class="tag">WebGL</span><span class="tag">Accessibility</span><span class="tag">Offline-first sync</span></div>
+ </div>
+</section>
+
+<section id="contact" aria-labelledby="ch">
+ <h2 id="ch">Turn it over and write back</h2>
+ <p class="sub">Write your note on the left. The send button opens it in your mail app.</p>
+ <div class="back">
+  <div class="msg"><label for="note">Your message</label><textarea id="note" placeholder="Dear Juno, we're building…"></textarea></div>
+  <div class="to">
+   <div class="stamp" aria-hidden="true"><div><span>LISBOA</span><svg viewBox="0 0 40 40"><circle cx="20" cy="17" r="7" fill="#f6d27a"/><path d="M4 32q8-6 16 0t16 0" stroke="#fff" stroke-width="2" fill="none"/></svg><span>2026</span></div></div>
+   <div class="pm" aria-hidden="true">PAR AVION<br>·<br>2026</div>
+   <span>Juno Arai</span><span>Designer-engineer</span><span>Lisbon, Portugal</span><span>hello@juno.example</span>
+   <a class="btn pri send" id="send" href="mailto:hello@juno.example?subject=A%20postcard">Send postcard</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Posted from Lisbon</span></footer>
+<script>
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=$('#cv'),ctx=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,2);
+let W=0,H=0,branches=[],paused=false,running=false,drawn=false,autoPts=null,autoI=0;
+function size(){
+ const r=cv.getBoundingClientRect();if(!r.width)return;
+ let old=null;if(cv.width){old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0)}
+ const ow=W,oh=H;W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);
+ ctx.setTransform(D,0,0,D,0,0);ctx.lineCap='round';ctx.lineJoin='round';
+ if(old)ctx.drawImage(old,0,0,old.width,old.height,0,0,W,H);
+ if(ow){const sx=W/ow,sy=H/oh;branches.forEach(b=>{b.x*=sx;b.y*=sy})}
+}
+size();addEventListener('resize',size);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function sprout(x,y,a){if(branches.length>360)return;branches.push({x,y,a,l:0,max:rnd(18,46)*Math.max(.7,W/900),w:2.1,g:0});kick()}
+function tip(b){
+ if(Math.random()<.32){ctx.fillStyle=['#e88a9a','#f2b8c0','#f6d27a'][Math.random()*3|0];ctx.beginPath();for(let i=0;i<5;i++){const t=i/5*Math.PI*2;ctx.moveTo(b.x,b.y);ctx.ellipse(b.x+Math.cos(t)*3,b.y+Math.sin(t)*3,3,2,t,0,Math.PI*2)}ctx.fill();ctx.fillStyle='#c8432f';ctx.beginPath();ctx.arc(b.x,b.y,1.3,0,7);ctx.fill()}
+ else{ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);ctx.fillStyle=Math.random()<.5?'#4f7a3a':'#7aa05a';ctx.beginPath();ctx.ellipse(5,0,6,2.6,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+}
+function step(){
+ const next=[];
+ for(const b of branches){
+  b.a+=rnd(-.22,.22)+Math.sin(-Math.PI/2-b.a)*.03;
+  const nx=b.x+Math.cos(b.a)*1.5,ny=b.y+Math.sin(b.a)*1.5;
+  ctx.strokeStyle=b.g<2?'#5a4630':'#4f7a3a';ctx.lineWidth=Math.max(.5,b.w*(1-b.l/b.max*.45));
+  ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(nx,ny);ctx.stroke();
+  b.x=nx;b.y=ny;b.l+=1.5;
+  if(b.x<-10||b.y<-10||b.x>W+10||b.y>H+10)continue;
+  if(b.l>=b.max){
+   if(b.g<3){const n=Math.random()<.7?2:3;for(let i=0;i<n;i++)next.push({x:b.x,y:b.y,a:b.a+rnd(-.75,.75),l:0,max:b.max*rnd(.55,.78),w:b.w*.7,g:b.g+1})}
+   else tip(b);
+   if(b.g===2&&Math.random()<.4)tip(b);
+  }else next.push(b);
+ }
+ branches=next;
+}
+function frame(){
+ if(paused){running=false;return}
+ if(autoPts){for(let k=0;k<3&&autoPts;k++)autoStep()}
+ step();step();
+ if(branches.length||autoPts)requestAnimationFrame(frame);else{running=false;if(drawn)say('All grown. Draw some more?')}
+}
+function kick(){if(reduce||running||paused)return;running=true;requestAnimationFrame(frame)}
+function settle(){if(!reduce)return;let n=0;while(branches.length&&n<6000){step();n++}}
+function ink(a,b){ctx.strokeStyle='#22324f';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+let last=null,acc=0,side=1;
+function addPoint(p){
+ if(!drawn){drawn=true;$('#hint').style.opacity=0}
+ if(last){
+  ink(last,p);const dx=p.x-last.x,dy=p.y-last.y,d=Math.hypot(dx,dy);acc+=d;
+  if(acc>15&&d>0){acc=0;side=-side;let a=Math.atan2(dy,dx)+side*Math.PI/2;if(Math.sin(a)>.4)a+=Math.PI*(Math.random()<.6?1:0);sprout(p.x,p.y,a)}
+ }
+ last=p;
+}
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);last=null;acc=0;addPoint(pos(e));cv.onpointermove=ev=>addPoint(pos(ev))});
+const up=()=>{cv.onpointermove=null;last=null;settle();if(drawn&&!reduce&&!paused)say('Growing…');if(reduce)say('Grown.')};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+function say(t){$('#status').textContent=t}
+function flourish(){
+ const pts=[],N=260;
+ for(let i=0;i<=N;i++){const t=i/N;pts.push({x:W*(.1+.62*t+.045*Math.cos(t*Math.PI*10)),y:H*(.6-.1*t-.11*Math.sin(t*Math.PI*10))})}
+ for(let i=0;i<=60;i++){const t=i/60;pts.push({x:W*(.76-.6*t),y:H*(.74+.04*Math.sin(t*Math.PI))})}
+ return pts;
+}
+function autoStep(){if(!autoPts)return;addPoint(autoPts[autoI++]);if(autoI>=autoPts.length){autoPts=null;last=null}}
+$('#auto').onclick=()=>{
+ last=null;acc=0;autoPts=flourish();autoI=0;say('Drawing a flourish…');
+ if(reduce){while(autoPts)autoStep();settle();say('Drawn and grown.')}else if(paused){say('Growth is paused. Press Resume growth to see it.')}else kick();
+};
+$('#pause').onclick=e=>{paused=!paused;e.currentTarget.setAttribute('aria-pressed',paused);e.currentTarget.textContent=paused?'Resume growth':'Pause growth';say(paused?'Paused.':'');if(!paused&&(branches.length||autoPts)){running=false;kick()}};
+$('#clear').onclick=()=>{ctx.clearRect(0,0,W,H);branches=[];autoPts=null;last=null;drawn=false;$('#hint').style.opacity=1;say('A fresh postcard.')};
+const note=$('#note'),send=$('#send');
+note.addEventListener('input',()=>{send.href='mailto:hello@juno.example?subject='+encodeURIComponent('A postcard')+'&body='+encodeURIComponent(note.value)});
+</script>
+</body>
+</html>

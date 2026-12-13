@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Field Lines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f1ec;--ink:#111214;--mut:#62646b;--line:#d6d4cc;--pos:#ff5a1f;--neg:#2a5bff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--neg);outline-offset:3px}
+.mo{font-family:"DM Mono",ui-monospace,monospace}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 3vw;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+header b{font:700 18px "Space Grotesk";letter-spacing:-.01em}
+header nav{display:flex;gap:22px;font:400 13px "DM Mono";text-transform:uppercase;letter-spacing:.06em}header nav a{text-decoration:none}header nav a:hover{color:var(--neg)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-bottom:1px solid var(--ink)}
+.stage{position:relative;height:calc(100vh - 58px);min-height:540px;border-right:1px solid var(--ink);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.title{position:absolute;left:3vw;top:24px;pointer-events:none;max-width:600px}
+.title{background:#f2f1ecd9;padding:8px 14px 10px;margin-left:-14px}
+.title h1{font:700 clamp(36px,5.2vw,80px)/1.02 "Space Grotesk";letter-spacing:-.03em;margin:0}
+.node{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}
+.node:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.node[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.hint{position:absolute;left:3vw;bottom:16px;font:400 12px "DM Mono";color:var(--mut);background:#f2f1ecd9;padding:4px 8px;pointer-events:none}
+.panel{padding:22px 22px 26px;display:flex;flex-direction:column;gap:18px;background:var(--bg)}
+.panel h2{font:500 12px "DM Mono";letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--mut)}
+.ctrls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{font:500 13px "DM Mono";letter-spacing:.04em;background:transparent;border:1px solid var(--ink);color:var(--ink);padding:9px 10px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;gap:8px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn i{font-style:normal;opacity:.7}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.list button{all:unset;cursor:pointer;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font:500 16px "Space Grotesk"}
+.list button:focus-visible{outline:2px solid var(--neg);outline-offset:2px}
+.list button span.q{font:400 12px "DM Mono";color:var(--mut)}
+.list button i{width:14px;height:14px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font:500 10px/1 "DM Mono";font-style:normal;color:var(--c)}
+.list button[aria-pressed=true]{color:var(--neg)}
+.info{border:1px solid var(--ink);padding:16px;background:#fff}
+.info .yr{font:400 12px "DM Mono";color:var(--mut);letter-spacing:.08em}
+.info h3{font:700 30px/1 "Space Grotesk";margin:4px 0 8px;letter-spacing:-.02em}
+.info p{margin:0 0 10px;font-size:15.5px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font:400 12.5px "DM Mono"}
+.info dt{color:var(--mut)}.info dd{margin:0}
+.leg{display:flex;gap:14px;font:400 12px "DM Mono";color:var(--mut);flex-wrap:wrap}
+.leg span{display:flex;gap:6px;align-items:center}.leg b{width:10px;height:10px;border-radius:50%;display:inline-block}
+section{max-width:1240px;margin:0 auto;padding:90px 3vw 0}
+section>h2{font:700 clamp(32px,4.4vw,60px)/1 "Space Grotesk";letter-spacing:-.03em;margin:0 0 26px}
+section>h2 small{display:block;font:400 13px "DM Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.wr{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.wr li{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.wr li span{font:400 13px "DM Mono";color:var(--mut)}.wr li span:last-child{text-align:right}
+.wr a{font-size:22px;font-weight:500;text-decoration:none;letter-spacing:-.01em}.wr a:hover{color:var(--neg)}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.ab p{font-size:clamp(20px,2.2vw,27px);line-height:1.4;margin:0;letter-spacing:-.01em}
+.ab ul{list-style:none;margin:0;padding:0;font:400 14px "DM Mono"}
+.ab li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.ab li::after{content:attr(data-v);color:var(--mut)}
+.ct{padding-bottom:100px}.ct a{font:700 clamp(30px,5.4vw,76px) "Space Grotesk";letter-spacing:-.03em;text-decoration:none;border-bottom:3px solid var(--pos);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 3vw;border-top:1px solid var(--ink);font:400 13px "DM Mono";color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:980px){.lab{grid-template-columns:1fr}.stage{border-right:0;border-bottom:1px solid var(--ink);height:72vh;min-height:460px}.ab{grid-template-columns:1fr}}
+@media(max-width:560px){.wr li{grid-template-columns:1fr;gap:2px}.wr li span:last-child{text-align:left}.wr a{font-size:19px}header nav{gap:14px;font-size:12px}.hint{display:none}.ctrls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#lab">Field</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="lab" id="lab">
+ <div class="stage" id="stage">
+  <canvas id="cv" tabindex="0" role="application" aria-roledescription="vector field" aria-label="Vector field. Four projects act as charges. Arrow keys move a probe charge, Space flips its polarity, P pauses the flow." aria-describedby="hint"></canvas>
+  <div class="title"><h1>Every project pulls. Move through the field.</h1></div>
+  <p class="hint" id="hint">Pointer = probe charge · arrows move it · Space flips · P pauses</p>
+ </div>
+ <aside class="panel" aria-label="Field controls and projects">
+  <div><h2>Controls</h2></div>
+  <div class="ctrls"><button class="btn" type="button" id="pz" aria-pressed="false">Pause flow <i>P</i></button><button class="btn" type="button" id="pol" aria-pressed="false">Probe: attract <i>␣</i></button><button class="btn" type="button" id="arr" aria-pressed="true">Arrows <i>on</i></button><button class="btn" type="button" id="rs">Reseed <i>↺</i></button></div>
+  <div class="leg" aria-label="Legend"><span><b style="background:var(--pos)"></b>source (+)</span><span><b style="background:var(--neg)"></b>sink (−)</span><span>spin = curl</span></div>
+  <div><h2>Charges</h2></div>
+  <div class="list" id="list"></div>
+  <div class="info" id="info" aria-live="polite"></div>
+ </aside>
+</div>
+
+<section id="writing" aria-labelledby="wh"><h2 id="wh"><small>Field notes</small>Writing</h2>
+ <ul class="wr">
+  <li><span>2026-11</span><a href="#writing">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>2026-09</span><a href="#writing">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>2026-06</span><a href="#writing">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>2026-03</span><a href="#writing">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul></section>
+<section id="about" aria-labelledby="ah"><h2 id="ah"><small>Initial conditions</small>About</h2>
+ <div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <ul aria-label="Skills"><li data-v="core">Design systems</li><li data-v="daily">TypeScript</li><li data-v="native">Swift</li><li data-v="native">React Native</li><li data-v="gpu">WebGL</li><li data-v="always">Accessibility</li><li data-v="hard">Offline-first sync</li></ul></div></section>
+<section id="contact" class="ct" aria-labelledby="ch"><h2 id="ch"><small>Boundary condition</small>Get in touch</h2><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>E = Σ q·r̂/r + ω·r̂⊥/r</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N=[
+ {n:'Tideline',y:'2026',u:.24,v:.56,q:1,w:.6,d:'Wayfinding and design system for a regional transit app, from tokens to React Native.'},
+ {n:'Loomwork',y:'2025',u:.63,v:.4,q:-1,w:-.8,d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.'},
+ {n:'Fieldnote',y:'2025',u:.8,v:.66,q:.7,w:-1,d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.'},
+ {n:'Murmur',y:'2024',u:.46,v:.8,q:-.8,w:1,d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.'}
+];
+const st=$('#stage'),cv=$('#cv'),cx=cv.getContext('2d'),tr=document.createElement('canvas'),tx=tr.getContext('2d');
+let W,H,dpr,parts=[],run=!reduce,arrowsOn=true,probe={x:-1,y:-1,on:false,q:1.4},sel=-1;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=rng(42);
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=st.clientWidth;H=st.clientHeight;for(const c of [cv,tr]){c.width=W*dpr;c.height=H*dpr}cx.setTransform(dpr,0,0,dpr,0,0);tx.setTransform(dpr,0,0,dpr,0,0);
+ N.forEach((n,i)=>{const b=$('#nb'+i);if(b){b.style.left=n.u*W+'px';b.style.top=n.v*H+'px'}});seed()}
+function seed(){const cnt=Math.round(W*H/850);parts=Array.from({length:cnt},()=>spawn({}));tx.clearRect(0,0,W,H)}
+function spawn(p){p.x=R()*W;p.y=R()*H;p.a=0;p.l=80+R()*160;return p}
+function field(x,y){let ex=0,ey=0;const S=Math.min(W,H);const src=N.map((n,i)=>({x:n.u*W,y:n.v*H,q:n.q*(i===sel?1.8:1),w:n.w*(i===sel?1.8:1)}));if(probe.on)src.push({x:probe.x,y:probe.y,q:-probe.q,w:0});
+ for(const s of src){const dx=x-s.x,dy=y-s.y,r2=dx*dx+dy*dy+(S*.03)**2,k=S*.18/r2;ex+=(s.q*dx-s.w*dy)*k;ey+=(s.q*dy+s.w*dx)*k}return[ex,ey]}
+function stepParts(){tx.globalCompositeOperation='destination-out';tx.fillStyle='rgba(0,0,0,.06)';tx.fillRect(0,0,W,H);tx.globalCompositeOperation='source-over';
+ tx.lineWidth=1.1;tx.strokeStyle='#11121499';tx.beginPath();
+ for(const p of parts){const[ex,ey]=field(p.x,p.y);const m=Math.hypot(ex,ey)||1e-6,sp=Math.min(3.2,.6+Math.sqrt(m)*1.4);const nx=p.x+ex/m*sp,ny=p.y+ey/m*sp;tx.moveTo(p.x,p.y);tx.lineTo(nx,ny);p.x=nx;p.y=ny;p.a++;
+  if(p.a>p.l||nx<0||ny<0||nx>W||ny>H||N.some(n=>n.q<0&&Math.hypot(nx-n.u*W,ny-n.v*H)<8)||(probe.on&&probe.q>0&&Math.hypot(nx-probe.x,ny-probe.y)<8))spawn(p)}
+ tx.stroke()}
+function draw(){cx.clearRect(0,0,W,H);cx.drawImage(tr,0,0,W,H);
+ if(arrowsOn){const g=W<600?30:34;for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g){const[ex,ey]=field(x,y);const m=Math.hypot(ex,ey);if(m<1e-4)continue;const L=Math.min(g*.42,4+m*8),a=Math.atan2(ey,ex);const al=Math.min(.85,.18+m*.9);
+  cx.save();cx.translate(x,y);cx.rotate(a);cx.strokeStyle=`rgba(17,18,20,${al})`;cx.fillStyle=cx.strokeStyle;cx.lineWidth=1.3;cx.beginPath();cx.moveTo(-L/2,0);cx.lineTo(L/2-3,0);cx.stroke();cx.beginPath();cx.moveTo(L/2,0);cx.lineTo(L/2-5,-3);cx.lineTo(L/2-5,3);cx.fill();cx.restore()}}
+ N.forEach((n,i)=>{const x=n.u*W,y=n.v*H,c=n.q>0?'#ff5a1f':'#2a5bff';cx.fillStyle='#f2f1ec';cx.strokeStyle=c;cx.lineWidth=i===sel?4:2.5;cx.beginPath();cx.arc(x,y,20,0,7);cx.fill();cx.stroke();
+  cx.fillStyle=c;cx.font='500 20px "DM Mono", monospace';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(n.q>0?'+':'−',x,y+1);
+  const sub=`q ${n.q>0?'+':''}${n.q.toFixed(1)} · ω ${n.w>0?'+':''}${n.w.toFixed(1)}`;cx.font='400 11px "DM Mono", monospace';const lw=Math.max(cx.measureText(sub).width,n.n.length*9);const lft=x+28+lw>W-6;const lx=lft?x-28:x+28;cx.textAlign=lft?'right':'left';cx.fillStyle='#f2f1ecd9';cx.fillRect(lft?lx-lw-4:lx-4,y-20,lw+8,38);cx.fillStyle='#111214';cx.font='700 15px "Space Grotesk", sans-serif';cx.fillText(n.n,lx,y-6);cx.font='400 11px "DM Mono", monospace';cx.fillStyle='#62646b';cx.fillText(sub,lx,y+11)});
+ if(probe.on){const c=probe.q>0?'#2a5bff':'#ff5a1f';cx.strokeStyle=c;cx.lineWidth=2;cx.setLineDash([4,4]);cx.beginPath();cx.arc(probe.x,probe.y,16,0,7);cx.stroke();cx.setLineDash([]);cx.fillStyle=c;cx.font='500 16px "DM Mono", monospace';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(probe.q>0?'−':'+',probe.x,probe.y+1)}}
+let raf=0;function loop(){raf=0;if(run)stepParts();draw();if(run)raf=requestAnimationFrame(loop)}
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+cv.addEventListener('pointermove',e=>{[probe.x,probe.y]=pos(e);probe.on=true;kick()});
+cv.addEventListener('pointerdown',e=>{[probe.x,probe.y]=pos(e);probe.on=true;kick()});
+cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){probe.on=false;kick()}});
+function setRun(r){run=r;$('#pz').setAttribute('aria-pressed',!r);$('#pz').firstChild.textContent=r?'Pause flow ':'Resume flow ';if(r)kick()}
+function flip(){probe.q=-probe.q;$('#pol').setAttribute('aria-pressed',probe.q<0);$('#pol').firstChild.textContent=probe.q>0?'Probe: attract ':'Probe: repel ';kick()}
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(d){e.preventDefault();if(!probe.on){probe.x=W/2;probe.y=H/2;probe.on=true}const s=e.shiftKey?60:20;probe.x=Math.max(0,Math.min(W,probe.x+d[0]*s));probe.y=Math.max(0,Math.min(H,probe.y+d[1]*s));kick()}
+ else if(e.key===' '){e.preventDefault();flip()}else if(e.key==='p'||e.key==='P'){setRun(!run)}else if(e.key==='Escape'){probe.on=false;kick()}});
+$('#pz').onclick=()=>setRun(!run);$('#pol').onclick=flip;
+$('#arr').onclick=e=>{arrowsOn=!arrowsOn;e.currentTarget.setAttribute('aria-pressed',arrowsOn);e.currentTarget.querySelector('i').textContent=arrowsOn?'on':'off';kick()};
+$('#rs').onclick=()=>{R=rng(Math.floor(Math.random()*1e9));seed();kick()};
+// node buttons + list
+st.insertAdjacentHTML('beforeend',N.map((n,i)=>`<button class="node" id="nb${i}" type="button" aria-pressed="false" aria-label="${n.n}, ${n.y}, ${n.q>0?'source':'sink'}"></button>`).join(''));
+$('#list').innerHTML=N.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="false" style="--c:${n.q>0?'var(--pos)':'var(--neg)'}"><i aria-hidden="true">${n.q>0?'+':'−'}</i><span>${n.n}</span><span class="q">${n.y}</span></button>`).join('');
+function select(i){sel=sel===i?-1:i;$$('.node').forEach((b,k)=>b.setAttribute('aria-pressed',k===sel));$$('#list button').forEach((b,k)=>b.setAttribute('aria-pressed',k===sel));info();kick()}
+function info(){const el=$('#info');if(sel<0){el.innerHTML='<span class="yr">NO CHARGE SELECTED</span><h3>Pick a project</h3><p>Select a charge to read about it. Its pull doubles while it is selected.</p>';return}
+ const n=N[sel];el.innerHTML=`<span class="yr">${n.y} · ${n.q>0?'SOURCE':'SINK'}</span><h3>${n.n}</h3><p>${n.d}</p><dl><dt>charge</dt><dd>${n.q>0?'+':''}${(n.q*1.8).toFixed(2)} (boosted)</dd><dt>curl</dt><dd>${n.w>0?'+':''}${(n.w*1.8).toFixed(2)}</dd></dl>`}
+$$('.node').forEach((b,i)=>b.onclick=()=>select(i));$$('#list button').forEach(b=>b.onclick=()=>select(+b.dataset.i));
+if(reduce){$('#pz').setAttribute('aria-pressed','true');$('#pz').firstChild.textContent='Resume flow '}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&run){run=false;cancelAnimationFrame(raf);raf=0}else if(e.isIntersecting&&$('#pz').getAttribute('aria-pressed')==='false'){run=true;kick()}}));io.observe(st);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{size();kick()},100)});
+size();info();kick();document.fonts&&document.fonts.ready.then(kick);
+</script>
+</body>
+</html>

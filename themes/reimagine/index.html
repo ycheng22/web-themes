@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Reimagine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--paper:#f5f2ee;--red:#d7261e;--mut:#6c6862;--line:#d8d3cb}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;border-bottom:2px solid var(--ink);gap:16px;flex-wrap:wrap}
+header b{font:800 20px "Jost";text-transform:uppercase;letter-spacing:.04em}header b i{color:var(--red);font-style:normal}
+header nav{display:flex;gap:20px;font:500 14px "Jost";text-transform:uppercase;letter-spacing:.08em}header nav a{text-decoration:none}header nav a:hover{color:var(--red)}
+.hero{max-width:1360px;margin:0 auto;padding:40px 4vw 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:50px;align-items:start}
+h1{font:800 clamp(46px,6.4vw,104px)/.9 "Jost";text-transform:uppercase;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.lede{font-size:18px;max-width:44ch;margin:22px 0 26px}
+.tabs{display:flex;flex-wrap:wrap;border:2px solid var(--ink);width:max-content;max-width:100%}
+.tabs button{font:700 14px "Jost";text-transform:uppercase;letter-spacing:.06em;background:none;border:0;border-right:2px solid var(--ink);padding:10px 16px;cursor:pointer;color:var(--ink)}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.info{margin-top:26px;border-top:2px solid var(--ink);padding-top:16px}
+.info h2{font:800 34px/1 "Jost";text-transform:uppercase;margin:0 0 8px}
+.info p{margin:0 0 12px;max-width:48ch}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0;font-size:14px}
+.info dt{font:500 12px "Jost";text-transform:uppercase;letter-spacing:.1em;color:var(--mut);padding-top:2px}.info dd{margin:0}
+.stage{position:sticky;top:20px}
+.poster{background:#fff;box-shadow:0 30px 60px -30px #14141466;aspect-ratio:4/5}
+.poster svg{display:block;width:100%;height:100%}
+.dial{margin-top:16px}
+.dial .ends{display:flex;justify-content:space-between;font:700 13px "Jost";text-transform:uppercase;letter-spacing:.1em}
+.dial .ends span:last-child{color:var(--red)}
+.track{position:relative;height:44px;margin-top:6px;cursor:pointer;touch-action:none;outline:none}
+.track::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;background:var(--ink)}
+.track .fill{position:absolute;left:0;top:18px;height:8px;background:var(--red);width:var(--t,0%)}
+.track .knob{position:absolute;top:6px;left:var(--t,0%);width:32px;height:32px;margin-left:-16px;background:var(--red);transform:rotate(45deg);border:3px solid var(--ink)}
+.track:focus-visible .knob{box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--ink)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{font:700 14px "Jost";text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--ink);background:var(--paper);padding:9px 16px;cursor:pointer;color:var(--ink)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.pct{font:500 13px "Golos Text";color:var(--mut);margin-left:auto;align-self:center}
+section{max-width:1360px;margin:0 auto;padding:90px 4vw 0}
+section>h2{font:800 clamp(38px,5vw,76px)/.9 "Jost";text-transform:uppercase;margin:0 0 30px;display:flex;gap:16px;align-items:center}
+section>h2::before{content:"";width:.5em;height:.5em;background:var(--red);flex:none;transform:rotate(-18deg)}
+.man{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.man div{padding:20px 20px 24px 0;border-right:2px solid var(--ink)}
+.man div+div{padding-left:20px}.man div:last-child{border-right:0}
+.man b{font:800 46px/1 "Jost";color:var(--red);display:block}
+.man h3{font:700 20px "Jost";text-transform:uppercase;margin:6px 0}
+.man p{margin:0;font-size:15px}
+.wr{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.wr li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;padding:16px 0;border-bottom:1px solid var(--ink);align-items:baseline}
+.wr span{font:500 13px "Jost";text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.wr a{font:700 clamp(20px,2vw,28px)/1.15 "Jost";text-decoration:none}.wr a:hover{color:var(--red)}
+.ab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:50px}
+.ab p{font:500 clamp(22px,2.3vw,32px)/1.3 "Jost";margin:0}
+.sk{display:flex;flex-wrap:wrap;gap:0;align-content:start;border-left:2px solid var(--ink);border-top:2px solid var(--ink)}
+.sk span{font:700 14px "Jost";text-transform:uppercase;padding:10px 14px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.sk span:nth-child(3n+1){background:var(--ink);color:var(--paper)}
+.ct{padding-bottom:90px}
+.ct a{display:inline-block;font:800 clamp(28px,5vw,74px)/1 "Jost";text-transform:uppercase;background:var(--red);color:#fff;padding:14px 22px;text-decoration:none;transform:rotate(-3deg);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 4vw;border-top:2px solid var(--ink);font-size:13px;color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.tabs{width:auto}.stage{position:static}.man{grid-template-columns:1fr}.man div{border-right:0;border-bottom:2px solid var(--ink);padding-left:0!important}.ab{grid-template-columns:1fr}.wr li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai <i>/</i> reimagined</b><nav aria-label="Main"><a href="#work">Work</a><a href="#method">Method</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="hero" id="work">
+ <div>
+  <h1>From the brief <span>to the build.</span></h1>
+  <p class="lede">I'm Juno Arai, a designer-engineer in Lisbon. Every project starts as a grey wireframe that does what it was asked. Drag the dial to see what it became.</p>
+  <div class="tabs" role="tablist" aria-label="Projects" id="tabs"></div>
+  <div class="info" id="info" role="tabpanel"></div>
+ </div>
+ <div class="stage">
+  <div class="poster"><svg id="pst" viewBox="0 0 800 1000" role="img" aria-labelledby="pstt"><title id="pstt">Poster</title></svg></div>
+  <div class="dial">
+   <div class="ends" aria-hidden="true"><span>As briefed</span><span>As built</span></div>
+   <div class="track" id="track" tabindex="0" role="slider" aria-label="Reimagine: from the brief to the build" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="As briefed"><span class="fill"></span><span class="knob"></span></div>
+   <div class="row"><button class="btn red" type="button" id="go">Reimagine</button><button class="btn" type="button" id="back">Back to brief</button><span class="pct" id="pct">0% built</span></div>
+  </div>
+ </div>
+</div>
+
+<section id="method" aria-labelledby="mh"><h2 id="mh">Method</h2>
+ <div class="man">
+  <div><b>01</b><h3>Honour the brief</h3><p>The wireframe is a contract. Every box in it ends up in the build, even if it moves.</p></div>
+  <div><b>02</b><h3>Then break the grid</h3><p>Hierarchy is a decision. Angles, scale and one loud colour carry it further than another font.</p></div>
+  <div><b>03</b><h3>Ship the poster</h3><p>The design file and the build are the same thing, made by the same hands.</p></div>
+ </div>
+</section>
+
+<section id="writing" aria-labelledby="wh"><h2 id="wh">Writing</h2>
+ <ul class="wr">
+  <li><span>Nov 2026</span><a href="#writing">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>Sep 2026</span><a href="#writing">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>Jun 2026</span><a href="#writing">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>Mar 2026</span><a href="#writing">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul>
+</section>
+
+<section id="about" aria-labelledby="ah"><h2 id="ah">About</h2>
+ <div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <div class="sk" aria-label="Skills"><span>Design systems</span><span>TypeScript</span><span>Swift</span><span>React Native</span><span>WebGL</span><span>Accessibility</span><span>Offline-first sync</span></div></div>
+</section>
+
+<section id="contact" class="ct" aria-labelledby="ch"><h2 id="ch">Brief me</h2><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Reimagined in Lisbon</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+ {n:'Tideline',y:'2026',d:'Wayfinding and design system for a regional transit app, from tokens to React Native.',k:'Design system',t:'14 months',a:-18,c:[560,300],R:220,sw:false},
+ {n:'Loomwork',y:'2025',d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.',k:'Creative tool',t:'7 months',a:-34,c:[190,210],R:150,sw:true},
+ {n:'Fieldnote',y:'2025',d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.',k:'Offline-first app',t:'9 months',a:12,c:[600,740],R:250,sw:false},
+ {n:'Murmur',y:'2024',d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.',k:'Voice prototype',t:'5 months',a:-45,c:[600,840],R:140,sw:true}
+];
+const svg=$('#pst');const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+el('rect',{width:800,height:1000,fill:'#f5f2ee'});
+const grid=el('g',{stroke:'#c9c3b8','stroke-width':1});for(let i=0;i<=12;i++){const x=60+i*680/12;el('line',{x1:x,y1:40,x2:x,y2:960},grid)}
+const E={};
+['circle','band','bar0','bar1','bar2','img','title','sub','label'].forEach(k=>{
+ const g=el('g',{});E[k]={g};
+ if(k==='circle')E[k].s=el('circle',{r:1},g);
+ else if(k==='title'||k==='sub'||k==='label')E[k].s=el('text',{'text-anchor':'middle','dominant-baseline':'middle'},g);
+ else E[k].s=el('rect',{},g);
+ if(k==='img'){E[k].x=el('path',{fill:'none',stroke:'#9a9a9a','stroke-width':2},g)}
+});
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{const A=hex(a),B=hex(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const L=(a,b,t)=>a+(b-a)*t;
+function states(p){
+ const W='#f5f2ee',G='#9a9a9a',R='#d7261e',K='#141414',a=p.a,rad=a*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad),vx=-uy,vy=ux;
+ const at=(cx,cy,u,v)=>[cx+u*ux+v*vx,cy+u*uy+v*vy];
+ const [tx,ty]=at(400,560,0,0);
+ const A={
+  label:{x:150,y:90,w:0,h:0,r:0,fill:G,fs:18},title:{x:400,y:220,r:0,fill:G,fs:64},sub:{x:400,y:286,r:0,fill:G,fs:20},
+  img:{x:400,y:530,w:680,h:340,r:0,fill:W,stroke:G},bar0:{x:400,y:760,w:680,h:14,r:0,fill:'#d8d3cb'},bar1:{x:400,y:800,w:680,h:14,r:0,fill:'#d8d3cb'},bar2:{x:340,y:840,w:560,h:14,r:0,fill:'#d8d3cb'},
+  circle:{x:700,y:92,R:34,r:0,fill:W,stroke:G},band:{x:400,y:920,w:680,h:56,r:0,fill:W,stroke:G}};
+ const b0=at(400,560,-30,-190),b1=at(400,560,-10,-150),b2=at(400,560,10,-110),band=at(400,560,0,120),img=at(400,560,250,260),sub=at(400,560,-40,70);
+ const B={
+  label:{x:56,y:500,r:-90,fill:K,fs:18},title:{x:tx,y:ty,r:a,fill:K,fs:p.n.length>8?124:136},sub:{x:sub[0],y:sub[1],r:a,fill:K,fs:24},
+  img:{x:img[0],y:img[1],w:200,h:200,r:a+45,fill:p.sw?R:K,stroke:K},bar0:{x:b0[0],y:b0[1],w:520,h:26,r:a,fill:K},bar1:{x:b1[0],y:b1[1],w:420,h:26,r:a,fill:K},bar2:{x:b2[0],y:b2[1],w:300,h:26,r:a,fill:K},
+  circle:{x:p.c[0],y:p.c[1],R:p.R,r:0,fill:p.sw?K:R,stroke:p.sw?K:R},band:{x:band[0],y:band[1],w:1300,h:110,r:a,fill:p.sw?K:R,stroke:p.sw?K:R}};
+ return[A,B];
+}
+let cur=0,t=0,ST=states(P[0]),anim=0;
+function render(){
+ const e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,[A,B]=ST,p=P[cur];
+ grid.setAttribute('opacity',(.7*(1-e)).toFixed(2));
+ for(const k in E){const a=A[k],b=B[k],o=E[k],x=L(a.x,b.x,e),y=L(a.y,b.y,e),r=L(a.r,b.r,e);o.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)})`);
+  if(k==='circle'){o.s.setAttribute('r',L(a.R,b.R,e).toFixed(1));o.s.setAttribute('fill',mix(a.fill,b.fill,e));o.s.setAttribute('stroke',mix(a.stroke,b.stroke,e));o.s.setAttribute('stroke-width',2);o.s.setAttribute('stroke-dasharray',e<.5?'6 5':'none')}
+  else if(o.s.tagName==='text'){o.s.setAttribute('fill',mix(a.fill,b.fill,e));o.s.setAttribute('font-size',L(a.fs,b.fs,e).toFixed(1));o.s.setAttribute('font-family','Jost, Futura, sans-serif');o.s.setAttribute('font-weight',e>.5?800:500);o.s.setAttribute('letter-spacing',k==='title'?(-2*e).toFixed(1):2);o.s.setAttribute('stroke','#f5f2ee');o.s.setAttribute('stroke-width',(k==='label'?0:5*e).toFixed(1));o.s.setAttribute('paint-order','stroke');o.s.setAttribute('stroke-linejoin','round');
+   o.s.textContent=k==='title'?(e>.5?p.n.toUpperCase():p.n):k==='sub'?(e>.5?(p.y+' · '+p.k).toUpperCase():p.k+', '+p.y):(e>.5?'JUNO ARAI · LISBON':'Logo / name')}
+  else{const w=L(a.w,b.w,e),h=L(a.h,b.h,e);o.s.setAttribute('x',-w/2);o.s.setAttribute('y',-h/2);o.s.setAttribute('width',w);o.s.setAttribute('height',h);o.s.setAttribute('fill',mix(a.fill,b.fill,e));if(a.stroke){o.s.setAttribute('stroke',mix(a.stroke,b.stroke||b.fill,e));o.s.setAttribute('stroke-width',2);o.s.setAttribute('stroke-dasharray',e<.5?'6 5':'none')}
+   if(k==='img'){o.x.setAttribute('d',`M${-w/2} ${-h/2}L${w/2} ${h/2}M${w/2} ${-h/2}L${-w/2} ${h/2}`);o.x.setAttribute('opacity',(1-e*1.6).toFixed(2))}}
+ }
+ const pc=Math.round(t*100),tr=$('#track');tr.style.setProperty('--t',pc+'%');tr.setAttribute('aria-valuenow',pc);tr.setAttribute('aria-valuetext',pc===0?'As briefed':pc===100?'As built':pc+'% built');
+ $('#pct').textContent=pc+'% built';$('#pstt').textContent=`${p.n} poster, ${pc===0?'as a grey wireframe':pc===100?'as a constructivist poster':pc+'% of the way from wireframe to poster'}`;
+}
+function setT(v){t=Math.max(0,Math.min(1,v));render()}
+function tween(to){cancelAnimationFrame(anim);if(reduce){setT(to);return}const from=t,t0=performance.now(),dur=1100*Math.abs(to-from)+1;const f=now=>{const k=Math.min(1,(now-t0)/dur);setT(from+(to-from)*k);if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+$('#go').onclick=()=>tween(1);$('#back').onclick=()=>tween(0);
+const tr=$('#track');
+const fromX=e=>{const r=tr.getBoundingClientRect();return(e.clientX-r.left)/r.width};
+tr.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);tr.setPointerCapture(e.pointerId);setT(fromX(e));tr.onpointermove=ev=>setT(fromX(ev))});
+tr.addEventListener('pointerup',()=>tr.onpointermove=null);
+tr.addEventListener('keydown',e=>{const k={ArrowRight:.05,ArrowUp:.05,ArrowLeft:-.05,ArrowDown:-.05,PageUp:.25,PageDown:-.25}[e.key];if(k!=null){e.preventDefault();cancelAnimationFrame(anim);setT(Math.round((t+k)*20)/20)}else if(e.key==='Home'){e.preventDefault();setT(0)}else if(e.key==='End'){e.preventDefault();setT(1)}});
+const tabs=$('#tabs');tabs.innerHTML=P.map((p,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="info" aria-selected="${i===0}" tabindex="${i?-1:0}">${p.n}</button>`).join('');
+function pick(i,focus){cur=i;ST=states(P[i]);$$('#tabs button').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(focus)$('#tab'+i).focus();
+ const p=P[i];$('#info').setAttribute('aria-labelledby','tab'+i);$('#info').innerHTML=`<h2>${p.n}</h2><p>${p.d}</p><dl><dt>Year</dt><dd>${p.y}</dd><dt>Type</dt><dd>${p.k}</dd><dt>Duration</dt><dd>${p.t}</dd></dl>`;render()}
+$$('#tabs button').forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+P.length)%P.length,true)}}});
+pick(0);setT(0);
+</script>
+</body>
+</html>

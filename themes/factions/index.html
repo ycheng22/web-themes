@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Factions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--s:50;--bg:#e4e2dc;--ink:#121212;--mut:#6b6a66;--line:#c9c6bf;--acc:#4b4bff;--card:#efeee9}
+body.form{--bg:#efe6d8;--ink:#23180f;--mut:#80705f;--line:#dccdb8;--acc:#c2410c;--card:#f7f0e5}
+body.func{--bg:#0b0d0c;--ink:#d9ffe1;--mut:#7c9a84;--line:#1f2a23;--acc:#7dff5a;--card:#111613}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "IBM Plex Mono",ui-monospace,monospace;transition:background .6s,color .6s;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.serif{font-family:"Fraunces",Georgia,serif}
+header{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 3vw;color:#fff;mix-blend-mode:difference;font:600 13px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+header b{font:800 18px "Syne",sans-serif;letter-spacing:0;text-transform:none}
+header nav{display:flex;gap:18px}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline}
+#tag{padding:3px 9px;border:1px solid currentColor;border-radius:99px}
+.split{position:relative;height:100vh;min-height:560px;overflow:hidden;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.pane{position:absolute;inset:0}
+.pane .in{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:80px 4vw 250px;overflow:hidden;transition:opacity .3s}
+.b{background:#0b0d0c;color:#d9ffe1;background-image:linear-gradient(#1a231d 1px,transparent 1px),linear-gradient(90deg,#1a231d 1px,transparent 1px);background-size:40px 40px}
+.b .in{right:0;width:calc(100% - var(--s)*1%);align-items:flex-end;text-align:right}
+.a{background:#efe6d8;color:#23180f;clip-path:inset(0 calc(100% - var(--s)*1%) 0 0);z-index:2}
+.a .in{left:0;width:calc(var(--s)*1%)}
+.a .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.k{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.a .k{color:#c2410c}.b .k{color:#7dff5a}
+.pane h2{margin:0;font-size:clamp(40px,7vw,108px);line-height:.92;font-weight:400;max-width:9ch}
+.a h2{font-family:"Fraunces",serif;font-style:italic;font-weight:300}
+.b h2{font:600 clamp(34px,6vw,92px)/.95 "IBM Plex Mono",monospace;letter-spacing:-.04em}
+.pane p.l{max-width:34ch;margin:18px 0 0;font-size:16px}
+.a p.l{font-family:"Fraunces",serif;font-size:19px}
+.b .coords{position:absolute;top:70px;right:4vw;font-size:12px;color:#7c9a84}
+.a .sig{position:absolute;bottom:34px;left:4vw;font:italic 15px "Fraunces",serif;color:#80705f}
+.name{position:absolute;z-index:5;left:50%;bottom:92px;transform:translateX(-50%);margin:0;font:800 clamp(44px,8.4vw,150px)/.85 "Syne",sans-serif;color:#fff;mix-blend-mode:difference;pointer-events:none;white-space:nowrap;letter-spacing:-.02em}
+.div{position:absolute;z-index:6;top:0;bottom:0;left:calc(var(--s)*1%);width:44px;margin-left:-22px;cursor:ew-resize;display:grid;place-items:center}
+.div::before{content:"";position:absolute;top:0;bottom:0;left:21px;width:2px;background:#fff;mix-blend-mode:difference}
+.div span{position:relative;width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font:700 15px "IBM Plex Mono";box-shadow:0 6px 20px #0005}
+.pick{position:absolute;z-index:7;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:8px;background:#0008;padding:6px;border-radius:99px;backdrop-filter:blur(6px)}
+.pick button{font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;border:0;border-radius:99px;padding:9px 14px;background:transparent;color:#fff;cursor:pointer}
+.pick button:hover,.pick button[aria-pressed=true]{background:#fff;color:#111}
+main{max-width:1180px;margin:0 auto;padding:0 4vw}
+section.blk{padding:90px 0 20px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
+.hd h3{margin:0;font:800 clamp(28px,4vw,48px)/1 "Syne",sans-serif}
+.hd span{color:var(--mut);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);padding:24px;border-radius:4px;transition:background .6s,border-color .6s}
+.card .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h4{margin:0;font:700 26px "Syne",sans-serif}
+.card .y{color:var(--mut);font-size:13px}
+.card .d{color:var(--mut);font-size:14px;margin:6px 0 16px}
+.rd{display:grid;gap:12px}
+.rd p{margin:0;padding:12px 14px;border-radius:3px;font-size:15px;transition:opacity .4s}
+.rd .rf{background:#efe6d8;color:#23180f;font:400 17px/1.45 "Fraunces",serif}
+.rd .rn{background:#0b0d0c;color:#d9ffe1;font-size:14px}
+.rd small{display:block;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+body.form .rn,body.func .rf{display:none}
+.wr{list-style:none;margin:0;padding:0}
+.wr li{display:grid;grid-template-columns:110px 1fr 70px;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.wr a{text-decoration:none;font-size:18px}.wr a:hover{color:var(--acc)}
+body.form .wr a{font-family:"Fraunces",serif;font-size:21px}
+.wr .m{color:var(--mut);font-size:13px}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.about p{margin:0;font-size:19px}body.form .about p{font-family:"Fraunces",serif;font-size:24px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:13px}
+.ct{padding:110px 0 60px;text-align:center}
+.ct p{color:var(--mut);margin:0 0 10px}
+.ct a{font:800 clamp(30px,6.4vw,84px)/1 "Syne",sans-serif;text-decoration:none;word-break:break-word}
+.ct a:hover{color:var(--acc)}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 4vw;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+@media(max-width:760px){
+ .split{cursor:default}
+ .div{touch-action:none}
+ .b .in{top:auto;bottom:0;right:0;left:0;width:auto;height:calc(100% - var(--s)*1%);justify-content:flex-end;padding:20px 6vw 96px}
+ .a{clip-path:inset(0 0 calc(100% - var(--s)*1%) 0)}
+ .a .in{left:0;right:0;width:auto;height:calc(var(--s)*1%);justify-content:flex-start;padding:76px 6vw 20px}
+ .div{left:0;right:0;width:auto;height:44px;margin:-22px 0 0;top:calc(var(--s)*1%);bottom:auto;cursor:ns-resize}
+ .div::before{left:0;right:0;top:21px;bottom:auto;width:auto;height:2px}
+ .pane h2{font-size:clamp(30px,10vw,44px)}.pane p.l{font-size:14px;margin-top:10px}.a p.l{font-size:16px}
+ .name{font-size:15vw;top:auto;bottom:0;transform:translate(-50%,0);opacity:0}
+ .b .coords,.a .sig{display:none}
+ header nav{display:none}
+ .cards{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}
+ .wr li{grid-template-columns:minmax(0,1fr) 54px}.wr li .m:first-child{display:none}
+ .pick{bottom:16px;max-width:calc(100% - 24px)}.pick button{padding:8px 10px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="both">
+<header><b>Juno Arai</b><nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav><span id="tag" aria-live="polite">Balanced</span></header>
+<section class="split" id="split" aria-label="Choose a side: Form or Function">
+ <div class="pane b"><div class="in"><p class="k">Faction 02 · Function</p><h2>It has to work.</h2><p class="l">Offline, at scale, on a three-year-old phone with one bar of signal. TypeScript, Swift and React Native until the build is green.</p></div><span class="coords" aria-hidden="true">38.7223° N · 9.1393° W · build 2026.12</span></div>
+ <div class="pane a"><span class="blob" style="width:42vmin;height:42vmin;left:8%;top:14%;background:#f4b38a"></span><span class="blob" style="width:28vmin;height:28vmin;left:30%;top:58%;background:#e9c79a"></span><div class="in"><p class="k">Faction 01 · Form</p><h2>It has to feel right.</h2><p class="l">Interfaces that feel inevitable: the type, the motion, the empty states, the moment a tired commuter stops reading.</p></div><span class="sig" aria-hidden="true">— a designer's reading</span></div>
+ <p class="name" aria-hidden="true">Juno Arai</p>
+ <div class="div" id="div" role="slider" tabindex="0" aria-label="Balance between Form and Function" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Balanced"><span aria-hidden="true">↔</span></div>
+ <div class="pick" role="group" aria-label="Join a faction"><button data-v="88">Join Form</button><button data-v="50" aria-pressed="true">Both</button><button data-v="12">Join Function</button></div>
+</section>
+<h1 class="serif" style="position:absolute;left:-9999px">Juno Arai, designer and engineer in Lisbon</h1>
+<main>
+<section class="blk" id="work"><div class="hd"><h3>Work, two readings</h3><span>Drag the divider to switch faction</span></div><div class="cards" id="cards"></div></section>
+<section class="blk" id="writing"><div class="hd"><h3>Writing</h3><span>04 essays</span></div><ul class="wr" id="wr"></ul></section>
+<section class="blk" id="about"><div class="hd"><h3>About</h3><span>Lisbon · UTC+0</span></div><div class="about"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p><ul class="chips"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div></section>
+<section class="ct" id="contact"><p>Pick a side, or don't. Both are on the invoice.</p><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span id="ft">Faction: balanced</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+ ['Tideline','2026','Design system','Wayfinding and design system for a regional transit app, from tokens to React Native.','A wayfinding language where every line has a colour, a shape and a sound, so a tired commuter never reads twice.','One token source compiled to iOS, Android and web. 214 components, no hard-coded colours, screen-reader routes tested on every release.'],
+ ['Loomwork','2025','Creative tool','A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.','Wiring noise to colour should feel like weaving, not programming. Nodes are threads and the canvas is the loom.','A graph compiler that emits GLSL every frame, with typed sockets and undo across ten thousand nodes.'],
+ ['Fieldnote','2025','Offline-first','Offline-first notebook for field researchers. Two devices, no signal, no conflicts.','A notebook that looks like the paper one researchers already trust, down to the pencil smudge.','CRDT-backed records that merge between two devices with no signal and no conflicts.'],
+ ['Murmur','2024','Voice prototype','A voice interface for kitchens, prototyped on-device for wet hands and no network.','A voice that answers in half a sentence, because your hands are covered in flour.','Wake word and intent parsing on the device, no network, about 300 ms to first response.']];
+$('#cards').innerHTML=P.map(p=>`<article class="card"><div class="t"><h4>${p[0]}</h4><span class="y">${p[1]} · ${p[2]}</span></div><p class="d">${p[3]}</p><div class="rd"><p class="rf"><small>Form reading</small>${p[4]}</p><p class="rn"><small>Function reading</small>${p[5]}</p></div></article>`).join('');
+const W=[['Tokens are an API, so version them','Nov 2026','9 min'],['What a transit app taught me about empty states','Sep 2026','6 min'],['Offline-first without the word “sync”','Jun 2026','12 min'],['Designing for wet hands and no network','Mar 2026','7 min']];
+$('#wr').innerHTML=W.map(w=>`<li><span class="m">${w[1]}</span><a href="#writing">${w[0]}</a><span class="m">${w[2]}</span></li>`).join('');
+const split=$('#split'),div=$('#div'),root=document.documentElement;
+let s=50,goal=50,raf=0;
+const mob=()=>matchMedia('(max-width:760px)').matches;
+function apply(v){s=Math.max(4,Math.min(96,v));split.style.setProperty('--s',s.toFixed(2));
+ const f=s>=65?'form':s<=35?'func':'both';if(document.body.className!==f){document.body.className=f;const lbl={form:'Form',func:'Function',both:'Balanced'}[f];$('#tag').textContent=lbl;$('#ft').textContent='Faction: '+lbl.toLowerCase()}
+ div.setAttribute('aria-valuenow',Math.round(s));div.setAttribute('aria-valuetext',f==='both'?'Balanced':(f==='form'?'Form':'Function')+' '+Math.round(f==='form'?s:100-s)+'%');
+ $('.a .in').style.opacity=s<22?0:1;$('.b .in').style.opacity=s>78?0:1;
+ $$('.pick button').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(+b.dataset.v-s)<1)))}
+function tween(){const d=goal-s;if(Math.abs(d)<.1){apply(goal);raf=0;return}apply(s+d*.14);raf=requestAnimationFrame(tween)}
+function go(v,anim=true){goal=Math.max(4,Math.min(96,v));if(!anim||reduce){apply(goal);return}if(!raf)raf=requestAnimationFrame(tween)}
+let drag=false;
+function fromEv(e){const r=split.getBoundingClientRect();return mob()?(e.clientY-r.top)/r.height*100:(e.clientX-r.left)/r.width*100}
+split.addEventListener('pointerdown',e=>{if(e.target.closest('.pick'))return;if(mob()&&!e.target.closest('.div'))return;drag=true;split.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);raf=0;goal=fromEv(e);apply(goal)});
+split.addEventListener('pointermove',e=>{if(drag){goal=fromEv(e);apply(goal)}});
+split.addEventListener('pointerup',()=>drag=false);split.addEventListener('pointercancel',()=>drag=false);
+div.addEventListener('keydown',e=>{const st=e.shiftKey?15:5;const m={ArrowLeft:-st,ArrowDown:mob()?st:-st,ArrowRight:st,ArrowUp:mob()?-st:st}[e.key];
+ if(m!==undefined){e.preventDefault();go(goal+m,false)}else if(e.key==='Home'){e.preventDefault();go(4)}else if(e.key==='End'){e.preventDefault();go(96)}});
+$$('.pick button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.v)));
+apply(50);
+</script>
+</body>
+</html>

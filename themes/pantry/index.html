@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Pantry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--broth:#f7efe2;--soy:#3a2418;--nori:#1f3a2e;--chili:#e0412a;--yolk:#f6b41a;--mut:#7d6a5a;--line:#e3d4bd}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--broth);color:var(--soy);font:400 17px/1.55 "Lexend",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--chili);outline-offset:3px}
+.bg{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw}
+header b{font:400 24px "Bagel Fat One",sans-serif;color:var(--chili)}
+header nav{display:flex;gap:18px;font-weight:600;font-size:15px}header nav a{text-decoration:none}header nav a:hover{color:var(--chili)}
+.hero{max-width:1200px;margin:0 auto;padding:20px 4vw 10px;text-align:center}
+.hero h1{font:400 clamp(40px,6.6vw,96px)/.95 "Bagel Fat One",sans-serif;margin:0;color:var(--soy)}
+.hero h1 span{color:var(--chili)}
+.hero p{max-width:52ch;margin:16px auto 0;font-size:19px;color:var(--mut)}
+.kitchen{max-width:1240px;margin:30px auto 0;padding:0 4vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+.shelf,.menu{background:#fff;border-radius:22px;padding:20px;box-shadow:0 2px 0 var(--line),0 18px 40px #3a24180f}
+.shelf h2,.menu h2{font:400 26px "Bagel Fat One",sans-serif;margin:0 0 4px}
+.shelf p.s,.menu p.s{margin:0 0 14px;color:var(--mut);font-size:14px}
+.jars{display:flex;flex-wrap:wrap;gap:8px}
+.jar{font:600 14px "Lexend",sans-serif;border:2px solid var(--soy);border-radius:14px;background:var(--c,#fff);color:var(--soy);padding:8px 12px;cursor:grab;touch-action:none;user-select:none;transition:transform .15s}
+.jar:hover{transform:translateY(-2px) rotate(-2deg)}
+.jar[aria-disabled=true]{opacity:.35;cursor:default;transform:none}
+.ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%) rotate(-6deg);box-shadow:0 12px 24px #0003}
+.station{text-align:center}
+.bowl{position:relative;width:min(380px,82vw);aspect-ratio:1/.78;margin:10px auto 0}
+.bowl .rim{position:absolute;left:0;right:0;top:0;height:42%;border-radius:50%;background:radial-gradient(ellipse at 50% 55%,#c77a3a 0 52%,#a85f2b 60%,#2b1a12 61%,#2b1a12 66%,#e9e0d0 67%);box-shadow:inset 0 -6px 0 #0002;z-index:2;overflow:hidden}
+.bowl .body{position:absolute;left:3%;right:3%;top:20%;bottom:0;border-radius:0 0 50% 50%/0 0 72% 72%;background:linear-gradient(90deg,#c6bfb2,#f5f1ea 35%,#e4dccd 70%,#a8a092);z-index:1}
+.bowl .band{position:absolute;left:3%;right:3%;top:48%;height:12%;background:repeating-linear-gradient(90deg,var(--chili) 0 10px,transparent 10px 22px);opacity:.75;z-index:1;border-radius:0 0 50% 50%/0 0 30% 30%}
+.bowl.over .rim{box-shadow:0 0 0 5px var(--yolk)}
+.float{position:absolute;z-index:3;font:600 12px "Lexend";background:var(--c,#fff);border:2px solid var(--soy);border-radius:10px;padding:3px 8px;cursor:pointer;animation:bob 2.4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-4px) rotate(3deg)}}
+.steam{position:absolute;left:50%;top:-80px;transform:translateX(-50%);width:160px;height:100px;opacity:0;z-index:4;pointer-events:none}
+.steam path{fill:none;stroke:#bba892;stroke-width:5;stroke-linecap:round;stroke-dasharray:6 10;animation:rise 1.6s linear infinite}
+@keyframes rise{to{stroke-dashoffset:-64}}
+.cooking .steam{opacity:1;transition:opacity .3s}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.btn{font:400 20px "Bagel Fat One",sans-serif;background:var(--chili);color:#fff;border:0;border-radius:16px;padding:12px 22px;cursor:pointer;box-shadow:0 5px 0 #9e2716}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9e2716}
+.btn.alt{background:#fff;color:var(--soy);box-shadow:0 5px 0 var(--line);border:2px solid var(--line);font-size:16px}
+.say{min-height:52px;margin:14px auto 0;max-width:40ch;font-size:15px;color:var(--mut)}
+.say b{color:var(--soy)}
+.dish{border-top:2px dashed var(--line);padding:12px 0}
+.dish:first-of-type{border-top:0}
+.dish h3{margin:0;font:400 22px "Bagel Fat One",sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.dish h3 small{font:600 12px "Lexend";color:var(--mut)}
+.dish p{margin:4px 0 0;font-size:14px}
+.dish .rx{font-size:12px;color:var(--mut);margin-top:6px}
+.dish.lock h3{color:#cbbba5}.dish.lock p{color:#b4a48d}
+.dish.new{animation:serve .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes serve{from{transform:scale(.8);opacity:0}}
+main{max-width:1100px;margin:0 auto;padding:60px 4vw 0}
+.sec{padding:50px 0;border-top:3px dotted var(--line)}
+.sec h2{font:400 clamp(30px,4vw,46px) "Bagel Fat One",sans-serif;margin:0 0 20px}
+.wr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wr li{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 2px 0 var(--line)}
+.wr a{text-decoration:none;font-weight:600;font-size:18px}.wr a:hover{color:var(--chili)}
+.wr span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.ab p{font-size:22px;line-height:1.5;margin:0;max-width:44ch}
+.ct{text-align:center;padding:80px 0}
+.ct a{font:400 clamp(28px,5.4vw,68px)/1.05 "Bagel Fat One",sans-serif;color:var(--chili);text-decoration:none;word-break:break-word}.ct a:hover{text-decoration:underline}
+.ct p{color:var(--mut);margin:0 0 10px}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 4vw;color:var(--mut);font-size:14px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:900px){.kitchen{grid-template-columns:minmax(0,1fr)}.station{order:-1}.wr{grid-template-columns:minmax(0,1fr)}header nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Sections"><a href="#kitchen">Kitchen</a><a href="#writing">Recipes</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<section class="hero"><h1>Good products are <span>a few honest ingredients.</span></h1><p>I'm Juno, a designer-engineer in Lisbon. Drag ingredients into the bowl (or press them), then cook. Find all four dishes on the menu.</p></section>
+<section class="kitchen" id="kitchen" aria-label="Kitchen">
+ <div class="shelf"><h2>Pantry</h2><p class="s">Skills, stocked daily</p><div class="jars" id="jars" role="group" aria-label="Ingredients: press to add to the bowl"></div></div>
+ <div class="station">
+  <div class="bowl" id="bowl" aria-label="Bowl"><svg class="steam" viewBox="0 0 160 100" aria-hidden="true"><path d="M40 96 C 20 70, 60 50, 40 20"/><path d="M80 96 C 60 66, 100 46, 80 6"/><path d="M120 96 C 100 70, 140 50, 120 20"/></svg><div class="rim"></div><div class="body"></div><div class="band"></div><div id="floats"></div></div>
+  <div class="btns"><button class="btn" id="cook">Cook</button><button class="btn alt" id="empty">Empty bowl</button><button class="btn alt" id="serve">Serve the whole menu</button></div>
+  <p class="say" id="say" aria-live="polite">The bowl is empty. Try <b>Swift</b>, <b>Offline sync</b> and <b>Research</b>.</p>
+ </div>
+ <div class="menu"><h2>Menu</h2><p class="s"><span id="cnt">0</span> of 4 dishes discovered</p><div id="dishes"></div></div>
+</section>
+<main>
+<section class="sec" id="writing"><h2>Recipe cards</h2><ul class="wr" id="wr"></ul></section>
+<section class="sec ab" id="about"><h2>About the cook</h2><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p></section>
+<section class="ct" id="contact"><p>Bring your own ingredients. I'll bring the bowl.</p><a href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Cooked in Lisbon</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ING={'Tokens':'#ffe7a8','React Native':'#cfe8ff','Accessibility':'#d7f2d2','WebGL':'#ffd2c8','TypeScript':'#d9dcff','Prototyping':'#ffe0f0','Swift':'#ffd9b8','Offline sync':'#e2f0c9','Research':'#f0e6d6','Voice':'#e8d9ff'};
+const D=[
+ {t:'Tideline',y:'2026',x:['Tokens','React Native','Accessibility'],d:'Wayfinding and design system for a regional transit app, from tokens to React Native.'},
+ {t:'Loomwork',y:'2025',x:['WebGL','TypeScript','Prototyping'],d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.'},
+ {t:'Fieldnote',y:'2025',x:['Swift','Offline sync','Research'],d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.'},
+ {t:'Murmur',y:'2024',x:['Swift','Voice','Prototyping'],d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.'}];
+const found=new Set();let bowl=[];
+$('#jars').innerHTML=Object.keys(ING).map(k=>`<button class="jar" style="--c:${ING[k]}" data-k="${k}">${k}</button>`).join('');
+function renderMenu(){$('#dishes').innerHTML=D.map((d,i)=>found.has(i)?`<div class="dish${renderMenu.fresh===i?' new':''}"><h3>${d.t}<small>${d.y}</small></h3><p>${d.d}</p><p class="rx">${d.x.join(' + ')}</p></div>`:`<div class="dish lock"><h3>???<small>locked</small></h3><p>${d.x.length} ingredients. One of them is <b>${d.x[i%3]}</b>.</p></div>`).join('');$('#cnt').textContent=found.size;renderMenu.fresh=-1}
+function renderBowl(){const f=$('#floats');f.innerHTML='';bowl.forEach((k,i)=>{const b=document.createElement('button');b.className='float';b.style.setProperty('--c',ING[k]);const ang=i/Math.max(1,bowl.length)*Math.PI*2+.6;b.style.left=(42+Math.cos(ang)*22)+'%';b.style.top=(10+Math.sin(ang)*6)+'%';b.style.animationDelay=(i*.3)+'s';b.textContent=k;b.setAttribute('aria-label','Remove '+k+' from the bowl');b.addEventListener('click',()=>{bowl=bowl.filter(x=>x!==k);update()});f.appendChild(b)});
+ $$('.jar').forEach(j=>j.setAttribute('aria-disabled',String(bowl.includes(j.dataset.k)||bowl.length>=4)))}
+function hint(){if(!bowl.length)return 'The bowl is empty. Try <b>Swift</b>, <b>Offline sync</b> and <b>Research</b>.';
+ let best=null,bs=0;D.forEach((d,i)=>{const s=d.x.filter(x=>bowl.includes(x)).length;if(s>bs){bs=s;best=i}});
+ const list='In the bowl: <b>'+bowl.join('</b>, <b>')+'</b>. ';
+ if(best!==null&&bs>=2&&!found.has(best))return list+`Smells a bit like a dish on the menu (${bs} of 3).`;return list+'Add up to four, then cook.'}
+function update(){renderBowl();$('#say').innerHTML=hint()}
+function add(k){if(bowl.includes(k)||bowl.length>=4)return;bowl.push(k);update()}
+// drag or press
+let drag=null;
+$('#jars').addEventListener('pointerdown',e=>{const j=e.target.closest('.jar');if(!j||j.getAttribute('aria-disabled')==='true')return;e.preventDefault();drag={k:j.dataset.k,x:e.clientX,y:e.clientY,moved:false,g:null,src:j};j.setPointerCapture(e.pointerId)});
+$('#jars').addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;const g=drag.src.cloneNode(true);g.classList.add('ghost');document.body.appendChild(g);drag.g=g}
+ if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';const r=$('#bowl').getBoundingClientRect();$('#bowl').classList.toggle('over',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}});
+function endDrag(e){if(!drag)return;const r=$('#bowl').getBoundingClientRect();const inB=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;if(!drag.moved||inB)add(drag.k);if(drag.g)drag.g.remove();$('#bowl').classList.remove('over');drag=null}
+$('#jars').addEventListener('pointerup',endDrag);$('#jars').addEventListener('pointercancel',()=>{if(drag&&drag.g)drag.g.remove();drag=null});
+$('#jars').addEventListener('keydown',e=>{const j=e.target.closest('.jar');if(j&&(e.key==='Enter'||e.key===' ')){e.preventDefault();add(j.dataset.k)}});
+$('#cook').addEventListener('click',()=>{if(!bowl.length){$('#say').innerHTML='Nothing to cook yet. Add some ingredients.';return}
+ const st=$('.station');st.classList.add('cooking');$('#say').innerHTML='Simmering…';
+ setTimeout(()=>{st.classList.remove('cooking');const i=D.findIndex(d=>d.x.length===bowl.length&&d.x.every(x=>bowl.includes(x)));
+  if(i>=0){const was=found.has(i);found.add(i);renderMenu.fresh=was?-1:i;renderMenu();$('#say').innerHTML=was?`<b>${D[i].t}</b> again. Still delicious.`:`You cooked <b>${D[i].t}</b>! It's on the menu now.`+(found.size===4?" That's the full menu.":'');bowl=[];renderBowl()}
+  else $('#say').innerHTML='Interesting, but that dish isn\'t on the menu. Try another combination.'},reduce?0:1300)});
+$('#empty').addEventListener('click',()=>{bowl=[];update()});
+$('#serve').addEventListener('click',()=>{D.forEach((_,i)=>found.add(i));renderMenu();$('#say').innerHTML='The whole menu, served. No cooking required.'});
+const W=[['Tokens are an API, so version them','Nov 2026 · 9 min'],['What a transit app taught me about empty states','Sep 2026 · 6 min'],['Offline-first without the word “sync”','Jun 2026 · 12 min'],['Designing for wet hands and no network','Mar 2026 · 7 min']];
+$('#wr').innerHTML=W.map(w=>`<li><a href="#writing">${w[0]}</a><span>${w[1]}</span></li>`).join('');
+renderMenu();update();
+</script>
+</body>
+</html>

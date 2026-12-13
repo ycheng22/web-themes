@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Movement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10151d;--plate:#1c2430;--ink:#ece6d8;--mut:#98a0ab;--gold:#d8b15e;--blue:#4c78c9;--ruby:#c4163a;--line:#2a3442}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(1200px 700px at 70% 10%,#1d2633,var(--bg));color:var(--ink);font:400 17px/1.6 "Red Hat Display",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.mono{font-family:"Red Hat Mono",ui-monospace,monospace}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;gap:16px;flex-wrap:wrap}
+header b{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:15px}
+header nav{display:flex;gap:22px;font-size:14px;letter-spacing:.06em}header nav a{text-decoration:none;color:var(--mut)}header nav a:hover{color:var(--gold)}
+.hero{max-width:1320px;margin:0 auto;padding:20px 4vw 60px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:40px;align-items:center}
+.kick{font:500 12px "Red Hat Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font:300 clamp(42px,5.4vw,80px)/1.02 "Red Hat Display",sans-serif;margin:12px 0 18px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--gold)}
+.lede{color:var(--mut);max-width:44ch;margin:0 0 26px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:22px}
+.read div{padding:14px 0}.read div+div{border-left:1px solid var(--line);padding-left:16px}
+.read span{display:block;font:500 11px "Red Hat Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.read b{font:400 26px "Red Hat Mono",monospace;color:var(--ink)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:500 14px "Red Hat Display",sans-serif;border:1px solid #d8b15e88;background:none;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.pri{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.btn[aria-pressed=true]{background:#d8b15e22;border-color:var(--gold);color:var(--gold)}
+.note{font-size:14px;color:var(--mut);margin-top:16px;min-height:22px}
+.mv{width:100%;height:auto;display:block;max-height:82vh}
+#crown{cursor:ns-resize;outline:none}
+#crown:focus-visible .cr{stroke:#fff;stroke-width:3}
+section{max-width:1320px;margin:0 auto;padding:80px 4vw 0}
+h2{font:300 clamp(34px,4vw,54px)/1.05 "Red Hat Display",sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 34px}
+.dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.dial{background:linear-gradient(180deg,#1a222d,#151b24);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.dial svg{width:min(190px,100%);height:auto}
+.dial .hand{transform-origin:100px 100px;transform:rotate(0deg);transition:transform 1.6s cubic-bezier(.3,1.5,.4,1)}
+.dial h3{font:500 22px "Red Hat Display";margin:10px 0 2px}
+.dial .m{font:500 12px "Red Hat Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.dial p{text-align:left;font-size:15px;color:var(--mut);margin:12px 0 0}
+.jr{list-style:none;margin:0;padding:0}
+.jr li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.jr li:first-child{border-top:1px solid var(--line)}
+.jr span{font:400 13px "Red Hat Mono";color:var(--mut)}
+.jr a{font-size:22px;text-decoration:none}.jr a:hover{color:var(--gold)}
+.at{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:50px}
+.at p{font:300 clamp(22px,2.2vw,30px)/1.4 "Red Hat Display";margin:0}
+.jw{list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+.jw li{padding:8px 0 8px 24px;position:relative;break-inside:avoid}
+.jw li::before{content:"";position:absolute;left:0;top:15px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7b93,var(--ruby) 55%,#6d0a1f)}
+.ct{padding-bottom:90px}
+.ct a{font:300 clamp(30px,5vw,72px)/1.1 "Red Hat Display";text-decoration:none;border-bottom:1px solid var(--gold);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:24px 4vw;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:1000px){.dials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.hero .art{order:-1}.at{grid-template-columns:1fr}.jr li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:520px){.dials{grid-template-columns:1fr}.read b{font-size:20px}.jw{columns:1}}
+@media(prefers-reduced-motion:reduce){.dial .hand{transition:none}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#work">Complications</a><a href="#journal">Journal</a><a href="#atelier">Atelier</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="hero">
+ <div>
+  <span class="kick">Calibre JA-26 · hand-wound</span>
+  <h1>Precise, patient, <em>hand-finished.</em></h1>
+  <p class="lede">I'm Juno Arai, a designer-engineer in Lisbon. I build products the way a movement is built: every part earns its place. Wind the crown to set it going.</p>
+  <div class="read" aria-live="polite">
+   <div><span>Power reserve</span><b id="rv">0%</b></div>
+   <div><span>Amplitude</span><b id="am">0°</b></div>
+   <div><span>Beats</span><b id="bt">0</b></div>
+  </div>
+  <div class="ctl">
+   <button class="btn pri" id="wind" type="button">Wind the crown</button>
+   <button class="btn" id="stop" type="button" aria-pressed="false">Stop seconds</button>
+   <button class="btn" id="snd" type="button" aria-pressed="false">Tick sound: off</button>
+  </div>
+  <p class="note" id="note">Drag the crown up, scroll over it, or focus it and press the arrow keys.</p>
+ </div>
+ <div class="art">
+  <svg class="mv" id="mv" viewBox="0 0 860 800" aria-labelledby="mvt">
+   <title id="mvt">A watch movement: mainspring barrel, wheel train, escape wheel and balance wheel. The crown on the right winds it.</title>
+   <defs>
+    <radialGradient id="pg" cx="40%" cy="35%"><stop offset="0" stop-color="#2f3a4a"/><stop offset=".7" stop-color="#1f2834"/><stop offset="1" stop-color="#18202a"/></radialGradient>
+    <pattern id="perl" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#1a222c"/><circle cx="15" cy="15" r="15" fill="url(#pg)"/><circle cx="0" cy="0" r="15" fill="url(#pg)" opacity=".8"/></pattern>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d58e"/><stop offset=".5" stop-color="#c99b45"/><stop offset="1" stop-color="#9c7329"/></linearGradient>
+    <pattern id="cdg" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="22" height="22" fill="#a9b2bd"/><rect width="11" height="22" fill="#c3cbd4"/></pattern>
+    <radialGradient id="ruby" cx="35%" cy="35%"><stop offset="0" stop-color="#ff8aa0"/><stop offset=".55" stop-color="#c4163a"/><stop offset="1" stop-color="#5d0718"/></radialGradient>
+   </defs>
+   <circle cx="400" cy="400" r="370" fill="#0c1016"/>
+   <circle cx="400" cy="400" r="360" fill="url(#perl)" stroke="#3a4554" stroke-width="2"/>
+   <g id="train"></g>
+   <g id="gauge" transform="translate(210,215)">
+    <circle r="66" fill="#141a22" stroke="#3a4554"/>
+    <path id="garc" fill="none" stroke="#d8b15e" stroke-width="6" stroke-linecap="round"/>
+    <path id="gtrack" fill="none" stroke="#2a3442" stroke-width="6" stroke-linecap="round"/>
+    <text y="34" text-anchor="middle" fill="#98a0ab" font-family="Red Hat Mono,monospace" font-size="11" letter-spacing="2">RESERVE</text>
+    <line id="gh" x1="0" y1="0" x2="0" y2="-46" stroke="#ece6d8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle r="5" fill="#4c78c9"/>
+   </g>
+   <g id="crown" tabindex="0" role="slider" aria-label="Crown: wind the mainspring" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Power reserve 0 percent">
+    <rect x="760" y="388" width="22" height="24" fill="#9aa4b0"/>
+    <rect class="cr" x="780" y="356" width="56" height="88" rx="10" fill="url(#gold)" stroke="#6d5320" stroke-width="1.5"/>
+    <g id="knurl"></g>
+   </g>
+  </svg>
+ </div>
+</div>
+
+<section id="work" aria-labelledby="wh">
+ <h2 id="wh">Complications</h2>
+ <p class="sub">Four projects, four sub-dials. Each hand reads the build time in months.</p>
+ <div class="dials" id="dials"></div>
+</section>
+
+<section id="journal" aria-labelledby="jh">
+ <h2 id="jh">Journal</h2>
+ <p class="sub">Notes from the bench.</p>
+ <ul class="jr">
+  <li><span>Nov 2026</span><a href="#journal">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>Sep 2026</span><a href="#journal">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>Jun 2026</span><a href="#journal">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>Mar 2026</span><a href="#journal">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul>
+</section>
+
+<section id="atelier" aria-labelledby="ah">
+ <h2 id="ah">Atelier</h2>
+ <div class="at">
+  <p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+  <div><p class="sub" style="margin-bottom:12px">Seven jewels</p>
+  <ul class="jw"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div>
+ </div>
+</section>
+
+<section id="contact" class="ct" aria-labelledby="cth">
+ <h2 id="cth">Commission a piece</h2>
+ <p class="sub">Lead time is honest and the finishing is by hand.</p>
+ <a href="mailto:hello@juno.example">hello@juno.example</a>
+</section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Assembled in Lisbon</span></footer>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+function gearD(n,r,h,esc){let d='';const P=Math.PI*2;for(let i=0;i<n;i++){const s=P/n,a=i*s,R0=r-h/2,R1=r+h/2;
+ const pts=esc?[[R0,a],[R1,a+s*.15],[R1,a+s*.35],[R0,a+s*.85]]:[[R0,a],[R1,a+s*.3],[R1,a+s*.5],[R0,a+s*.8]];
+ pts.forEach(([R,t],j)=>d+=(i||j?'L':'M')+(R*Math.cos(t)).toFixed(1)+' '+(R*Math.sin(t)).toFixed(1))}return d+'Z'}
+const train=$('#train');
+const G=[ // name, x, y, pitch radius, teeth, sign of rotation relative to escape
+ {k:'barrel',x:300,y:470,r:130,n:90},{k:'center',x:482,y:365,r:80,n:64},{k:'third',x:436,y:238,r:55,n:48},{k:'fourth',x:534,y:221,r:45,n:40},{k:'escape',x:592,y:269,r:30,n:15,esc:1}];
+G.forEach((g,i)=>{g.sign=((G.length-1-i)%2?-1:1);
+ const o=el('g',{transform:`translate(${g.x},${g.y})`},train);g.rot=el('g',{},o);
+ el('path',{d:gearD(g.n,g.r,g.esc?12:Math.max(6,g.r*.07),g.esc),fill:'url(#gold)',stroke:'#6d5320','stroke-width':1},g.rot);
+ if(g.r>40){el('circle',{r:g.r*.74,fill:'#141a22'},g.rot);const sp=g.k==='barrel'?6:5;for(let j=0;j<sp;j++){const a=j/sp*360;el('rect',{x:-g.r*.06,y:-g.r*.74,width:g.r*.12,height:g.r*.74,fill:'url(#gold)',transform:`rotate(${a})`},g.rot)}el('circle',{r:g.r*.22,fill:'url(#gold)',stroke:'#6d5320'},g.rot)}
+ else el('circle',{r:g.r*.35,fill:'#141a22'},g.rot);
+ if(g.k==='barrel'){g.ratchet=el('g',{},o);el('path',{d:gearD(44,58,6),fill:'#b8c0ca',stroke:'#5d6670'},g.ratchet);el('circle',{r:40,fill:'url(#cdg)'},g.ratchet);for(let j=0;j<3;j++)el('line',{x1:0,y1:0,x2:0,y2:-34,stroke:'#7c8794','stroke-width':3,transform:`rotate(${j*120})`},g.ratchet)}
+});
+// bridges
+el('path',{d:'M482 365 L436 238 L534 221',fill:'none',stroke:'url(#cdg)','stroke-width':40,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.96},train);
+el('path',{d:'M643 410 L742 520',fill:'none',stroke:'url(#cdg)','stroke-width':36,'stroke-linecap':'round',opacity:.96},train);
+// balance
+const bal={x:643,y:410};const bo=el('g',{transform:`translate(${bal.x},${bal.y})`},train);
+const spring=el('path',{fill:'none',stroke:'#4c78c9','stroke-width':1.6},bo);
+(()=>{let d='';for(let t=0;t<=Math.PI*10;t+=.12){const r=6+t*1.6;d+=(t?'L':'M')+(r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1)}spring.setAttribute('d',d)})();
+const bw=el('g',{},bo);
+el('circle',{r:78,fill:'none',stroke:'url(#gold)','stroke-width':9},bw);
+for(let j=0;j<3;j++)el('rect',{x:-3,y:-76,width:6,height:76,fill:'url(#gold)',transform:`rotate(${j*120})`},bw);
+for(let j=0;j<12;j++){const a=j/12*Math.PI*2;el('circle',{cx:83*Math.cos(a),cy:83*Math.sin(a),r:3.2,fill:'#d8b15e'},bw)}
+// jewels + screws
+[[482,365],[436,238],[534,221],[592,269],[643,410]].forEach(([x,y])=>{el('circle',{cx:x,cy:y,r:9,fill:'#c3cbd4'},train);el('circle',{cx:x,cy:y,r:6,fill:'url(#ruby)'},train)});
+[[470,300],[560,250],[742,520],[150,520],[400,720],[640,640]].forEach(([x,y])=>{el('circle',{cx:x,cy:y,r:8,fill:'#2b4d8f',stroke:'#1a2f57'},train);el('line',{x1:x-6,y1:y-3,x2:x+6,y2:y+3,stroke:'#0d1a33','stroke-width':2},train)});
+const kn=$('#knurl');for(let i=0;i<10;i++)el('line',{x1:784,x2:832,y1:362+i*8.4,y2:362+i*8.4,stroke:'#6d5320','stroke-width':1.2},kn);
+// gauge arcs
+const arc=(p)=>{const a0=-130*Math.PI/180,a1=a0+p*260*Math.PI/180,R=50;const L=p>.692?1:0;return `M${R*Math.sin(a0)} ${-R*Math.cos(a0)} A${R} ${R} 0 ${L} 1 ${R*Math.sin(a1)} ${-R*Math.cos(a1)}`};
+$('#gtrack').setAttribute('d',arc(1));$('#gauge').insertBefore($('#gtrack'),$('#garc'));
+let reserve=0,esc=0,ratchet=0,beats=0,t=0,amp=0,stopped=false,sound=false,ac=null,lastS=0,lastT=0;
+function draw(){
+ G.forEach(g=>{const a=g.sign*esc*G[4].r/g.r;g.rot.setAttribute('transform',`rotate(${a.toFixed(2)})`)});
+ G[0].ratchet.setAttribute('transform',`rotate(${ratchet.toFixed(1)})`);
+ const p=reserve/100;$('#garc').setAttribute('d',p>.001?arc(p):'M0 0');$('#gh').setAttribute('transform',`rotate(${-130+p*260})`);
+ $('#rv').textContent=Math.round(reserve)+'%';$('#am').textContent=Math.round(amp)+'°';$('#bt').textContent=beats;
+ const c=$('#crown');c.setAttribute('aria-valuenow',Math.round(reserve));c.setAttribute('aria-valuetext','Power reserve '+Math.round(reserve)+' percent');
+}
+function tick(){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=2400+Math.random()*300;g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.025);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.03)}
+function wind(d){
+ const before=reserve;reserve=Math.max(0,Math.min(100,reserve+d));ratchet+=(reserve-before)*3.6;
+ if(reserve>=100&&before<100)say('Fully wound. Any more and you would break the mainspring.');
+ else if(d>0)say(reduce?'Wound to '+Math.round(reserve)+'%. Motion is reduced, so the train stays still.':'Winding…');
+ draw();start();
+}
+function say(s){$('#note').textContent=s}
+let raf=0;
+function loop(now){
+ const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;
+ const target=reserve>0?140+170*reserve/100:0;amp+=(target-amp)*Math.min(1,dt*2);
+ if(!stopped&&amp>2){t+=dt;const s=Math.sin(t*Math.PI*2*2.5);if((s>=0)!==(lastS>=0)){esc+=12;beats++;tick()}lastS=s;bw.setAttribute('transform',`rotate(${(amp*s).toFixed(1)})`);spring.setAttribute('transform',`rotate(${(amp*s*.25).toFixed(1)}) scale(${1+.04*s})`);reserve=Math.max(0,reserve-dt*100/75)}
+ draw();
+ if((reserve>0||amp>2)&&!stopped)raf=requestAnimationFrame(loop);else{raf=0;lastT=0;if(!stopped&&reserve<=0&&beats)say('Run down. Wind it again.')}
+}
+function start(){if(reduce||stopped||raf)return;raf=requestAnimationFrame(loop)}
+const cr=$('#crown');
+cr.addEventListener('keydown',e=>{const k={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5,PageUp:20,PageDown:-20}[e.key];if(k){e.preventDefault();wind(k)}else if(e.key==='End'){e.preventDefault();wind(100)}else if(e.key==='Home'){e.preventDefault();wind(-100)}});
+cr.addEventListener('wheel',e=>{e.preventDefault();wind(e.deltaY<0?4:-4)},{passive:false});
+cr.addEventListener('pointerdown',e=>{cr.setPointerCapture(e.pointerId);let y0=e.clientY;cr.focus();
+ cr.onpointermove=ev=>{const dy=y0-ev.clientY;if(Math.abs(dy)>6){wind(dy>0?3:-3);y0=ev.clientY}};
+ cr.onpointerup=cr.onpointercancel=()=>cr.onpointermove=null});
+cr.style.touchAction='none';
+$('#wind').onclick=()=>wind(25);
+$('#stop').onclick=e=>{stopped=!stopped;e.currentTarget.setAttribute('aria-pressed',stopped);e.currentTarget.textContent=stopped?'Release seconds':'Stop seconds';say(stopped?'Stopped. The balance is held, so the reserve holds too.':'Running.');if(!stopped){lastT=0;start()}};
+$('#snd').onclick=e=>{sound=!sound;if(sound&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(ac&&ac.state==='suspended')ac.resume();e.currentTarget.setAttribute('aria-pressed',sound);e.currentTarget.textContent='Tick sound: '+(sound?'on':'off')};
+draw();
+// complications
+const P=[['Tideline','2026',14,'Wayfinding and design system for a regional transit app, from tokens to React Native.'],['Loomwork','2025',7,'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.'],['Fieldnote','2025',9,'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.'],['Murmur','2024',5,'A voice interface for kitchens, prototyped on-device for wet hands and no network.']];
+const dials=$('#dials');
+P.forEach(([n,y,m,d])=>{
+ let ticks='';for(let i=0;i<48;i++){const a=i/48*Math.PI*2,L=i%4?6:12;ticks+=`<line x1="${100+80*Math.sin(a)}" y1="${100-80*Math.cos(a)}" x2="${100+(80-L)*Math.sin(a)}" y2="${100-(80-L)*Math.cos(a)}" stroke="${i%4?'#3a4554':'#98a0ab'}" stroke-width="${i%4?1:2}"/>`}
+ let nums='';[0,6,12,18].forEach((v,i)=>{const a=i/4*Math.PI*2;nums+=`<text x="${100+58*Math.sin(a)}" y="${104-58*Math.cos(a)}" text-anchor="middle" font-family="Red Hat Mono,monospace" font-size="12" fill="#98a0ab">${v||24}</text>`});
+ const art=document.createElement('article');art.className='dial';
+ art.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="${n}: about ${m} months to build"><circle cx="100" cy="100" r="92" fill="#0f141b" stroke="#2a3442"/><circle cx="100" cy="100" r="86" fill="url(#perl)" opacity=".5"/>${ticks}${nums}<text x="100" y="140" text-anchor="middle" font-family="Red Hat Mono,monospace" font-size="13" fill="#d8b15e">${y}</text><g class="hand"><path d="M100 104 L97 100 L100 30 L103 100Z" fill="#ece6d8"/><circle cx="100" cy="100" r="6" fill="#4c78c9"/></g></svg><span class="m">${m}-month build</span><h3>${n}</h3><p>${d}</p>`;
+ dials.appendChild(art);art._deg=m/24*360;
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelector('.hand').style.transform=`rotate(${e.target._deg}deg)`;io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.dial').forEach(d=>io.observe(d));
+</script>
+</body>
+</html>

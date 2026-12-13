@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Backstage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0d0b;--ink:#efe8dc;--mut:#8f877a;--gold:#c8a46a;--line:#2a2722;--pink:#ff4fa3;--cy:#4fd1ff}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+header{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;background:linear-gradient(#0e0d0bee,#0e0d0b00)}
+header b{font:400 24px "Instrument Serif",serif}
+header nav{display:flex;gap:24px;font-size:14px}header nav a{text-decoration:none;color:var(--mut)}header nav a:hover{color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font:600 12px "Spline Sans Mono",monospace;text-transform:uppercase;letter-spacing:.08em;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:6px 8px 6px 14px;cursor:pointer}
+.sw i{width:38px;height:22px;border-radius:99px;background:#2a2722;position:relative;transition:background .3s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:transform .3s}
+.sw[aria-checked=true] i{background:var(--pink)}.sw[aria-checked=true] i::after{transform:translateX(16px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 4vw;position:relative}
+.hero{height:100vh;min-height:620px;display:grid;place-items:center;perspective:1400px;overflow:hidden}
+.stack{position:relative;width:min(1100px,92vw);height:64vh;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.stack>*{position:absolute;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s,outline-color .3s}
+.l-bg{inset:8% 18%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e3c28d,#9a6b3a 45%,#3a2516 75%,transparent 76%);filter:blur(2px);opacity:.85}
+.l-title{left:0;right:0;top:22%;text-align:center;margin:0;font:400 clamp(70px,13vw,210px)/.86 "Instrument Serif",serif;letter-spacing:-.02em}
+.l-title em{color:var(--gold)}
+.l-cap{left:50%;bottom:4%;transform:translateX(-50%);width:min(520px,90%);text-align:center;color:#d8d0c2;font-size:17px;margin:0}
+.intro .l-bg{opacity:0;transform:scale(.85)}.intro .l-title{opacity:0;transform:translateY(40px)}.intro .l-cap{opacity:0;transform:translate(-50%,20px)}
+body.bs .stack{transform:rotateX(14deg) rotateY(-24deg) scale(.86)}
+body.bs .l-bg{transform:translateZ(-180px)}body.bs .l-title{transform:translateZ(40px)}body.bs .l-cap{transform:translateX(-50%) translateZ(200px)}
+.sec{padding:110px 0 30px;position:relative}
+.sec>h2{font:400 clamp(40px,6vw,84px)/1 "Instrument Serif",serif;margin:0 0 40px}
+.sec>h2 em{color:var(--gold)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:34px 0;border-top:1px solid var(--line);text-decoration:none}
+.row .art{aspect-ratio:16/10;border-radius:4px;overflow:hidden;position:relative}
+.row .art span{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.row:hover .art span{transform:scale(1.05)}
+.row h3{font:400 clamp(34px,4vw,58px)/1 "Instrument Serif",serif;margin:0 0 10px}
+.row .m{font:400 12px "Spline Sans Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--gold)}
+.row p{margin:10px 0 0;color:#cfc7b9;max-width:40ch}
+.wr{list-style:none;margin:0;padding:0}
+.wr li{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:20px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.wr a{text-decoration:none;font:400 28px/1.15 "Instrument Serif",serif}.wr a:hover{color:var(--gold)}
+.wr span{font:400 12px "Spline Sans Mono",monospace;color:var(--mut)}
+.ab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:5vw}
+.ab p{font:400 clamp(26px,2.6vw,36px)/1.3 "Instrument Serif",serif;margin:0}
+.ab ul{list-style:none;margin:0;padding:0;font-size:15px;color:#cfc7b9}.ab li{padding:8px 0;border-top:1px solid var(--line)}
+.ct{text-align:center;padding:140px 0 100px}
+.ct p{color:var(--mut);margin:0 0 14px}
+.ct a{font:400 clamp(40px,7.4vw,110px)/1 "Instrument Serif",serif;text-decoration:none;word-break:break-word}.ct a:hover{color:var(--gold);font-style:italic}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:24px 4vw;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+/* backstage layer */
+.grid12{position:fixed;inset:0;z-index:35;pointer-events:none;display:none}
+.grid12 .wrap{height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.grid12 .wrap i{background:#ff4fa314;border-left:1px solid #ff4fa340;border-right:1px solid #ff4fa340}
+body.bs .grid12{display:block}
+[data-layer]{outline:1px dashed transparent;outline-offset:2px}
+body.bs [data-layer]{outline-color:var(--pink);position:relative}
+body.bs .stack>[data-layer]{position:absolute}
+body.bs [data-layer]::before{content:attr(data-layer);position:absolute;left:0;top:-22px;z-index:5;font:600 10px/1.6 "Spline Sans Mono",monospace;background:var(--pink);color:#140810;padding:1px 6px;white-space:nowrap;font-style:normal;letter-spacing:0;text-transform:none}
+body.bs [data-anim]::after{content:"⏱ " attr(data-anim);position:absolute;right:0;top:-22px;z-index:5;font:600 10px/1.6 "Spline Sans Mono",monospace;background:var(--cy);color:#04141a;padding:1px 6px;white-space:nowrap;font-style:normal;letter-spacing:0;text-transform:none}
+.note{display:none;position:absolute;z-index:6;width:210px;padding:12px 14px;background:#ffe86b;color:#2b2500;font:400 13px/1.4 "Spline Sans Mono",monospace;transform:rotate(var(--r,-3deg));box-shadow:0 10px 24px #0007}
+.note b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+body.bs .note{display:block}
+.rl{position:fixed;z-index:38;pointer-events:none;display:none;border:1px solid var(--cy);background:repeating-linear-gradient(45deg,#4fd1ff12 0 6px,transparent 6px 12px)}
+.rl span{position:absolute;left:0;bottom:-22px;font:600 10px/1.6 "Spline Sans Mono",monospace;background:var(--cy);color:#04141a;padding:1px 6px;white-space:nowrap}
+.hudb{position:fixed;z-index:41;right:4vw;bottom:18px;display:none;gap:8px;align-items:center;font:600 11px "Spline Sans Mono",monospace;background:#000c;border:1px solid var(--line);padding:8px 10px;border-radius:8px}
+.hudb button{font:inherit;background:var(--ink);color:#000;border:0;border-radius:4px;padding:4px 8px;cursor:pointer}
+body.bs .hudb{display:flex}
+.sr{position:absolute;left:-9999px}
+@media(max-width:820px){header nav{display:none}.row{grid-template-columns:minmax(0,1fr)}.ab{grid-template-columns:minmax(0,1fr)}.wr li{grid-template-columns:minmax(0,1fr) 60px}.wr li span:first-child{display:none}.note{position:relative;width:auto;margin:30px 0 0;left:auto!important;right:auto!important;top:auto!important}.grid12 .wrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid12 .wrap i:nth-child(n+5){display:none}body.bs [data-anim]::after{display:none}}
+@media(prefers-reduced-motion:reduce){.stack,.stack>*{transition:none}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Journal</a><a href="#about">Studio</a><a href="#contact">Contact</a></nav><button class="sw" id="sw" role="switch" aria-checked="false" title="Shortcut: B">Backstage <i aria-hidden="true"></i></button></header>
+<div class="grid12" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<section class="hero"><div class="stack intro" id="stack">
+ <div class="l-bg" data-layer="hero/bg · radial-gradient, z −180" data-anim="scale .85→1 · 900ms · 0ms" aria-hidden="true"></div>
+ <h1 class="l-title" data-layer="hero/title · Instrument Serif · 13vw/.86" data-anim="rise 40px · 1000ms · +250ms">Juno <em>Arai</em></h1>
+ <p class="l-cap" data-layer="hero/caption · Manrope 17/1.6" data-anim="fade-up · 800ms · +700ms">Designer and engineer in Lisbon. Interfaces made with care, shipped by the same hands. Flip the Backstage switch to see how this page is made.</p>
+</div></section>
+<main class="wrap">
+<section class="sec" id="work"><h2 data-layer="section/title · h2 6vw">Selected <em>work</em></h2><div id="rows"></div>
+ <div class="note" style="right:0;top:60px;--r:3deg"><b>Producer note</b>Client asked for “more air” around the rows. Added 34px top and bottom, kept the hairline.</div></section>
+<section class="sec" id="writing"><h2 data-layer="section/title · h2 6vw">The <em>journal</em></h2><ul class="wr" id="wr" data-layer="list/journal · grid 120 / 1fr / 70"></ul>
+ <div class="note" style="left:40%;top:40px;--r:-4deg"><b>Dev note</b>Dates are mono so the columns line up. Reading times are rounded up, never down.</div></section>
+<section class="sec" id="about"><h2 data-layer="section/title · h2 6vw">The <em>studio</em></h2><div class="ab"><p data-layer="about/statement · serif 36/1.3">Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p><ul data-layer="about/skills · 7 items"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div>
+ <div class="note" style="right:6%;top:30px;--r:2deg"><b>Art direction</b>One gold accent, used only on emphasis. If two things are gold, neither is.</div></section>
+<section class="ct" id="contact"><p>Front of house is open.</p><a href="mailto:hello@juno.example" data-layer="cta/email · 7.4vw" data-anim="hover: italic · 0ms">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Press B for backstage</span></footer>
+<div class="rl" id="rl" aria-hidden="true"><span></span></div>
+<div class="hudb" id="hudb"><span id="fps">— fps</span><span>· 12 col · 20 gutter</span><button id="replay">Replay intro</button></div>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+ ['Tideline','2026 · Design system','Wayfinding and design system for a regional transit app, from tokens to React Native.','linear-gradient(135deg,#1f3b4d,#4f8a8b 50%,#e3c28d)'],
+ ['Loomwork','2025 · Creative tool','A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.','radial-gradient(circle at 70% 30%,#c8a46a,#5b2a3c 55%,#120b10)'],
+ ['Fieldnote','2025 · Offline-first','Offline-first notebook for field researchers. Two devices, no signal, no conflicts.','linear-gradient(160deg,#dcd3c0,#7f8a5f 60%,#2e3524)'],
+ ['Murmur','2024 · Voice prototype','A voice interface for kitchens, prototyped on-device for wet hands and no network.','conic-gradient(from 200deg at 40% 60%,#efe8dc,#b8794a,#3a2516,#efe8dc)']];
+$('#rows').innerHTML=P.map((p,i)=>`<a class="row" href="#work" data-layer="row/${p[0].toLowerCase()} · grid 1.1fr 1fr"><div class="art" data-layer="media · 16:10" data-anim="hover scale 1.05 · 1200ms"><span style="background:${p[3]}"></span></div><div><span class="m">${p[1]}</span><h3>${p[0]}</h3><p>${p[2]}</p></div></a>`).join('');
+const W=[['Tokens are an API, so version them','Nov 2026','9 min'],['What a transit app taught me about empty states','Sep 2026','6 min'],['Offline-first without the word “sync”','Jun 2026','12 min'],['Designing for wet hands and no network','Mar 2026','7 min']];
+$('#wr').innerHTML=W.map(w=>`<li><span>${w[1]}</span><a href="#writing">${w[0]}</a><span>${w[2]}</span></li>`).join('');
+function intro(){const s=$('#stack');s.classList.add('intro');const ls=[...s.children];if(reduce){s.classList.remove('intro');return}
+ ls.forEach((l,i)=>l.style.transitionDelay=[0,250,700][i]+'ms');requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove('intro')));setTimeout(()=>ls.forEach(l=>l.style.transitionDelay=''),1800)}
+let bs=false,raf=0,fr=0,last=performance.now();
+function setBS(v){bs=v;document.body.classList.toggle('bs',v);$('#sw').setAttribute('aria-checked',String(v));$('#live').textContent=v?'Backstage on: grid, layers, timings and notes are shown.':'Backstage off.';
+ if(v){last=performance.now();fr=0;raf=requestAnimationFrame(fps)}else{cancelAnimationFrame(raf);$('#rl').style.display='none'}}
+function fps(t){fr++;if(t-last>500){$('#fps').textContent=Math.round(fr*1000/(t-last))+' fps';fr=0;last=t}raf=requestAnimationFrame(fps)}
+$('#sw').addEventListener('click',()=>setBS(!bs));
+addEventListener('keydown',e=>{if((e.key==='b'||e.key==='B')&&!e.target.matches('input,textarea')&&!e.metaKey&&!e.ctrlKey)setBS(!bs)});
+$('#replay').addEventListener('click',intro);
+function redline(el){const rl=$('#rl');if(!bs||!el){rl.style.display='none';return}const r=el.getBoundingClientRect(),cs=getComputedStyle(el);
+ rl.style.display='block';rl.style.left=r.left+'px';rl.style.top=r.top+'px';rl.style.width=r.width+'px';rl.style.height=r.height+'px';
+ rl.firstChild.textContent=`${Math.round(r.width)}×${Math.round(r.height)} · pad ${parseInt(cs.paddingTop)}/${parseInt(cs.paddingRight)} · ${cs.fontSize} ${cs.fontFamily.split(',')[0].replace(/"/g,'')}`}
+document.addEventListener('pointerover',e=>redline(e.target.closest('[data-layer]')));
+document.addEventListener('focusin',e=>redline(e.target.closest('[data-layer]')));
+addEventListener('scroll',()=>{if(bs)$('#rl').style.display='none'},{passive:true});
+intro();
+</script>
+</body>
+</html>

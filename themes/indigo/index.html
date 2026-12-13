@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Indigo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cloth:#f1ece1;--ink:#16213f;--ind:#1f2f5c;--ind2:#3d5694;--mut:#5d6378;--line:#d8d0bf;--rust:#b4532a}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--cloth);color:var(--ink);font:400 17px/1.65 "Hind",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.mi{font-family:"Shippori Mincho","Hiragino Mincho ProN",Georgia,serif}
+/* intro */
+.intro{position:fixed;inset:0;z-index:40;background:var(--cloth);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+.intro.done{opacity:0;visibility:hidden}
+.fold{display:flex;width:min(760px,86vw);height:min(460px,60vh);justify-content:center;filter:drop-shadow(0 30px 40px #16213f33)}
+.fold i{flex:.08 1 0;background:radial-gradient(circle at 50% 50%,#f1ece1 0 9%,transparent 10% 20%,#f1ece1cc 21% 23%,transparent 24%) 0 0/48px 48px,radial-gradient(circle,#2a3d73 0 40%,transparent 70%) 24px 24px/48px 48px,var(--ind);position:relative;transition:flex-grow 1.5s cubic-bezier(.6,.05,.2,1)}
+.fold i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0008,#fff2);transition:opacity 1.5s}
+.fold i:nth-child(even)::after{background:linear-gradient(90deg,#fff2,#0008)}
+.intro.open .fold i{flex-grow:1}.intro.open .fold i::after{opacity:0}
+.intro p{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font:400 15px "Shippori Mincho";letter-spacing:.3em;text-transform:uppercase;margin:0}
+.intro button{position:absolute;right:24px;top:20px;font:500 14px "Hind";background:none;border:1px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;gap:16px;flex-wrap:wrap}
+header b{font:600 20px "Shippori Mincho";letter-spacing:.04em}
+header nav{display:flex;gap:22px;font-size:15px;font-weight:500;flex-wrap:wrap;align-items:center}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline}
+.btn{font:500 14px "Hind";background:none;border:1px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--cloth)}
+.hero{max-width:1320px;margin:0 auto;padding:7vh 5vw 4vh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.hero h1{font:400 clamp(52px,9vw,150px)/.95 "Shippori Mincho";margin:0;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--ind2)}
+.hero p{max-width:44ch;font-size:19px;margin:22px 0 0}
+.vert{writing-mode:vertical-rl;font:400 13px "Shippori Mincho";letter-spacing:.4em;text-transform:uppercase;color:var(--mut);border-left:1px solid var(--line);padding-left:14px}
+section{max-width:1320px;margin:0 auto;padding:90px 5vw 0}
+h2.h{font:400 clamp(34px,4.6vw,64px)/1.05 "Shippori Mincho";margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 36px;max-width:60ch}
+.tales{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px}
+.tale{display:flex;flex-direction:column;gap:14px}
+.plate{position:relative;aspect-ratio:1/1;border:0;padding:0;margin:0;cursor:crosshair;background:var(--ind);display:block;width:100%;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plate .tech{position:absolute;left:14px;bottom:12px;font:400 12px "Shippori Mincho";letter-spacing:.24em;text-transform:uppercase;color:var(--cloth);background:#16213fb0;padding:3px 9px}
+.tale .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.tale h3{font:600 30px "Shippori Mincho";margin:0}
+.tale .yr{font:400 14px "Shippori Mincho";color:var(--mut);letter-spacing:.14em}
+.tale p{margin:0;max-width:52ch}
+.tale .acts{display:flex;gap:10px;flex-wrap:wrap}
+.notes{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.notes li{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.notes li span{font:400 14px "Shippori Mincho";letter-spacing:.08em;color:var(--mut)}.notes li span:last-child{text-align:right}
+.notes a{font:400 24px/1.3 "Shippori Mincho";text-decoration:none}.notes a:hover{color:var(--ind2)}
+.ab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:50px}
+.ab p{font:400 clamp(21px,2.3vw,29px)/1.55 "Shippori Mincho";margin:0}
+.ab ul{list-style:none;margin:0;padding:0;columns:1}
+.ab li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.ab li::before{content:"";width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,var(--cloth) 0 30%,var(--ind) 32%)}
+.ct{padding-bottom:110px}.ct a.mail{font:400 clamp(28px,5vw,70px) "Shippori Mincho";text-decoration:none;border-bottom:2px solid var(--ind2);overflow-wrap:anywhere}
+footer{max-width:1320px;margin:0 auto;padding:22px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--ink);font-size:14px;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:860px){.tales{grid-template-columns:1fr}.ab{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.vert{writing-mode:horizontal-tb;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;letter-spacing:.24em}}
+@media(max-width:560px){.notes li{grid-template-columns:1fr;gap:4px}.notes li span:last-child{text-align:left}.notes a{font-size:20px}header nav{gap:14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><div class="fold"><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Unfolding the cloth</p><button type="button" id="skip" tabindex="-1">Skip</button></div>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#tales">Tales</a><a href="#notes">Notes</a><a href="#about">About</a><a href="#contact">Contact</a><button class="btn" type="button" id="still" aria-pressed="false">Still the water</button></nav></header>
+<main>
+<div class="hero"><div><h1>Work that is <em>dyed</em>,<br>not printed.</h1><p>I'm Juno Arai, a designer-engineer in Lisbon. Each project here is a cloth: bound, dipped, unfolded. Move across a plate to ripple the vat.</p></div><span class="vert" aria-hidden="true">Four tales · Lisbon · 2024–2026</span></div>
+
+<section id="tales" aria-labelledby="th"><h2 class="h" id="th">Four tales from the vat</h2><p class="sub">Every plate is a pattern drawn live in a shader, one resist technique per project. Sound is off; each tale has its own low drone if you'd like it.</p>
+ <div class="tales" id="tl"></div>
+</section>
+
+<section id="notes" aria-labelledby="nh"><h2 class="h" id="nh">Notes</h2><p class="sub">Essays, written slowly.</p>
+ <ul class="notes">
+  <li><span>Nov 2026</span><a href="#notes">Tokens are an API, so version them</a><span>9 min</span></li>
+  <li><span>Sep 2026</span><a href="#notes">What a transit app taught me about empty states</a><span>6 min</span></li>
+  <li><span>Jun 2026</span><a href="#notes">Offline-first without the word “sync”</a><span>12 min</span></li>
+  <li><span>Mar 2026</span><a href="#notes">Designing for wet hands and no network</a><span>7 min</span></li>
+ </ul></section>
+
+<section id="about" aria-labelledby="abh"><h2 class="h" id="abh">About</h2>
+ <div class="ab"><p>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</p>
+ <ul aria-label="Skills"><li>Design systems</li><li>TypeScript</li><li>Swift</li><li>React Native</li><li>WebGL</li><li>Accessibility</li><li>Offline-first sync</li></ul></div></section>
+
+<section id="contact" class="ct" aria-labelledby="cth"><h2 class="h" id="cth">Send a thread</h2><p class="sub">Commissions, collaborations, or a note about cloth.</p><a class="mail" href="mailto:hello@juno.example">hello@juno.example</a></section>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Patterns are generated, no photographs</span></footer>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T=[
+ {n:'Tideline',y:'2026',tech:'Arashi · pole wrap',k:2,f:73.42,d:'Wayfinding and design system for a regional transit app, from tokens to React Native. Diagonal rain, like routes seen from above.'},
+ {n:'Loomwork',y:'2025',tech:'Itajime · board clamp',k:1,f:87.31,d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL. Folded squares, like a node grid.'},
+ {n:'Fieldnote',y:'2025',tech:'Kumo · spider bind',k:0,f:55.0,d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts. Webs that meet without tearing.'},
+ {n:'Murmur',y:'2024',tech:'Kanoko · fawn dots',k:3,f:98.0,d:'A voice interface for kitchens, prototyped on-device for wet hands and no network. Small rings, like a voice in water.'}
+];
+$('#tl').innerHTML=T.map((t,i)=>`<article class="tale" aria-labelledby="t${i}"><button class="plate" type="button" data-i="${i}" aria-label="Ripple the ${t.n} cloth"><canvas width="10" height="10"></canvas><span class="tech" aria-hidden="true">${t.tech}</span></button><div class="row"><h3 id="t${i}">${t.n}</h3><span class="yr">${t.y}</span></div><p>${t.d}</p><div class="acts"><button class="btn snd" type="button" data-i="${i}" aria-pressed="false">Drone: off</button></div></article>`).join('');
+// intro
+const intro=$('#intro');function endIntro(){intro.classList.add('done');removeEventListener('keydown',endIntro);removeEventListener('pointerdown',endIntro)}
+if(!reduce){requestAnimationFrame(()=>requestAnimationFrame(()=>intro.classList.add('open')));setTimeout(endIntro,2100);addEventListener('keydown',endIntro);addEventListener('pointerdown',endIntro)}else endIntro();
+$('#skip').onclick=endIntro;
+// shader
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const FS=`precision mediump float;uniform vec2 r;uniform float t,kind;uniform vec3 rp[6];
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv;
+ for(int i=0;i<6;i++){vec2 d=uv-rp[i].xy;float l=length(d);float ag=t-rp[i].z;if(ag>0.&&ag<3.5){float front=ag*.32;float w=sin((l-front)*70.)*exp(-abs(l-front)*14.)*exp(-ag*1.1);p+=normalize(d+1e-4)*w*.018;}}
+ p+=.0025*vec2(sin(t*.6+p.y*7.),cos(t*.5+p.x*6.));
+ float m=0.;
+ if(kind<.5){vec2 c=fract(p*1.6)-.5;vec2 id=floor(p*1.6);c+=(vec2(h(id),h(id+3.))-.5)*.18;float a=atan(c.y,c.x),l=length(c);m=smoothstep(.15,.5,abs(sin(a*9.+fb(p*6.)*2.)))*smoothstep(.48,.08,l);m=max(m,smoothstep(.06,.0,abs(fract(l*9.)-.5)-.38)*smoothstep(.5,.1,l)*.8);}
+ else if(kind<1.5){vec2 q=abs(fract(p*2.5)-.5);float sq=max(q.x,q.y);m=smoothstep(.36,.31,sq)*smoothstep(.18,.23,sq);m=max(m,smoothstep(.07,.03,abs(q.x-q.y))*.7);}
+ else if(kind<2.5){float s=sin((p.x*1.+p.y*.55)*48.+fb(p*vec2(3.,14.))*5.);m=smoothstep(.25,.85,s*.5+.5)*(.6+.4*fb(p*5.));}
+ else{vec2 g=p*6.5;g.x+=step(1.,mod(floor(g.y),2.))*.5;vec2 q=fract(g)-.5;float l=length(q);m=smoothstep(.05,.0,abs(l-.24)-.05)+smoothstep(.07,.03,l)*.8;}
+ float e=fb(p*22.)-.5;m=smoothstep(.3,.7,m+e*.45);
+ float dye=.82+.25*fb(p*3.+7.);
+ vec3 ind=vec3(.09,.14,.29)*dye,mid=vec3(.24,.34,.58),cl=vec3(.95,.93,.88);
+ vec3 col=mix(ind,mix(mid,cl,smoothstep(.35,1.,m)),m);
+ col*=.96+.04*n(uv*r*.5);
+ gl_FragColor=vec4(col,1.);}`;
+const plates=$$('.plate').map((el,i)=>{const cv=el.querySelector('canvas');const P={el,cv,k:T[i].k,rp:new Float32Array(18).fill(-9),ri:0,vis:false,gl:null};
+ const gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:false});
+ if(gl){const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(s));return s};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+   P.gl=gl;P.u={r:gl.getUniformLocation(pr,'r'),t:gl.getUniformLocation(pr,'t'),k:gl.getUniformLocation(pr,'kind'),rp:gl.getUniformLocation(pr,'rp')}}}
+ return P});
+function fit(P){const r=P.el.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);const w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));if(P.cv.width!==w||P.cv.height!==h){P.cv.width=w;P.cv.height=h;if(!P.gl)fallback(P)}}
+function fallback(P){// static 2D pattern when WebGL is missing
+ const c=P.cv.getContext('2d'),W=P.cv.width,H=P.cv.height;c.fillStyle='#1f2f5c';c.fillRect(0,0,W,H);c.strokeStyle='#f1ece1';c.fillStyle='#f1ece1';c.lineWidth=W/180;
+ if(P.k===0){for(let y=0;y<2;y++)for(let x=0;x<2;x++){const cx=(x+.5)*W/2,cy=(y+.5)*H/2;for(let a=0;a<18;a++){c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a/18*6.28)*W*.22,cy+Math.sin(a/18*6.28)*W*.22);c.stroke()}}}
+ else if(P.k===1){const s=W/2.5;for(let y=0;y<3;y++)for(let x=0;x<3;x++)c.strokeRect(x*s+s*.17,y*s+s*.17,s*.66,s*.66)}
+ else if(P.k===2){for(let i=-20;i<40;i++){c.beginPath();c.moveTo(i*W/24,0);c.lineTo(i*W/24-H*.55,H);c.stroke()}}
+ else{const s=W/6.5;for(let y=0;y<8;y++)for(let x=0;x<8;x++){c.beginPath();c.arc((x+.5+(y%2)*.5)*s,(y+.5)*s,s*.24,0,7);c.stroke()}}}
+let still=reduce,t0=performance.now();
+function render(P,now){if(!P.gl)return;fit(P);const gl=P.gl;gl.viewport(0,0,P.cv.width,P.cv.height);gl.uniform2f(P.u.r,P.cv.width,P.cv.height);gl.uniform1f(P.u.t,(now-t0)/1000);gl.uniform1f(P.u.k,P.k);gl.uniform3fv(P.u.rp,P.rp);gl.drawArrays(gl.TRIANGLES,0,3)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const P=plates.find(p=>p.el===e.target);P.vis=e.isIntersecting;if(P.vis)render(P,performance.now())}),{rootMargin:'100px'});
+plates.forEach(P=>{io.observe(P.el);fit(P);if(!P.gl)fallback(P)});
+function loop(now){if(!still)plates.forEach(P=>P.vis&&render(P,now));requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function drop(P,x,y){if(still||!P.gl)return;const i=P.ri++%6;P.rp[i*3]=x;P.rp[i*3+1]=y;P.rp[i*3+2]=(performance.now()-t0)/1000}
+plates.forEach(P=>{let last=0;P.el.addEventListener('pointermove',e=>{const n=performance.now();if(n-last<140)return;last=n;const r=P.el.getBoundingClientRect();drop(P,(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height)});
+ P.el.addEventListener('click',e=>{const r=P.el.getBoundingClientRect();const kb=e.detail===0;drop(P,kb?.5:(e.clientX-r.left)/r.width,kb?.5:1-(e.clientY-r.top)/r.height);$('#live').textContent=still?'The water is still.':'Ripple dropped on '+T[+P.el.dataset.i].n+'.'})});
+$('#still').onclick=e=>{still=!still;e.currentTarget.setAttribute('aria-pressed',still);e.currentTarget.textContent=still?'Move the water':'Still the water'};
+if(reduce){$('#still').setAttribute('aria-pressed','true');$('#still').textContent='Move the water'}
+addEventListener('resize',()=>plates.forEach(P=>{fit(P);P.gl&&render(P,performance.now())}));
+// drones
+let ac=null,cur=-1,nodes=null;
+function stopDrone(){if(!nodes)return;const g=nodes.g,n=ac.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+.6);const o=nodes;setTimeout(()=>o.osc.forEach(x=>x.stop()),700);nodes=null}
+function startDrone(i){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const f=T[i].f,g=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;lp.Q.value=4;
+ const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.09+i*.02;lg.gain.value=180;lfo.connect(lg).connect(lp.frequency);
+ const osc=[[f,'sine',.5],[f*1.5,'triangle',.18],[f*2.003,'sine',.14],[f*.5,'sine',.3]].map(([fr,ty,v])=>{const o=ac.createOscillator(),og=ac.createGain();o.type=ty;o.frequency.value=fr;og.gain.value=v;o.connect(og).connect(lp);o.start();return o});
+ lfo.start();osc.push(lfo);lp.connect(g).connect(ac.destination);g.gain.value=0;g.gain.linearRampToValueAtTime(.16,ac.currentTime+1.2);nodes={g,osc}}
+$$('.snd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;stopDrone();if(cur===i){cur=-1}else{cur=i;startDrone(i)}
+ $$('.snd').forEach((x,k)=>{x.setAttribute('aria-pressed',k===cur);x.textContent=k===cur?'Drone: on':'Drone: off'})});
+</script>
+</body>
+</html>

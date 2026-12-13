@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Widescreen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0c0b;--ink:#f1ebe1;--mut:#a39a8d;--line:#2a2724;--si:#c0612f;--gold:#d9b26f}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.bod{font-family:"Bodoni Moda",Didot,Georgia,serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;gap:16px;flex-wrap:wrap}
+header b{font:600 18px "Bodoni Moda",serif;letter-spacing:.24em;text-transform:uppercase}
+header nav{display:flex;gap:22px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}header nav a{text-decoration:none;color:var(--mut)}header nav a:hover{color:var(--ink)}
+.top{max-width:1400px;margin:0 auto;padding:20px 4vw 26px;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.top small{display:block;font:500 12px "Work Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--si);margin-bottom:10px}
+.top h1{font:400 clamp(40px,6vw,92px)/.98 "Bodoni Moda",serif;margin:0}
+.top h1 i{color:var(--gold)}
+.top p{max-width:40ch;color:var(--mut);margin:0}
+.theatre{max-width:1400px;margin:0 auto;padding:0 4vw}
+.screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:2px;box-shadow:0 40px 120px -40px #c0612f55}
+.frame{position:absolute;inset:0;clip-path:inset(var(--v,0%) var(--h,0%));transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.frame svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .7s}
+.frame svg.off{opacity:0}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay}
+.subt{position:absolute;left:50%;bottom:calc(var(--v,0%) + 5%);transform:translateX(-50%);width:min(80%,820px);text-align:center;transition:bottom .9s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.subt span{background:#000a;color:#fff;font:400 clamp(14px,1.6vw,22px)/1.45 "Work Sans";padding:2px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ar{position:absolute;right:calc(var(--h,0%) + 2%);top:calc(var(--v,0%) + 3%);font:500 12px "Work Sans";letter-spacing:.2em;color:#ffffffcc;transition:top .9s,right .9s;text-shadow:0 1px 3px #000}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grp>span{font:500 11px "Work Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-right:6px}
+.chip{font:500 14px "Work Sans";background:none;color:var(--ink);border:1px solid #4a4540;padding:7px 14px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-checked=true],.chip[aria-pressed=true]{background:var(--ink);color:#0d0c0b;border-color:var(--ink)}
+.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 0}
+.reel button{background:none;border:0;padding:0;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.reel svg{display:block;width:100%;aspect-ratio:2.39/1;height:auto;filter:grayscale(.7) brightness(.7);transition:filter .3s}
+.reel button:hover svg,.reel button[aria-current=true] svg{filter:none}
+.reel button[aria-current=true]{box-shadow:0 -2px 0 var(--gold) inset}
+.reel b{display:block;font:400 italic 20px "Bodoni Moda",serif;margin-top:8px}
+.reel small{color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+section{max-width:1400px;margin:0 auto;padding:80px 4vw 0}
+h2{font:400 clamp(34px,4.4vw,60px)/1 "Bodoni Moda",serif;margin:0 0 30px}
+h2 i{color:var(--gold)}
+.prog{display:grid;gap:0}
+.pr{display:grid;grid-template-columns:90px minmax(0,1.4fr) minmax(0,1fr) auto;gap:26px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
+.pr:last-child{border-bottom:1px solid var(--line)}
+.pr .n{font:400 13px "Work Sans";letter-spacing:.2em;color:var(--si)}
+.pr h3{font:400 italic clamp(28px,3vw,40px)/1 "Bodoni Moda",serif;margin:0 0 8px}
+.pr p{margin:0;color:#cfc6b8}
+.pr dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;font-size:14px}
+.pr dt{color:var(--mut)}.pr dd{margin:0}
+.pr button{white-space:nowrap}
+.ess{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.ess li{padding:18px 0;border-top:1px solid var(--line)}
+.ess a{font:400 24px/1.25 "Bodoni Moda",serif;text-decoration:none;display:block}.ess a:hover{color:var(--gold)}
+.ess span{font-size:13px;color:var(--mut);letter-spacing:.06em}
+.st{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:60px}
+.st blockquote{margin:0;font:400 clamp(22px,2.4vw,32px)/1.4 "Bodoni Moda",serif}
+.st blockquote::before{content:"“";color:var(--si);font-size:1.6em;line-height:0;vertical-align:-.35em;margin-right:4px}
+.st ul{list-style:none;margin:0;padding:0}
+.st li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:12px}
+.st li span{color:var(--mut);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.credits{position:relative}
+.roll{height:min(70vh,620px);overflow:auto;scrollbar-width:none;text-align:center;-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
+.roll::-webkit-scrollbar{display:none}
+.roll .inner{padding:min(70vh,620px) 0}
+.roll h3{font:400 italic 34px "Bodoni Moda",serif;margin:0 0 6px}
+.roll .big{font:600 clamp(30px,4vw,54px)/1 "Bodoni Moda",serif;letter-spacing:.12em;text-transform:uppercase;margin:6px 0}
+.roll .gap{height:80px}
+.roll dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;max-width:620px;margin:0 auto}
+.roll dt{text-align:right;color:var(--mut);font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.roll dd{margin:0;text-align:left;font-size:17px}
+.roll p{margin:4px 0;color:#cfc6b8}
+.cctl{display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap;padding:16px 0}
+.cctl label{font:500 12px "Work Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:flex;gap:10px;align-items:center}
+.cctl input{accent-color:var(--gold)}
+.book{text-align:center;padding:40px 4vw 90px}
+.book a{font:400 italic clamp(28px,4vw,56px) "Bodoni Moda",serif;color:var(--gold);overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:22px 4vw;border-top:1px solid var(--line);color:var(--mut);font-size:13px;letter-spacing:.04em}
+@media(max-width:900px){.pr{grid-template-columns:60px minmax(0,1fr)}.pr dl,.pr button{grid-column:2}.st{grid-template-columns:1fr;gap:30px}.ess{grid-template-columns:1fr}}
+@media(max-width:620px){
+ header nav{gap:14px;font-size:11.5px;letter-spacing:.1em;flex-wrap:wrap}
+ .reel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .subt{position:static;transform:none;width:auto;padding:12px 0 0;text-align:left}.subt span{background:none;padding:0;color:var(--ink)}
+ .screen{overflow:hidden}.ar{font-size:10px}
+ .roll dl{grid-template-columns:1fr;gap:0}.roll dt,.roll dd{text-align:center}.roll dd{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){.frame,.frame svg,.subt,.ar{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b4f"/><stop offset=".55" stop-color="#d9714a"/><stop offset=".82" stop-color="#f2b56b"/></linearGradient>
+  <radialGradient id="lglow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#7f5cff" stop-opacity=".7"/><stop offset="1" stop-color="#0e0b14" stop-opacity="0"/></radialGradient>
+  <filter id="noiseF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .9  0 0 0 0 1  0 0 0 1.6 -.5"/></filter>
+  <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2b4"/><stop offset="1" stop-color="#e6e8dc"/></linearGradient>
+  <linearGradient id="mwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#d79a5c"/></linearGradient>
+  <pattern id="tiles" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="#e9dcc6"/><path d="M0 0H80M0 0V40M40 0V40" stroke="#cdbb9c" stroke-width="2"/></pattern>
+  <filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ </defs>
+ <symbol id="s0" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="url(#tsky)"/>
+  <circle cx="1150" cy="560" r="96" fill="#ffd9a0" opacity=".9"/>
+  <path d="M0 650V520h80v-60h60v90h70V410h50v140h90v-70h70v100h60V400h40v-30h30v280h90v-90h80v120h70v-60h90V450h60v180h80v-80h100v110h90v-50h80v90h120V650Z" fill="#2a2238"/>
+  <rect y="640" width="1600" height="260" fill="#1a1626"/>
+  <path d="M0 790H1600" stroke="#f2b56b" stroke-width="6" stroke-dasharray="60 50" opacity=".5"/>
+  <g transform="translate(240 520)"><rect width="600" height="170" rx="26" fill="#ece3d4"/><rect y="118" width="600" height="18" fill="#c0612f"/><g fill="#ffcf7a">
+  <rect x="30" y="28" width="80" height="62" rx="8"/><rect x="128" y="28" width="80" height="62" rx="8"/><rect x="226" y="28" width="80" height="62" rx="8"/><rect x="324" y="28" width="80" height="62" rx="8"/><rect x="422" y="28" width="80" height="62" rx="8"/></g>
+  <rect x="520" y="28" width="60" height="112" rx="8" fill="#3a3346"/><circle cx="120" cy="176" r="30" fill="#0d0c0b"/><circle cx="480" cy="176" r="30" fill="#0d0c0b"/></g>
+  <g transform="translate(1000 430)"><rect x="-5" width="10" height="250" fill="#0d0c0b"/><circle cy="0" r="48" fill="#ece3d4" stroke="#0d0c0b" stroke-width="8"/><text y="16" text-anchor="middle" font-family="Work Sans,sans-serif" font-weight="600" font-size="44" fill="#0d0c0b">T4</text></g>
+ </symbol>
+ <symbol id="s1" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="#0e0b14"/>
+  <rect width="1600" height="900" fill="url(#lglow)"/>
+  <rect x="360" y="170" width="880" height="500" rx="10" fill="#120f1c"/>
+  <rect x="380" y="190" width="840" height="460" filter="url(#noiseF)"/>
+  <g stroke="#ffffff55" stroke-width="3" fill="none"><path d="M440 260C560 260 560 380 680 380"/><path d="M440 560C600 560 560 380 680 380"/><circle cx="440" cy="260" r="12" fill="#0e0b14"/><circle cx="440" cy="560" r="12" fill="#0e0b14"/><circle cx="680" cy="380" r="12" fill="#0e0b14"/></g>
+  <path d="M520 900C520 760 600 700 700 690C660 650 640 600 650 550C660 470 760 440 820 470C880 500 890 600 840 680C960 700 1060 780 1080 900Z" fill="#05040a"/>
+ </symbol>
+ <symbol id="s2" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="url(#fsky)"/>
+  <path d="M0 520C260 440 520 470 760 520S1260 470 1600 430V900H0Z" fill="#8aa07a"/>
+  <path d="M0 640C300 580 620 620 900 660S1400 600 1600 590V900H0Z" fill="#6c8a5c"/>
+  <path d="M0 760C400 700 800 740 1200 780S1500 760 1600 750V900H0Z" fill="#4f6d44"/>
+  <path d="M1040 650L1160 500L1280 650Z" fill="#d36a2c"/><path d="M1160 500L1190 650H1130Z" fill="#9c4718"/>
+  <g transform="translate(560 600)"><circle cx="0" cy="-70" r="26" fill="#2b2a26"/><path d="M-40 60C-40 0-30-40 0-40S40 0 40 60Z" fill="#2b2a26"/><rect x="10" y="-6" width="56" height="40" rx="3" fill="#f6f1e4" transform="rotate(-12)"/></g>
+  <g stroke="#3d5a35" stroke-width="3"><path d="M120 900V830M140 900V820M160 900V840M1400 900V826M1420 900V816M1440 900V836"/></g>
+ </symbol>
+ <symbol id="s3" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="url(#mwall)"/>
+  <rect y="430" width="1600" height="470" fill="url(#tiles)"/>
+  <rect x="980" y="120" width="420" height="300" fill="#a8c8de"/><path d="M1190 120V420M980 270H1400" stroke="#5a3a22" stroke-width="14"/><rect x="980" y="120" width="420" height="300" fill="none" stroke="#5a3a22" stroke-width="18"/>
+  <rect y="600" width="1600" height="300" fill="#3b2a20"/><rect y="600" width="1600" height="26" fill="#5a4030"/>
+  <g transform="translate(560 480)"><rect x="-150" y="0" width="300" height="130" rx="18" fill="#2b2b2e"/><rect x="-175" y="-14" width="350" height="26" rx="10" fill="#3a3a3e"/><path d="M-190 30h-50M190 30h50" stroke="#2b2b2e" stroke-width="16" stroke-linecap="round"/></g>
+  <g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".55"><path d="M500 440C470 380 540 340 510 270S540 170 520 120"/><path d="M600 440C630 380 560 340 600 270S570 180 610 120"/></g>
+  <path d="M300 0V150" stroke="#2b2b2e" stroke-width="4"/><path d="M230 150H370L330 210H270Z" fill="#2b2b2e"/><ellipse cx="300" cy="214" rx="60" ry="14" fill="#ffe1a8" opacity=".8"/>
+ </symbol>
+</svg>
+<header><b>Juno Arai</b><nav aria-label="Main"><a href="#programme">Programme</a><a href="#essays">Essays</a><a href="#statement">Statement</a><a href="#credits">Credits</a></nav></header>
+<main>
+<div class="top"><div><small>Juno Arai presents</small><h1>Four productions,<br><i>one frame.</i></h1></div><p>I'm a designer-engineer in Lisbon. Each project here is a production with its own aspect ratio. Change the frame and see what it leaves out.</p></div>
+<div class="theatre">
+ <div class="screen" id="screen">
+  <div class="frame" id="frame">
+   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Still from Tideline: a lit bus at dusk beside a stop sign"><use href="#s0"/></svg>
+   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" class="off" role="img" aria-label="Still from Loomwork: a silhouette in front of a glowing node graph"><use href="#s1"/></svg>
+   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" class="off" role="img" aria-label="Still from Fieldnote: a researcher with a notebook on green hills, a tent behind"><use href="#s2"/></svg>
+   <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" class="off" role="img" aria-label="Still from Murmur: a steaming pot on a stove under a kitchen window"><use href="#s3"/></svg>
+   <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
+  </div>
+  <span class="ar" id="ar" aria-hidden="true">1.85 : 1</span>
+  <p class="subt" id="subt" aria-live="polite"><span></span></p>
+ </div>
+ <div class="ctl">
+  <div class="grp" role="radiogroup" aria-label="Aspect ratio" id="ratios"><span aria-hidden="true">Frame</span>
+   <button class="chip" type="button" role="radio" data-r="1.33" aria-checked="false" tabindex="-1">1.33 Academy</button>
+   <button class="chip" type="button" role="radio" data-r="1.78" aria-checked="false" tabindex="-1">1.78 HD</button>
+   <button class="chip" type="button" role="radio" data-r="1.85" aria-checked="true">1.85 Flat</button>
+   <button class="chip" type="button" role="radio" data-r="2.39" aria-checked="false" tabindex="-1">2.39 Scope</button>
+  </div>
+  <div class="grp"><button class="chip" type="button" id="prev">← Previous</button><button class="chip" type="button" id="next">Next →</button></div>
+ </div>
+ <div class="reel" id="reel" aria-label="Productions"></div>
+</div>
+
+<section id="programme" aria-labelledby="ph"><h2 id="ph">The <i>programme</i></h2><div class="prog" id="prog"></div></section>
+
+<section id="essays" aria-labelledby="eh"><h2 id="eh">Essays &amp; <i>reviews</i></h2>
+ <ul class="ess">
+  <li><span>Nov 2026 · 9 min</span><a href="#essays">Tokens are an API, so version them</a></li>
+  <li><span>Sep 2026 · 6 min</span><a href="#essays">What a transit app taught me about empty states</a></li>
+  <li><span>Jun 2026 · 12 min</span><a href="#essays">Offline-first without the word “sync”</a></li>
+  <li><span>Mar 2026 · 7 min</span><a href="#essays">Designing for wet hands and no network</a></li>
+ </ul>
+</section>
+
+<section id="statement" aria-labelledby="sh"><h2 id="sh">Director's <i>statement</i></h2>
+ <div class="st"><blockquote>Eleven years in the gap between the design file and the shipped build. Small teams, hard constraints, and products that still work with one bar of signal.</blockquote>
+ <ul aria-label="Skills"><li>Design systems<span>Production design</span></li><li>TypeScript<span>Camera</span></li><li>Swift<span>Camera</span></li><li>React Native<span>Editing</span></li><li>WebGL<span>Visual effects</span></li><li>Accessibility<span>Subtitles</span></li><li>Offline-first sync<span>Sound</span></li></ul></div>
+</section>
+
+<section id="credits" class="credits" aria-labelledby="crh"><h2 id="crh">End <i>credits</i></h2>
+ <div class="roll" id="roll" tabindex="0" aria-label="End credits. Scrollable; rolls on its own unless paused.">
+  <div class="inner">
+   <p>Juno Arai presents</p><p class="big">Four productions</p><div class="gap"></div>
+   <h3>Tideline</h3><p>2026 · wayfinding and a design system for a regional transit app</p><div class="gap"></div>
+   <h3>Loomwork</h3><p>2025 · a node-based shader editor in the browser</p><div class="gap"></div>
+   <h3>Fieldnote</h3><p>2025 · an offline-first notebook for field researchers</p><div class="gap"></div>
+   <h3>Murmur</h3><p>2024 · a voice interface for kitchens</p><div class="gap"></div>
+   <dl><dt>Written by</dt><dd>Juno Arai</dd><dt>Designed by</dt><dd>Juno Arai</dd><dt>Engineered by</dt><dd>Juno Arai</dd><dt>Production design</dt><dd>Design systems</dd><dt>Camera</dt><dd>TypeScript, Swift</dd><dt>Editing</dt><dd>React Native</dd><dt>Visual effects</dt><dd>WebGL</dd><dt>Subtitles</dt><dd>Accessibility</dd><dt>Sound</dt><dd>Offline-first sync</dd></dl>
+   <div class="gap"></div><p>Filmed on location in Lisbon</p><p>No pixels were harmed in the making of these products</p><div class="gap"></div>
+   <p class="big" style="font-size:28px">Fin</p>
+  </div>
+ </div>
+ <div class="cctl"><button class="chip" type="button" id="cp" aria-pressed="false">Pause credits</button><label>Speed <input type="range" id="cs" min=".5" max="4" step=".5" value="1" aria-label="Credit roll speed"></label><button class="chip" type="button" id="cr">From the top</button></div>
+</section>
+<div class="book"><p style="color:var(--mut);letter-spacing:.2em;text-transform:uppercase;font-size:12px">For bookings</p><a href="mailto:hello@juno.example">hello@juno.example</a></div>
+</main>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>Projected in Lisbon</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+ {n:'Tideline',y:'2026',r:'2.39',f:'Design system · iOS, Android, web',t:'14 months',d:'Wayfinding and design system for a regional transit app, from tokens to React Native.',s:'A bus at dusk. The sign says T4, and for once the rider believes it.'},
+ {n:'Loomwork',y:'2025',r:'1.78',f:'Creative tool · WebGL',t:'7 months',d:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.',s:'Three nodes, one wire, and the screen fills with weather.'},
+ {n:'Fieldnote',y:'2025',r:'1.85',f:'Offline-first · Swift',t:'9 months',d:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.',s:'No signal for forty kilometres. The notebook does not notice.'},
+ {n:'Murmur',y:'2024',r:'1.33',f:'Voice interface · on-device',t:'5 months',d:'A voice interface for kitchens, prototyped on-device for wet hands and no network.',s:'“Next step.” The pot keeps boiling; the recipe keeps up.'}
+];
+let cur=0,ratio=1.85;
+function setRatio(r){ratio=r;const base=16/9;let v=0,h=0;if(r>base)v=(1-base/r)/2*100;else h=(1-r/base)/2*100;
+ const sc=$('#screen');sc.style.setProperty('--v',v.toFixed(2)+'%');sc.style.setProperty('--h',h.toFixed(2)+'%');
+ $('#ar').textContent=r.toFixed(2)+' : 1';
+ $$('#ratios .chip').forEach(b=>{const on=+b.dataset.r===r;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+}
+function show(i){cur=(i+P.length)%P.length;$$('#frame svg:not(.grain)').forEach((s,k)=>s.classList.toggle('off',k!==cur));
+ $('#subt span').textContent=P[cur].n+' ('+P[cur].y+'). '+P[cur].s;
+ $$('#reel button').forEach((b,k)=>b.setAttribute('aria-current',k===cur));
+}
+$('#reel').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}"><svg viewBox="0 0 1600 670" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#s${i}"/></svg><b>${p.n}</b><small>${p.y} · shot in ${p.r}</small></button>`).join('');
+$$('#reel button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);setRatio(+P[+b.dataset.i].r)});
+const rb=$$('#ratios .chip');rb.forEach((b,i)=>{b.onclick=()=>setRatio(+b.dataset.r);b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const n=rb[(i+d+rb.length)%rb.length];setRatio(+n.dataset.r);n.focus()}});
+$('#prev').onclick=()=>show(cur-1);$('#next').onclick=()=>show(cur+1);
+$('#prog').innerHTML=P.map((p,i)=>`<article class="pr"><span class="n">No. ${i+1}</span><div><h3>${p.n}</h3><p>${p.d}</p></div><dl><dt>Year</dt><dd>${p.y}</dd><dt>Format</dt><dd>${p.f}</dd><dt>Running time</dt><dd>${p.t}</dd><dt>Shot in</dt><dd>${p.r} : 1</dd></dl><button class="chip" type="button" data-play="${i}">Screen it</button></article>`).join('');
+$$('[data-play]').forEach(b=>b.onclick=()=>{const i=+b.dataset.play;show(i);setRatio(+P[i].r);$('#screen').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+setRatio(1.85);show(0);
+// credits
+const roll=$('#roll');let playing=!reduce,speed=1,vis=false,acc=0,last=0,raf=0;
+function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;acc+=dt*38*speed;const st=Math.floor(acc);if(st){acc-=st;roll.scrollTop+=st;if(roll.scrollTop>=roll.scrollHeight-roll.clientHeight-1)roll.scrollTop=0}raf=playing&&vis?requestAnimationFrame(loop):0;if(!raf)last=0}
+function kick(){if(playing&&vis&&!raf)raf=requestAnimationFrame(loop)}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()}).observe(roll);
+function setPlay(p){playing=p;const b=$('#cp');b.setAttribute('aria-pressed',!p);b.textContent=p?'Pause credits':'Roll credits';kick()}
+$('#cp').onclick=()=>setPlay(!playing);
+$('#cs').oninput=e=>speed=+e.target.value;
+$('#cr').onclick=()=>{roll.scrollTop=0;acc=0};
+if(reduce)setPlay(false);
+roll.addEventListener('wheel',()=>{if(playing)setPlay(false)},{passive:true});
+roll.addEventListener('touchstart',()=>{if(playing)setPlay(false)},{passive:true});
+roll.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&playing)setPlay(false)});
+</script>
+</body>
+</html>

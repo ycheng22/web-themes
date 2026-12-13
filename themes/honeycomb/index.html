@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juno Arai · Honeycomb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf4e4;--wax:#f3e6c6;--honey:#e9a417;--amber:#b86b0b;--brown:#2b1a0b;--mut:#6d5a43}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--cream);color:var(--brown);font:400 17px/1.65 "Raleway",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.it{font-family:"Italiana","Didot",Georgia,serif;font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;gap:16px;flex-wrap:wrap}
+header b{font:400 26px "Italiana";letter-spacing:.06em}
+header p{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.hero{max-width:1300px;margin:0 auto;padding:4vh 5vw 2vh;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font:400 clamp(52px,8.4vw,136px)/.92 "Italiana";margin:0;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p{margin:0;font-size:18px;max-width:38ch}
+.hero .how{margin-top:14px;font-size:14px;color:var(--mut);letter-spacing:.04em}
+.wrap{max-width:1300px;margin:0 auto;padding:30px 5vw 40px}
+.comb{position:relative}
+.cell{position:absolute;padding:0;border:0;margin:0;background:#2b1a0b26;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);cursor:default;font:inherit;color:inherit}
+.cell .hi{position:absolute;inset:3px;clip-path:inherit;background:var(--wax);overflow:hidden;display:grid;place-items:center;text-align:center}
+.cell .h{position:absolute;left:-10%;right:-10%;bottom:0;height:var(--fill,0%);background:linear-gradient(180deg,#f6c548,var(--honey) 40%,#d88a0c);transition:height .7s cubic-bezier(.3,.7,.2,1);border-radius:46% 54% 0 0/14px 18px 0 0}
+.cell .h::after{content:"";position:absolute;left:30%;top:6px;width:18%;height:10px;border-radius:50%;background:#fff6;filter:blur(2px)}
+.cell .lb{position:relative;z-index:1;padding:0 14%;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cell .k{font:600 10.5px "Raleway";letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.cell .t{font:400 var(--fs,26px)/1.02 "Italiana"}
+.cell .s{font-size:12px;color:var(--mut)}
+button.cell{cursor:pointer;background:#2b1a0b59}
+button.cell:hover .k,button.cell:focus-visible .k,button.cell.full .k{color:var(--brown)}
+button.cell:hover .s,button.cell:focus-visible .s,button.cell.full .s{color:#3d2a12}
+button.cell:focus-visible{outline:none}
+button.cell:focus-visible .hi{inset:6px;box-shadow:inset 0 0 0 3px var(--brown)}
+button.cell:focus-visible::before{content:"";position:absolute;inset:0;background:var(--brown)}
+button.cell.pj .t{--fs:30px}
+.cell.f .hi{background:#f6ecd3}
+dialog{border:0;padding:0;width:min(1080px,94vw);max-height:92vh;background:var(--cream);color:var(--brown);box-shadow:0 40px 120px #2b1a0b66;overflow:auto}
+dialog::backdrop{background:#2b1a0bb3;backdrop-filter:blur(3px)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.ed .vis{background:linear-gradient(180deg,#f6c548,var(--honey) 45%,#c97a0b);position:relative;min-height:420px;overflow:hidden}
+.ed .vis svg{position:absolute;inset:0;width:100%;height:100%}
+.ed .vis .big{position:absolute;left:28px;bottom:20px;font:400 clamp(52px,6.4vw,100px)/.85 "Italiana";color:var(--brown);opacity:.9}
+.ed .tx{padding:40px 44px 44px}
+.ed .kk{font:600 12px "Raleway";letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.ed h2{font:400 clamp(38px,4.6vw,64px)/1 "Italiana";margin:10px 0 16px}
+.ed .sf{font:italic 400 21px/1.5 "Raleway";margin:0 0 20px;color:#3d2a12}
+.ed .bd{columns:2;column-gap:28px;font-size:15.5px}
+.ed .bd p{margin:0 0 12px}
+.ed .bd p:first-child::first-letter{font:400 54px/.8 "Italiana";float:left;margin:6px 8px 0 0;color:var(--amber)}
+.ed dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0 0;padding-top:16px;border-top:1px solid #2b1a0b33;font-size:14.5px}
+.ed dt{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;padding-top:2px}.ed dd{margin:0}
+.ed .mail{font:400 clamp(28px,4vw,48px) "Italiana";text-decoration:none;border-bottom:2px solid var(--amber)}
+.x{position:sticky;top:0;float:right;margin:14px 14px 0 0;z-index:3;font:600 13px "Raleway";letter-spacing:.14em;text-transform:uppercase;background:var(--brown);color:var(--cream);border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.nav2{display:flex;gap:10px;margin-top:22px}
+.nav2 button{font:600 12px "Raleway";letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid var(--brown);color:var(--brown);border-radius:999px;padding:7px 14px;cursor:pointer}
+footer{max-width:1300px;margin:0 auto;padding:22px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #2b1a0b33;font-size:14px;color:var(--mut)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.ed{grid-template-columns:1fr}.ed .vis{min-height:220px}.ed .bd{columns:1}.ed .tx{padding:26px 22px 30px}}
+@media(max-width:560px){.cell .k{font-size:8.5px;letter-spacing:.12em}.cell .s{display:none}button.cell.pj .t{--fs:18px}.cell .t{--fs:15px}.cell .lb{padding:0 10%}}
+@media(prefers-reduced-motion:reduce){.cell .h{transition:none}}
+</style>
+</head>
+<body>
+<header><b>Juno Arai</b><p>Designer-engineer · Lisbon</p></header>
+<main>
+<div class="hero"><h1>Made slowly,<br>like <em>honey</em>.</h1><div><p>Eleven years of work, kept in a comb. Four projects, four essays, the skills that hold them together, and a cell for saying hello.</p><p class="how">Hover or focus a cell to fill it · Enter or click to open</p></div></div>
+<div class="wrap"><nav class="comb" id="comb" aria-label="The comb: projects, essays, skills, about and contact"></nav></div>
+</main>
+<dialog id="dlg" aria-labelledby="dh"><button class="x" type="button" id="dx">Close</button><div id="dc"></div></dialog>
+<footer><span>© 2026 Juno Arai · placeholder content</span><span>No bees were consulted</span></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ITEMS=[
+ {id:'tideline',c:'pj',k:'Project',t:'Tideline',s:'2026',sf:'Wayfinding and design system for a regional transit app, from tokens to React Native.',
+  bd:['The brief was one sentence: make the timetable calm. Riders were opening the app at a bus stop in the rain, with one hand, and leaving before it loaded.','We started with tokens rather than screens: a colour ramp that survives glare, type that holds at 200%, spacing that still reads when a stop has twelve lines. Every component in the app is built from those, and the tokens ship as a versioned package.','The result is quieter than the old app and twice as fast to the first useful screen.'],
+  dl:[['Role','Lead designer-engineer'],['Stack','Design tokens, React Native, TypeScript'],['Team','Four people, nine months']]},
+ {id:'loomwork',c:'pj',k:'Project',t:'Loomwork',s:'2025',sf:'A node-based shader editor in the browser. Designers wire noise, time and colour without GLSL.',
+  bd:['Motion designers kept asking engineers for "one more shader". Loomwork turns that request into a canvas of nodes they can wire themselves.','Each node compiles to a small piece of GLSL; the graph compiles to one program, live, at sixty frames a second on a mid-range laptop.','The hardest part was naming: noise, time and colour had to mean the same thing to a designer and to the GPU.'],
+  dl:[['Role','Design and front-end'],['Stack','WebGL, TypeScript, a tiny compiler'],['Team','Two people, six months']]},
+ {id:'fieldnote',c:'pj',k:'Project',t:'Fieldnote',s:'2025',sf:'Offline-first notebook for field researchers. Two devices, no signal, no conflicts.',
+  bd:['Field researchers work where the signal is not. Fieldnote assumes the network is a rumour and treats sync as something that happens later, quietly.','Every note is a set of changes that merge without asking; two people can edit the same entry on two tablets in two valleys and meet in the middle.','We tested it on a mountain, which is a good way to find out what "offline-first" really means.'],
+  dl:[['Role','Product designer-engineer'],['Stack','Swift, CRDTs, SQLite'],['Team','Three people, a year']]},
+ {id:'murmur',c:'pj',k:'Project',t:'Murmur',s:'2024',sf:'A voice interface for kitchens, prototyped on-device for wet hands and no network.',
+  bd:['Kitchens are loud, wet and busy. Murmur listens for a handful of phrases and answers in a few words, all on the device.','We prototyped with cooks rather than personas: flour on the screen, a tap running, two pans going. The vocabulary got smaller every week, and better.','It never shipped as a product, but its ideas live in three that did.'],
+  dl:[['Role','Prototype lead'],['Stack','On-device speech, Swift'],['Team','Two people, four months']]},
+ {id:'e1',c:'es',k:'Essay',t:'Tokens are an API',s:'Nov 2026 · 9 min',sf:'Tokens are an API, so version them.',bd:['A colour named "primary" is a promise. Change it without a version and every product that trusted it breaks quietly.','This essay argues for semantic versioning of design tokens, with changelogs a designer can read.']},
+ {id:'e2',c:'es',k:'Essay',t:'Empty states',s:'Sep 2026 · 6 min',sf:'What a transit app taught me about empty states.',bd:['The screen with nothing on it is the one people see most: no buses, no signal, no results.','Notes on designing for the gap, and why the empty state deserves the best copy in the product.']},
+ {id:'e3',c:'es',k:'Essay',t:'Without “sync”',s:'Jun 2026 · 12 min',sf:'Offline-first without the word “sync”.',bd:['Users never asked for sync. They asked for their notes to be there.','A long look at merge models, explained without the jargon, and what changes when you stop promising sync.']},
+ {id:'e4',c:'es',k:'Essay',t:'Wet hands',s:'Mar 2026 · 7 min',sf:'Designing for wet hands and no network.',bd:['Touch targets, voice prompts and timeouts all change when the user is holding a knife.','Lessons from the kitchen prototype, applied to everyday apps.']},
+ {id:'ab',c:'ab',k:'About',t:'Juno Arai',s:'Lisbon',sf:'Eleven years in the gap between the design file and the shipped build.',bd:['Small teams, hard constraints, and products that still work with one bar of signal.','I design systems and build them: tokens, components, the odd shader. Most of my work is for transport, research and tools.'],dl:[['Skills','Design systems, TypeScript, Swift, React Native, WebGL, Accessibility, Offline-first sync'],['Based','Lisbon']]},
+ {id:'ct',c:'ct',k:'Contact',t:'Say hello',s:'Email',sf:'Commissions, collaborations, or a jar of something good.',bd:[],mail:1},
+ ...['Design systems','TypeScript','Swift','React Native','WebGL','Accessibility','Offline-first sync'].map((t,i)=>({id:'sk'+i,c:'sk',k:'Skill',t,s:'',sf:t+' runs through most of the work here.',bd:[]}))
+];
+// skills open the about cell
+ITEMS.filter(i=>i.c==='sk').forEach(i=>i.open='ab');
+// comb order: placement map, null = filler
+const ORDER=[null,'sk0',null,'e1',null,'sk1',null,
+ 'tideline',null,'loomwork',null,'e2','sk2',
+ null,'sk3','ab',null,'fieldnote',null,'e3',
+ 'murmur',null,'sk4','ct',null,'sk5',null,
+ null,'e4',null,'sk6',null,null,null];
+const MOB=['tideline','loomwork','fieldnote','murmur','ab','e1','e2','e3','e4','sk0','sk1','sk2','sk3','sk4','sk5','sk6','ct'];
+const comb=$('#comb');let cells=[],cols=7;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function build(){
+ const w=comb.clientWidth;cols=w<560?3:w<900?5:7;
+ let seq;if(cols===7)seq=ORDER;else{seq=[];const R=rng(7);MOB.forEach((id,i)=>{seq.push(id);if(R()<(cols===3?.25:.4))seq.push(null)});while(seq.length%cols)seq.push(null)}
+ const W=w/(cols+.5),H=W*1.1547,gap=Math.max(3,W*.03);
+ comb.innerHTML='';cells=[];const R=rng(11);
+ seq.forEach((id,n)=>{const r=Math.floor(n/cols),c=n%cols;const x=c*W+(r%2?W/2:0),y=r*H*.75;
+  const it=id&&ITEMS.find(i=>i.id===id);const el=document.createElement(it?'button':'div');el.className='cell'+(it?' '+it.c:' f');
+  el.style.cssText=`left:${x+gap/2}px;top:${y+gap/2}px;width:${W-gap}px;height:${H-gap}px`;
+  if(it){el.type='button';el.dataset.id=it.id;el.setAttribute('aria-haspopup','dialog');el.innerHTML=`<span class="hi"><span class="h"></span><span class="lb"><span class="k">${it.k}</span><span class="t">${it.t}</span>${it.s?`<span class="s">${it.s}</span>`:''}</span></span>`}
+  else{el.setAttribute('aria-hidden','true');const f=R();el.innerHTML=`<span class="hi"><span class="h" style="--fill:${f<.35?Math.round(20+R()*70):0}%"></span></span>`}
+  el._rc=[r,c];comb.appendChild(el);cells.push(el)});
+ comb.style.height=((Math.ceil(seq.length/cols)-1)*H*.75+H)+'px';
+ $$('button.cell').forEach(b=>{b.onmouseenter=b.onfocus=()=>fill(b);b.onmouseleave=b.onblur=()=>drain(b);b.onclick=()=>openItem(b.dataset.id,b)});
+}
+function nbrs(el){const[r,c]=el._rc;const o=r%2?[[-1,0],[-1,1],[0,-1],[0,1],[1,0],[1,1]]:[[-1,-1],[-1,0],[0,-1],[0,1],[1,-1],[1,0]];return o.map(([dr,dc])=>cells.find(e=>e._rc[0]===r+dr&&e._rc[1]===c+dc)).filter(Boolean)}
+function fill(b){b.classList.add('full');b.querySelector('.h').style.setProperty('--fill','100%');nbrs(b).forEach(n=>{if(n.tagName==='BUTTON'&&!n.classList.contains('full'))n.querySelector('.h').style.setProperty('--fill','28%')})}
+function drain(b){if(b===document.activeElement||b.matches(':hover'))return;b.classList.remove('full');setTimeout(()=>{if(!b.classList.contains('full'))b.querySelector('.h').style.setProperty('--fill','0%')},reduce?0:900);nbrs(b).forEach(n=>{if(n.tagName==='BUTTON'&&!n.classList.contains('full'))n.querySelector('.h').style.setProperty('--fill','0%')})}
+const dlg=$('#dlg');let opener=null;
+const COMB='<svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="hx" width="60" height="104" patternUnits="userSpaceOnUse"><path d="M30 0l30 17v35L30 69 0 52V17zM30 69l30 17M30 69L0 86M60 52v0M30 69v35" fill="none" stroke="#2b1a0b33" stroke-width="2"/></pattern></defs><rect width="400" height="420" fill="url(#hx)"/></svg>';
+function openItem(id,from){const it0=ITEMS.find(i=>i.id===id);const it=it0.open?ITEMS.find(i=>i.id===it0.open):it0;opener=from||opener;
+ const order=ITEMS.filter(i=>!i.open).map(i=>i.id),ix=order.indexOf(it.id);
+ $('#dc').innerHTML=`<div class="ed"><div class="vis">${COMB}<span class="big" aria-hidden="true">${it.t.split(' ')[0]}</span></div><div class="tx"><span class="kk">${it.k}${it.s?' · '+it.s:''}</span><h2 id="dh">${it.t}</h2><p class="sf">${it.sf}</p>${it.bd.length?`<div class="bd">${it.bd.map(p=>`<p>${p}</p>`).join('')}</div>`:''}${it.dl?`<dl>${it.dl.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`:''}${it.mail?'<p><a class="mail" href="mailto:hello@juno.example">hello@juno.example</a></p>':''}<div class="nav2"><button type="button" data-go="${order[(ix-1+order.length)%order.length]}">← Previous cell</button><button type="button" data-go="${order[(ix+1)%order.length]}">Next cell →</button></div></div></div>`;
+ $$('#dc [data-go]').forEach(b=>b.onclick=()=>{openItem(b.dataset.go);$('#dx').focus()});
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+$('#dx').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{if(opener){opener.focus();opener=null}});
+let rt,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(comb.clientWidth!==lw){lw=comb.clientWidth;build()}},120)});lw=comb.clientWidth;build();
+</script>
+</body>
+</html>
