@@ -1,8 +1,10 @@
 # Web themes
 
+**Live site: https://ycheng22.github.io/web-themes/**
+
 Homepage design directions for technologists, bloggers, designers, researchers and architects. Every theme is one self-contained HTML page with its own layout, typography and interaction. There is no build step.
 
-Open `index.html` for a gallery of every theme. If GitHub Pages is enabled for this repository, the gallery is also the site's home page.
+Open `index.html` for a gallery of every theme. The gallery is also the home page of the live site above, served by GitHub Pages.
 
 ```
 themes/                    40 themes: designer-engineer, animation-inspired, architecture-inspired, software/AI developer and popular-site
